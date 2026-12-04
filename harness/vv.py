@@ -2,6 +2,8 @@
 
     vv run                 all cases: engine + agent evaluation
     vv run --case <id>     one case
+    vv site [--sha S --repo R --run ID]
+                           score, then build the Pages site in out/site/
     vv lanes <branch> [base-ref]
                            check that the changes on this branch stay in its lane
 """
@@ -16,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.affordability import decide  # noqa: E402
-from harness import lanes  # noqa: E402
+from harness import lanes, site  # noqa: E402
 from skills.explainer.explainer import explain  # noqa: E402
 
 OUT = ROOT / "out"
@@ -100,6 +102,7 @@ def run(case_id=None):
         agent_pass += not a_gaps
         rows.append({
             "case": case["id"],
+            "input": case["input"],
             "expected": fmt(case["expected"]),
             "got": fmt(got),
             "engine": "pass" if not e_gaps else "FAIL",
@@ -145,12 +148,22 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--case")
+    sp = sub.add_parser("site")
+    sp.add_argument("--sha", default="")
+    sp.add_argument("--repo", default="")
+    sp.add_argument("--run", default="")
     lp = sub.add_parser("lanes")
     lp.add_argument("branch")
     lp.add_argument("base", nargs="?", default="origin/main")
     a = p.parse_args(argv)
     if a.cmd == "run":
         return run(a.case)
+    if a.cmd == "site":
+        run()  # the page shows red as well as green: publishing is not gated
+        scores = json.loads((OUT / "scores.json").read_text())
+        path = site.build(scores, OUT, a.sha, a.repo, a.run)
+        print(f"site: {path.relative_to(ROOT)}/ (index.html, vv/index.html, vv/scores.json)")
+        return 0
     return lanes.main(a.branch, a.base)
 
 

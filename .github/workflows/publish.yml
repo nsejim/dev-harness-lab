@@ -1,0 +1,41 @@
+# Step 5: after every merge to main, re-score and publish the Pages site
+# (/vv now; the UI joins at step 9). Merges by the harness app trigger this
+# (spec §4.11); merges through GITHUB_TOKEN would not (§4.10).
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}vv/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Score and build the site
+        env:
+          VV_DOCKER: "1"
+        run: bin/vv site --sha "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --run "$GITHUB_RUN_ID"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out/site
+
+      - name: Deploy to Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
