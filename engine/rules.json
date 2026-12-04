@@ -1,4 +1,4 @@
 {
-  "max_ratio": 0.40,
+  "max_ratio": 0.35,
   "note": "Invented threshold for a training lab. Not a real credit rule."
 }
