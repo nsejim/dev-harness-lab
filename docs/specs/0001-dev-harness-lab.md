@@ -635,6 +635,43 @@ Findings:
   workflow write) and the harness app installed (D7, D10). It does **not** need
   its own Pages: the UI is published from this repository (§5.7).
 
+### 4.19 UI repository set up, 2026-12-04 21:20–21:32Z
+
+**Lovable docs** ([GitHub integration](https://docs.lovable.dev/integrations/github),
+[git sync overview](https://docs.lovable.dev/integrations/git-sync-overview), read
+by a fetch agent). Lovable syncs one branch, chosen in the Git panel's branch
+picker; "Create branch" starts from the active branch. Pushes rejected by
+protection go to `lovable-sync`. A deleted synced branch makes Lovable move to
+`lovable-fallback`. "Do not force-push, rebase, or squash commits that are
+already on the synced branch"; `lovable-sync` must be merged "with a merge
+commit, not squash or rebase".
+
+**Corrections to the brief's setup for this repository** (from those docs):
+- "Automatically delete head branches" stays **off**: `lovable` is the
+  long-lived head branch of every pull request, and deleting it would push
+  Lovable to `lovable-fallback`.
+- **Merge commits only**, not squash: squashing would rewrite Lovable's commits
+  and make each later `lovable → main` pull request carry old changes again.
+- The lane check in this repository must treat `lovable`, `lovable-sync` and
+  `lovable-fallback` as the UI lane.
+
+Probes after the owner's changes:
+
+```
+visibility public (was private, §4.18)
+branches: lovable 8b0e9b4 (created by Lovable 21:23:22Z) · main 8b0e9b4
+allow_auto_merge true · delete_branch_on_merge false · merge_commit true · squash false · rebase false
+actions/permissions/workflow → write · can_approve_pull_request_reviews true
+variable HARNESS_APP_ID 6062731 (21:29:12Z) · secret HARNESS_APP_PRIVATE_KEY (21:29:29Z, a new key)
+ruleset 28785629 "main" active · ~DEFAULT_BRANCH · bypass [] · deletion · non_fast_forward ·
+  pull_request {0 approvals, allowed_merge_methods [merge]} · required_status_checks [] (to fill at step 8)
+rules on lovable → []
+```
+
+*Not verified:* the app's installation on this repository (it is checked by
+effect at the first pull request), and that Lovable no longer writes to `main`
+(the ruleset would refuse it anyway).
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
