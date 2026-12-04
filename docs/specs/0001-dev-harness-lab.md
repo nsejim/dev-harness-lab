@@ -320,6 +320,24 @@ harness-lane change, not only this one. Fix: the owner runs
 may apply to Claude web, Codex and Lovable if they ever touch a workflow. That
 is acceptable, because workflows are harness-lane only.
 
+*Revised 12:40:* after the owner added the scope, `gh auth status` showed
+`'workflow'`, but `git push` was **refused again**. Git takes its credential from
+the macOS keychain (`credential.helper osxkeychain` in
+`/opt/homebrew/etc/gitconfig`), which holds an older token, not `gh`'s. Pushing
+with `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push`
+worked. No configuration was changed. To make it permanent the owner can run
+`gh auth setup-git`; that is the owner's choice.
+
+### 4.8 First pull request: #1, 2026-12-04
+
+```
+push of harness/skeleton        11:39:54Z  (12:39:54 CET)
+run 47327246633 created         11:40:00Z
+scores comment posted           11:40:23Z  → push → table on the pull request: 29 s
+job duration                    23 s, conclusion success
+comment: lanes ✅ 'harness/skeleton' (harness lane), 29 file(s) · vv ✅ green · Engine 4/4 · agent 4/4
+```
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -446,7 +464,7 @@ Filled in during the build, each with date and how measured.
 |---|---|---|
 | Works without installing anything | Claude Code web: Docker / network / env vars | — |
 | Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Web session: — |
-| Every push checked | minutes push → table on pull request | — |
+| Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
 | Merge + deploy < 10 min | minutes merge → page updated | — |
 | Scores readable | screenshot of `/vv` | — |
 | Lovable under the pull-request rule | sync on `lovable` with `main` protected | — |
