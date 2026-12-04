@@ -338,6 +338,19 @@ job duration                    23 s, conclusion success
 comment: lanes ✅ 'harness/skeleton' (harness lane), 29 file(s) · vv ✅ green · Engine 4/4 · agent 4/4
 ```
 
+### 4.9 Pull request #1 merged by hand, and the ruleset completed (2026-12-04)
+
+```
+ruleset 28742007 required_status_checks → [{"context":"harness","integration_id":15368}], strict false
+PR #1  merged by nsejim 13:35:11Z → 18d980b (squash); head branch deleted automatically
+run on main (push) 13:35:15Z → 13:35:44Z success  → merge → harness green on main: 33 s
+```
+
+Step 4 adds `.github/workflows/automerge.yml`, which runs `gh pr merge --auto --squash`
+with `GITHUB_TOKEN` on every pull request when it opens. A `pull_request`
+workflow runs from the pull request's own branch, so **#2 is expected to turn
+on auto-merge for itself**. That is the first test of D5.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
