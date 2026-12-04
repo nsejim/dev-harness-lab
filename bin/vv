@@ -1,11 +1,26 @@
 #!/bin/sh
-# vv: same command everywhere. Uses the lab's Docker image when Docker is
-# available, otherwise the machine's own python3 (stdlib only).
+# vv: same command everywhere.
+#   run    → in the lab's Docker image when Docker works, else on python3 (stdlib only)
+#   lanes  → always on the host's python3: it needs git and the host checkout
+# VV_NATIVE=1 forces python3. VV_DOCKER=1 (set in CI) makes Docker mandatory,
+# so a broken image fails instead of silently falling back.
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 IMAGE=dev-harness-lab:local
-if [ -z "$VV_NATIVE" ] && command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-  docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" -f "$ROOT/deploy/Dockerfile" "$ROOT" >/dev/null
-  exec docker run --rm -v "$ROOT":/lab -w /lab "$IMAGE" "$@"
+
+native() { exec python3 "$ROOT/harness/vv.py" "$@"; }
+
+[ "$1" = lanes ] && native "$@"
+[ -n "$VV_NATIVE" ] && native "$@"
+
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  if docker image inspect "$IMAGE" >/dev/null 2>&1 \
+     || docker build -q -t "$IMAGE" -f "$ROOT/deploy/Dockerfile" "$ROOT" >/dev/null; then
+    exec docker run --rm -v "$ROOT":/lab -w /lab "$IMAGE" "$@"
+  fi
+  [ -n "$VV_DOCKER" ] && { echo "vv: image build failed and VV_DOCKER is set" >&2; exit 1; }
+  echo "vv: image build failed, falling back to python3" >&2
+elif [ -n "$VV_DOCKER" ]; then
+  echo "vv: VV_DOCKER is set but Docker is not available" >&2; exit 1
 fi
-exec python3 "$ROOT/harness/vv.py" "$@"
+native "$@"

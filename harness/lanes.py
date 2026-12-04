@@ -24,13 +24,9 @@ def changed_files(base: str):
 
 def main(branch: str, base: str) -> int:
     files = changed_files(base)
-    lane = None
-    bad = []
-    for f in files:
-        lane, ok = allowed(branch, f)
-        if not ok:
-            bad.append(f)
-    if lane is None and files:
+    lane, _ = allowed(branch, "")
+    bad = [f for f in files if not allowed(branch, f)[1]]
+    if lane is None:
         print(f"lanes: ❌ branch '{branch}' matches no lane; "
               f"allowed prefixes: {[p for l in MAP['lanes'] for p in l['branches']]}")
         return 1

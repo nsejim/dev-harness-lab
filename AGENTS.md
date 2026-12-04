@@ -35,8 +35,10 @@ bin/vv run --case <id>   # one case, seconds
 bin/vv run               # all cases: engine + agent evaluation
 ```
 
-`bin/vv` runs inside the lab's Docker image when Docker is available, and on
-the machine's own `python3` (3.10+, stdlib only) otherwise. The result is the
+`bin/vv run` runs inside the lab's Docker image when Docker works (falling back
+to the machine's own `python3` 3.10+, stdlib only, if it does not or if the
+image cannot build). `bin/vv lanes` always runs on the host, because it needs
+git. `VV_NATIVE=1` forces `python3`. The result is the
 same either way. The exit code is non-zero if any case fails or the agent is
 under its threshold. Results are written to `out/scores.md` and
 `out/scores.json`.
