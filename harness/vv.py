@@ -6,6 +6,8 @@
                            score, then build the Pages site in out/site/
     vv serve [--port 8000]
                            run the engine API (contract: engine/openapi.json)
+    vv bake --out DIR      write DIR/mock/cases.json and DIR/mock/decisions.json
+                           from the engine, for the published UI (spec D8)
     vv mocks --cases F --decisions F
                            check a UI's mock data against the contract and the engine
     vv lanes <branch> [base-ref] [--map lanes.json]
@@ -142,6 +144,24 @@ def run(case_id=None):
     return 0 if ok else 1
 
 
+def bake(out):
+    """The published UI runs without an API: give it the engine's own answers."""
+    from engine.api import handle_decide, load_cases as api_cases
+    cases = api_cases()
+    decisions = {}
+    for case in cases:
+        status, payload = handle_decide(case["input"])
+        if status != 200:
+            sys.exit(f"vv bake: {case['id']} → {status} {payload}")
+        decisions[case["id"]] = payload
+    mock = Path(out) / "mock"
+    mock.mkdir(parents=True, exist_ok=True)
+    (mock / "cases.json").write_text(json.dumps(cases, indent=2) + "\n")
+    (mock / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n")
+    print(f"bake: {len(cases)} cases → {mock}/cases.json, decisions.json")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="vv")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -157,6 +177,8 @@ def main(argv=None):
     lp.add_argument("branch")
     lp.add_argument("base", nargs="?", default="origin/main")
     lp.add_argument("--map", help="lane map JSON (default: harness/lanes.json)")
+    bp = sub.add_parser("bake")
+    bp.add_argument("--out", required=True)
     mp = sub.add_parser("mocks")
     mp.add_argument("--cases", required=True)
     mp.add_argument("--decisions", required=True)
@@ -173,6 +195,8 @@ def main(argv=None):
         from engine.api import serve
         serve(port=a.port)
         return 0
+    if a.cmd == "bake":
+        return bake(a.out)
     if a.cmd == "mocks":
         from harness import mocks
         return mocks.main(a.cases, a.decisions)
