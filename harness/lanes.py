@@ -4,14 +4,21 @@ import json
 import subprocess
 from pathlib import Path
 
-MAP = json.loads((Path(__file__).parent / "lanes.json").read_text())
+DEFAULT_MAP = Path(__file__).parent / "lanes.json"
+MAP = json.loads(DEFAULT_MAP.read_text())
 
 
-def allowed(branch: str, path: str):
-    """Return (lane name, True/False) for one changed path."""
-    for lane in MAP["lanes"]:
+def allowed(branch: str, path: str, lane_map=None):
+    """Return (lane name, True/False) for one changed path.
+
+    A lane lists the branch prefixes it covers, the path prefixes it may change
+    ("*" for any), and optionally path prefixes it may never change ("except").
+    """
+    for lane in (lane_map or MAP)["lanes"]:
         if any(branch.startswith(p) for p in lane["branches"]):
             ok = lane["paths"] == ["*"] or any(path.startswith(p) for p in lane["paths"])
+            if any(path.startswith(p) for p in lane.get("except", [])):
+                ok = False
             return lane["name"], ok
     return None, False
 
@@ -22,13 +29,14 @@ def changed_files(base: str):
     return [line for line in out.splitlines() if line]
 
 
-def main(branch: str, base: str) -> int:
+def main(branch: str, base: str, map_path=None) -> int:
+    lane_map = json.loads(Path(map_path).read_text()) if map_path else MAP
     files = changed_files(base)
-    lane, _ = allowed(branch, "")
-    bad = [f for f in files if not allowed(branch, f)[1]]
+    lane, _ = allowed(branch, "", lane_map)
+    bad = [f for f in files if not allowed(branch, f, lane_map)[1]]
     if lane is None:
         print(f"lanes: ❌ branch '{branch}' matches no lane; "
-              f"allowed prefixes: {[p for l in MAP['lanes'] for p in l['branches']]}")
+              f"allowed prefixes: {[p for l in lane_map['lanes'] for p in l['branches']]}")
         return 1
     if bad:
         print(f"lanes: ❌ '{branch}' ({lane} lane) may not change:")

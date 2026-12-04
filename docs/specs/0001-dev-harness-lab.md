@@ -672,6 +672,46 @@ rules on lovable → []
 effect at the first pull request), and that Lovable no longer writes to `main`
 (the ruleset would refuse it anyway).
 
+### 4.20 Step 8, part 1: R9 answered and shared harness tools, 2026-12-04
+
+**R9: the UI can be built as a static site.** It was built in Docker
+(`oven/bun:1`, bun 1.4.5) from `dev-harness-lab-ui@8b0e9b4`:
+
+```
+bun install --frozen-lockfile → 521 packages [24.16s] · bun run build → Worker output (.output/server, wrangler.json);
+  .output/public has assets + mock/ but no index.html · 37.8 s total
+bunx vite build --config harness/vite.static.config.ts   (same Lovable defineConfig + prerender "/")
+  → "[prerender] Prerendered 1 pages: /" → .output/public/index.html
+  VITE_API_URL=http://localhost:8000 at build → baked into assets/routes-*.js
+```
+
+The static config is a **harness-owned file in the UI repository**, so
+Lovable's `vite.config.ts` stays untouched. The UI fetches `/mock/…` and
+`/assets/…` from the site root. Publishing under
+`nsejim.github.io/dev-harness-lab/` (step 9) will need a base path. *Not yet
+handled.*
+
+**Read in the UI code** (`src/routes/index.tsx@8b0e9b4`): the case dropdown
+renders `{c.expected}`. With the real API, `expected` is an object, so React
+would throw. *Expected to show in the browser test, not yet observed.*
+
+**Shared tools added to this repository** (the UI CI checks out
+`dev-harness-lab@main` and uses them, rather than copying them):
+- `vv lanes --map <file>` plus an `except` list per lane. UI-repo lane map:
+  `lovable`, `lovable-sync`, `lovable-fallback` may change anything except
+  `.github/` and `harness/`; `harness/` may change anything.
+- `vv mocks --cases --decisions` checks that the mocks are `Case[]` and
+  `DecideResponse` (openapi.json), are the reference cases, and agree with
+  the engine.
+
+```
+vv mocks on Lovable's files → ❌ cases.json is Case[]: "$[0].expected not object" (×4) · ✅ = reference cases
+                              ✅ decisions are DecideResponse · ✅ = engine answers · exit 1
+vv mocks with cases.json corrected → all ✅ · exit 0
+allowed(): lovable+src/ ✓ · lovable+public/mock ✓ · lovable+.github/ ✗ · lovable+harness/ ✗ · lovable-sync+src/ ✓ ·
+           harness/x+.github/ ✓ · codex/x+src/ ✗ (no lane)
+```
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
