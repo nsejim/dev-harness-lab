@@ -513,6 +513,26 @@ resume, that a `setsid`-detached `dockerd` outlives the hook, the start time,
 and the first-build time. The hook never fails the session: if `dockerd` does
 not come up within 20 s, `bin/vv` uses `python3`.
 
+### 4.15 D11 verified in a new Claude Code web session, 2026-12-04
+
+The session's own report, pasted by the owner. It was a new session, started
+after #10 merged. No files changed and no pull request was opened.
+
+```
+SessionStart → "harness: Docker daemon started in 1 s; bin/vv run will use the lab image"
+docker info --format '{{.ServerVersion}}' → 29.9.3 · no lab image before run 1
+bin/vv run --case c01-comfortable → green ×3, no "falling back" warning
+  run 1: 6.738 s (builds dev-harness-lab:local, 178 MB) · run 2: 0.722 s · run 3: 0.615 s
+bin/vv run → 0.641 s · exit 0 · Engine 4/4 · agent 4/4 · c03 approve (0.35)
+```
+
+The open points of §4.14 are settled for session **start**. The hook fires, a
+detached `dockerd` outlives it (1 s to come up), and the offline image builds
+in about 6 s. With Docker, a case costs about 0.6–0.7 s in a web session,
+almost all of it container start-up; four cases cost the same as one. **R7 is
+closed for the Docker path:** web sessions now run CI's image (Python 3.12).
+*Still not verified:* the hook on session **resume**.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -640,7 +660,7 @@ Filled in during the build, each with date and how measured.
 | Target | Lab measurement | Result |
 |---|---|---|
 | Works without installing anything | Claude Code web: Docker / network / env vars | Docker **no** (no daemon) but `bin/vv` falls back to `python3` 3.13 → works · network **yes** · env vars **yes** (§4.12.1) |
-| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Claude Code web (python3, no Docker): **0.09–0.15 s** per case, all four 0.10 s (§4.12) |
+| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Claude Code web: python3 **0.08–0.15 s** per case (§4.12); Docker via D11 hook **0.62–0.72 s** per case, all four 0.64 s, first build 6.7 s, daemon 1 s (§4.15) |
 | Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
 | Merge + deploy < 10 min | minutes merge → page updated | — |
 | Scores readable | screenshot of `/vv` | — |
@@ -819,7 +839,8 @@ the reusable pattern. The owner chose (a).
   `AGENTS.md` and in each session's first message.
 - **R6. arm64 vs amd64.** Only multi-arch bases are used, and the image used by
   the UI repo's CI is built in CI, not pushed from the Mac.
-- **R7. Session runtime ≠ CI runtime.** Without Docker, a web session runs
+- **R7. Session runtime ≠ CI runtime.** *Closed for the Docker path 2026-12-04
+  (§4.15); still applies when `bin/vv` falls back to `python3`.* Without Docker, a web session runs
   `bin/vv` on its own Python (3.13.18 in Claude Code web) while CI runs 3.12
   in the image. A green session does not then guarantee a green pull request.
   The pull-request check stays the arbiter. If a dependency is ever added,
