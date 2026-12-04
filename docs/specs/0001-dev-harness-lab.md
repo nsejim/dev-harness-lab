@@ -351,6 +351,34 @@ with `GITHUB_TOKEN` on every pull request when it opens. A `pull_request`
 workflow runs from the pull request's own branch, so **#2 is expected to turn
 on auto-merge for itself**. That is the first test of D5.
 
+### 4.10 Step 4: auto-merge, measured 2026-12-04
+
+```
+PR #2 harness/auto-merge   push 13:36:06Z · auto-merge enabled 13:36:17Z by app/github-actions
+                           harness pass 20 s · merged 13:36:39Z by app/github-actions → 224f97c
+                           push → merged, no click: 33 s
+PR #3 claude/tighten-limit commit 1: max_ratio 0.40 → 0.35, push 13:39:43Z
+                           harness FAIL 18 s · auto-merge enabled · mergeStateStatus BLOCKED · state OPEN
+                           commit 2: c03 monthly_debts 600 → 475 (ratio 0.35), push 13:40:24Z
+                           merged 13:40:56Z by app/github-actions → 759e8f3
+                           fix push → merged, no click: 32 s
+```
+
+So the brief's step 4 test **passes**: the break was blocked, and the fix merged
+with no click. #2 also turned auto-merge on for itself, as predicted in §4.9.
+
+**R2 confirmed, measured:** a merge made through `GITHUB_TOKEN` starts **no
+workflow on `main`**.
+
+```
+manual merge #1 18d980b 13:35:11Z → harness push run created 13:35:15Z (4 s)
+auto-merge  #2 224f97c 13:36:39Z → gh api …/commits/224f97c/check-runs → total_count 0 at 13:39:19Z (2 min 40 s)
+gh run list --branch main → only the 18d980b run
+```
+
+`main` is therefore not re-checked after an auto-merge, and step 5's publish
+would never fire. See D10.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -381,7 +409,9 @@ These are open questions. Several of them are the lab's own measurements:
 - **Inputs**: `monthly_income`, `monthly_debts`, `new_loan_payment` (numbers,
   currency-free).
 - **Ratio** `r = (monthly_debts + new_loan_payment) / monthly_income`.
-- **Rule** (invented): `r ≤ 0.40` → `approve`; `r > 0.40` → `decline`;
+- **Rule** (invented): `r ≤ max_ratio` → `approve`; otherwise `decline`, with
+  `max_ratio` in `engine/rules.json` (0.40 at first, **0.35 since PR #3**, the
+  step-4 test);
   `monthly_income ≤ 0` or missing → `refer`.
 - **Output**: `{decision, ratio, reasons: [codes]}`. Reason codes are
   `RATIO_WITHIN_LIMIT`, `RATIO_OVER_LIMIT` and `NO_INCOME`.
@@ -390,7 +420,7 @@ These are open questions. Several of them are the lab's own measurements:
 |---|---|---|---|---|
 | `c01-comfortable` | 4000 | 500 | 400 | approve (0.225) |
 | `c02-stretched` | 3000 | 900 | 600 | decline (0.50) |
-| `c03-at-limit` | 2500 | 600 | 400 | approve (0.40, boundary) |
+| `c03-at-limit` | 2500 | ~~600~~ **475** | 400 | approve (~~0.40~~ **0.35**, boundary; moved by PR #3) |
 | `c04-no-income` | 0 | 200 | 300 | refer |
 
 Each case is `cases/<id>.json`: `{id, input, expected: {decision, reasons}}`.
@@ -507,7 +537,7 @@ the fine-grained token and stores it as a secret.
 | 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded. **Done 2026-12-04** (§4.6) |
 | 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded |
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
-| 4 | Auto-merge | Breaking pull request stays open; fix merges with no click |
+| 4 | Auto-merge | Breaking pull request stays open; fix merges with no click. **Done 2026-12-04** (§4.10), but see D10 |
 | 5 | `/vv` page | Updates after a merge; merge → page minutes recorded |
 | 6 | API + OpenAPI | Contract test green in `vv run` |
 | 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
@@ -600,6 +630,22 @@ mock data, which may drift from the engine. (c) Run the engine in the browser
 `explainer` as the skill, and `demo-vN` tags are as proposed here unless changed.
 **Recommend as proposed.**
 
+**D10 (new, 2026-12-04). What identity turns on auto-merge**, given that
+`GITHUB_TOKEN` merges start nothing on `main` (§4.10).
+(a) **A GitHub App** owned by `nsejim`, installed on the lab repositories. The
+workflow mints a short-lived token with `actions/create-github-app-token`,
+using the App ID and private key stored as secrets. Merges are attributed to
+the app and do start workflows. Setup takes about 10 min, there is nothing to
+renew, it is not tied to a person, and it can also serve D7 (UI repo → main
+repo dispatch). (b) **A fine-grained personal token** (this repo, contents and
+pull requests write) stored as a secret. Setup takes 2 min, but merges appear
+as `nsejim`, it expires, and it is bound to one person. (c) **Keep
+`GITHUB_TOKEN`** and have the merge trigger the publish by other means, e.g.
+the `automerge` workflow waiting for the merge, then calling `workflow_dispatch`
+(which `GITHUB_TOKEN` *can* trigger). That avoids secrets, but it is a polling
+job and easy to get wrong. **Recommend (a)**, because it is the pattern a real
+harness would need, and the lab is for learning it.
+
 ---
 
 ## 8. Risks
@@ -609,9 +655,10 @@ mock data, which may drift from the engine. (c) Run the engine in the browser
   as a finding against the "works without installing anything" target; it
   is not worked around.
 - **R2. Merges done through `GITHUB_TOKEN` may not start the deploy workflow**
-  (§4.5). Mitigations, in order: trigger the deploy with `workflow_run` on the
-  `harness` workflow completing on `main`, or turn on auto-merge with the D7
-  token instead of `GITHUB_TOKEN`. Measured in steps 4–5.
+  (§4.5). **Confirmed 2026-12-04** (§4.10). The first mitigation written here,
+  `workflow_run` on `harness` completing on `main`, **cannot work**, because
+  `harness` does not run on `main` at all after such a merge. The remaining
+  options are in D10.
 - **R3. Lovable and branch protection.** Lovable may only sync to the default
   branch, or may fight the pull-request rule. That would be a lab finding, not
   something to bypass.
