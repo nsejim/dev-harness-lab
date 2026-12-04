@@ -1,0 +1,504 @@
+---
+id: "0001"
+title: Dev harness lab
+status: draft            # draft · approved · building · shipped · abandoned
+owner: Jimmy (playing the product owner)
+started: 2026-12-04
+shipped:
+commits:
+summary: >
+  A toy "loan affordability" project used to learn, end to end, how a harness
+  lets any AI tool (Claude Code on the web, ChatGPT Codex, Lovable) propose a
+  change, runs the same checks on every change whoever wrote it, merges what
+  passes and publishes it, and to measure how fast and how reliably that works.
+---
+
+# Dev harness lab: specification
+
+Written 2026-12-04 against: the lab brief (`dev-harness-lab-brief.md`), the
+"Harness way of working" one-pager (2GuiZ, cited by title only, see D2), this
+Mac's tooling, and the GitHub API for account `nsejim`. No branch or commit
+exists yet.
+
+> **Revised 2026-12-04 at the owner's request.** The first draft framed the lab
+> as a rehearsal for another project and its release criteria. The owner asked
+> for the lab to be **pure self-training, independent of any project**. The
+> brief was rewritten to match. Every reference to that project was removed
+> from this spec, that project's release criteria became the lab's own
+> **targets**, and D1 (what to do with a brief that named that project) is
+> resolved; see §4.1 and §7.
+
+---
+
+## 1. Intent
+
+**What.** Build the development harness once, on a toy, so its moving parts are
+understood before they are used for real. Three tools play the people who change
+the product:
+
+- **Claude Code on the web** and **ChatGPT Codex** change the engine, rules,
+  cases and agent skill in `dev-harness-lab`, each on its own branch (`claude/…`,
+  `codex/…`).
+- **Lovable** builds the one-screen UI in `dev-harness-lab-ui` on a `lovable`
+  branch.
+- **The harness** (Jimmy + Claude Code) owns `harness/`, `deploy/`, `.github/`.
+
+Every change arrives as a pull request. The same checks run on it whatever tool
+wrote it. Green merges itself, and red is blocked with the reason shown on the
+pull request. After each merge the harness publishes the UI and a scores page
+(`/vv`) to GitHub Pages ("dev"). A version tag freezes a "demo" copy (standing in
+for acceptance).
+
+**Why.** Self-training: Jimmy learns the architecture by building it once,
+independent of any project, so it can later be applied anywhere with known
+costs and limits. The lab must bring back **real numbers** against its targets
+(section 5.8), not an impression that "it worked".
+
+**Non-goals.**
+
+- No real credit logic, no real data, nothing from any real project (§3.1).
+- No server, no acceptance or production environment. Pages is the only "dev",
+  and a tag is the only "acceptance".
+- No AI gateway, no shadow mode, no kill switch. Those belong to the real
+  project's later phases.
+- No polish: one screen, four cases, one toy agent. Breadth of the loop
+  matters, not depth of any lane.
+- Nothing installed on the Mac beyond what is already there (§4.2).
+
+---
+
+## 2. What already exists
+
+Measured 2026-12-04. **Nothing yet: this is a greenfield build.**
+
+- The lab folder contains only `dev-harness-lab-brief.md` (and now this spec).
+  It is not a git repository.
+- `nsejim/dev-harness-lab` exists since 2026-12-04 10:30 UTC: public, **empty**
+  (no commit, no branch, no README), with none of the setup settings applied yet
+  (§4.3.1). `nsejim/dev-harness-lab-ui` does not exist yet.
+- Reusable outside the lab: the `spec` skill and its template (copied to
+  `docs/specs/TEMPLATE.md`), and cached Docker images `python:3.12-slim`,
+  `node:22` and `zenika/alpine-chrome` (§4.2).
+
+---
+
+## 3. Constraints
+
+### 3.1 Content (hard)
+
+- **Toy content only**: an invented affordability ratio, one invented threshold
+  rule, four invented cases. Nothing from any real project or organisation goes
+  into the repository, the commit messages, the Claude/Codex/Lovable sessions
+  or the Pages site. That includes names in file paths and in this spec.
+- Both repositories are **public** (fake content). Anything committed is
+  published.
+
+### 3.2 Process
+
+- Spec first: no code before this spec is `approved`.
+- **Commit and push only when Jimmy asks.**
+- Decisions in section 7 are the owner's, not the implementer's.
+
+### 3.3 Environment
+
+- Local work runs in **Docker** only. The Mac has Docker Desktop 28.0.4 (§4.2).
+  Nothing new is installed with brew/npm/pip on the host.
+- GitHub Free features only: rulesets with required checks, auto-merge and Pages
+  are expected to work on public repositories (stated in the brief, **not
+  verified** here, see §4.5).
+- CI runners are linux/amd64, the Mac is arm64 (§4.2). The image must build on
+  both, so it uses only multi-arch base images.
+
+### 3.4 Contracts the lanes share
+
+| Contract | Location | Read by |
+|---|---|---|
+| Repository rules, lane folders, the test command | `AGENTS.md`; `CLAUDE.md` = `@AGENTS.md` + Claude specifics | Codex, Claude Code |
+| Cases | `cases/*.json` (one folder) | engine check, agent evaluation, UI browser test |
+| Engine API | `engine/openapi.yaml` | engine contract test, UI contract check |
+| Agent skill | `skills/<name>/` (skill, allowed tools, output contract, threshold) | agent evaluation |
+| UI tool knowledge | UI repo `LOVABLE.md` / project knowledge: API address, field names | Lovable |
+| Test command | `vv run --case <id>` · `vv run` | sessions and CI, identical |
+
+### 3.5 What must not break
+
+- `main` in either repository only ever receives commits whose required check
+  was green. **No bypass in steady state.**
+- The four cases keep their expected answers unless a pull request in the logic
+  lane changes them deliberately.
+
+---
+
+## 4. Evidence
+
+All probes run 2026-12-04 from the Mac (Darwin 25.6.0, arm64), unless stated.
+
+### 4.1 Lab folder
+
+```
+$ find . 
+.
+./dev-harness-lab-brief.md
+```
+
+*First draft:* the brief named another project (header and constraints), so
+it could not be committed to a public repository.
+
+*Revised 2026-12-04:* the brief was rewritten as a standalone self-training
+brief. A search of both the brief and this spec for the earlier project's names
+and for the words used to refer to it now finds nothing (the only remaining hit
+is the generic rule "nothing from any real project").
+
+### 4.2 Local tooling
+
+```
+docker: /usr/local/bin/docker   28.0.4 / server 28.0.4   Docker Desktop aarch64 cpus=10
+git, gh, node (v22.17.0 via nvm), python3, brew: present
+cached images: python:3.12-slim 144MB · node:22 1.13GB · zenika/alpine-chrome 666MB · nginx:alpine · alpine
+```
+
+Container start-up floor, `docker run --rm python:3.12-slim python -c 'print("ok")'`,
+three runs, image cached: **0.32 s · 0.35 s · 0.47 s**. Container start-up alone
+leaves the "session loop < 10 s" target with a wide margin on the Mac. That is an
+upper bound on overhead only; no case has been run yet.
+
+### 4.3 GitHub
+
+```
+$ gh auth status   → logged in as nsejim, scopes: admin:public_key, gist, project, read:org, repo
+$ gh api repos/nsejim/dev-harness-lab      → 404 Not Found
+$ gh api repos/nsejim/dev-harness-lab-ui   → 404 Not Found
+$ gh api user --jq .plan.name              → null   (token cannot read the plan)
+```
+
+The first probe ran at about 11:10 CET, before the repository was created.
+
+#### 4.3.1 Repository created: probe 2026-12-04 11:31 CET
+
+```
+$ gh api repos/nsejim/dev-harness-lab
+  visibility public · default_branch main · created_at 2026-12-04T10:30:59Z
+  allow_auto_merge false · delete_branch_on_merge false · has_pages false
+  allow_squash_merge true · allow_merge_commit true · allow_rebase_merge true
+$ …/contents                          → 404 "This repository is empty."
+$ …/commits                           → 409 "Git Repository is empty."
+$ …/branches                          → []
+$ …/rulesets                          → []
+$ …/branches/main/protection          → 404 "Branch not found"
+$ …/actions/permissions               → enabled true · allowed_actions all
+$ …/actions/permissions/workflow      → default_workflow_permissions read · can_approve_pull_request_reviews false
+$ …/pages                             → 404
+$ gh api repos/nsejim/dev-harness-lab-ui → 404
+```
+
+Against the brief's GitHub setup:
+
+| Setup step | State |
+|---|---|
+| 1. Public repo | done. It was created **without** a README, unlike the brief, which suits D6(a): the skeleton becomes the first commit |
+| 2. Allow auto-merge · delete head branches | **not yet** (both false) |
+| 3. Ruleset on `main` | **not yet** (none). As D6(a) proposes, it waits until the skeleton is pushed |
+| 4. Workflow permissions read and write · Actions may create pull requests | **not yet** (read · false) |
+| 5. Pages source: GitHub Actions | **not yet** (no Pages site) |
+| 6–8. Claude web, Codex, Lovable access | not observable from here |
+
+With an empty repository, the 404 on rulesets and Pages in §4.3 is now
+explained rather than assumed.
+
+#### 4.3.2 Re-probe 2026-12-04 11:57 CET
+
+```
+$ gh api repos/nsejim/dev-harness-lab   → allow_auto_merge true · delete_branch_on_merge true · has_pages false
+                                          pushed_at 2026-12-04T10:31:00Z (unchanged: still empty)
+$ …/rulesets                            → []
+$ …/actions/permissions/workflow        → default_workflow_permissions read · can_approve_pull_request_reviews false
+$ …/pages                               → 404
+$ gh api repos/nsejim/dev-harness-lab-ui → 404
+```
+
+So step 2 is **done**, and steps 4 and 5 are still **not done**. Step 3 is waiting,
+as intended. *Not verified:* whether GitHub lets Pages be set to "GitHub
+Actions" while the repository has no commits. If the settings page refuses,
+step 5 moves to after the skeleton push.
+
+#### 4.3.3 Re-probe 2026-12-04 12:00 CET
+
+```
+$ …/actions/permissions/workflow  → default_workflow_permissions write · can_approve_pull_request_reviews true
+$ …/pages                         → build_type workflow · html_url https://nsejim.github.io/dev-harness-lab/
+                                    public true · https_enforced true · status null
+$ …/rulesets                      → []
+repository still empty (pushed_at 2026-12-04T10:31:00Z); dev-harness-lab-ui → 404
+```
+
+Steps 2, 4 and 5 are **done**. This also settles the open point in §4.3.2: Pages
+*can* be set to "GitHub Actions" on an empty repository. Step 3 (ruleset) waits
+for the skeleton push, per D6(a). The site will be at
+`https://nsejim.github.io/dev-harness-lab/`, with `/vv` beneath it.
+
+The rulesets, Pages and Actions-permission probes on `dev-harness-lab` also
+returned 404, which is consistent with the repository not existing.
+
+### 4.4 Architecture source
+
+The "Harness way of working" one-pager (2GuiZ) was read on 2026-12-04. What this
+spec takes from it: lanes push to their own branches. The same checks run
+whoever wrote the change ("reference cases scored, agent evaluations, API
+contract respected, screens tested on cases, each lane in its own folders").
+Green merges automatically. The harness combines the latest green UI, engines,
+skills and harness into one version. There are three loops: session (seconds,
+never blocks), pull request (minutes, blocks only the merge) and dev (minutes
+after merge). The merge gate is decided by the checks; the release gate by
+the product owner on scores. It is cited by title only (D2).
+
+### 4.5 Not verified
+
+These are open questions. Several of them are the lab's own measurements:
+
+- **Claude Code on the web**: whether Docker runs there, whether it has network,
+  whether it can read env vars, and what branch names it uses (assumed
+  `claude/…`). This is **step 2's measurement**.
+- **Codex**: whether it reads `AGENTS.md` unprompted, and what branch prefix it
+  uses (assumed `codex/…`). This is **step 10's measurement**.
+- **Lovable**: whether it can sync on a `lovable` branch while `main` is
+  protected, and whether it creates the repository under `nsejim`. Measured in
+  step 7.
+- **GitHub Free**: that the account is on Free, and that rulesets with required
+  checks, auto-merge and Actions-based Pages all work on public repos. These
+  come from the brief and were not probed; they are checked in setup.
+- **Whether a merge triggers the deploy**: when auto-merge is turned on by a
+  workflow using `GITHUB_TOKEN`, the merge may not trigger the Pages deploy
+  (GitHub does not start workflows from `GITHUB_TOKEN`-caused events). This is
+  recalled from GitHub's documentation, not tested. See risk R2.
+- CI minutes per run, and pull-request-to-scores time: not measured yet (step 3).
+
+---
+
+## 5. Proposed behaviour
+
+### 5.1 The toy domain (invented)
+
+- **Inputs**: `monthly_income`, `monthly_debts`, `new_loan_payment` (numbers,
+  currency-free).
+- **Ratio** `r = (monthly_debts + new_loan_payment) / monthly_income`.
+- **Rule** (invented): `r ≤ 0.40` → `approve`; `r > 0.40` → `decline`;
+  `monthly_income ≤ 0` or missing → `refer`.
+- **Output**: `{decision, ratio, reasons: [codes]}`. Reason codes are
+  `RATIO_WITHIN_LIMIT`, `RATIO_OVER_LIMIT` and `NO_INCOME`.
+
+| Case | Income | Debts | New payment | Expected |
+|---|---|---|---|---|
+| `c01-comfortable` | 4000 | 500 | 400 | approve (0.225) |
+| `c02-stretched` | 3000 | 900 | 600 | decline (0.50) |
+| `c03-at-limit` | 2500 | 600 | 400 | approve (0.40, boundary) |
+| `c04-no-income` | 0 | 200 | 300 | refer |
+
+Each case is `cases/<id>.json`: `{id, input, expected: {decision, reasons}}`.
+
+### 5.2 Repository layout: `dev-harness-lab`
+
+```
+AGENTS.md              rules, lanes, the test command (all agents)
+CLAUDE.md              @AGENTS.md + Claude-specific notes
+cases/                 the 4 cases                         — logic lane
+engine/                engine + api + openapi.yaml          — logic lane
+skills/explainer/      the one toy agent skill              — logic lane
+harness/               vv CLI, scorers, lane check, page    — harness lane
+deploy/                Dockerfile, combine + publish        — harness lane
+.github/               workflows                            — harness lane
+docs/specs/            specs                                — harness lane
+```
+
+**Lane rule** (checked on each pull request): the branch prefix decides which
+folders may change. `claude/`, `codex/` → `cases/ engine/ skills/` only.
+`harness/` → anything. Any other prefix → red.
+
+### 5.3 The `vv` command
+
+- `vv run --case <id>` scores one case, then prints expected · got · gap. It
+  should take seconds.
+- `vv run` covers all cases (engine and agent evaluation) and writes
+  `out/scores.json` plus a markdown table.
+- `vv` is a stdlib-only script (language: D3), so the **same command runs in
+  the Docker image (Mac, CI) and directly with the platform interpreter** if a
+  web session has no Docker. Exit code is non-zero when any case fails or the
+  agent is under threshold.
+
+### 5.4 The toy agent: `skills/explainer/`
+
+Turns an engine result into a one-paragraph explanation. The skill folder holds
+`SKILL.md`, `allowed-tools`, `output.schema.json`, `threshold` (e.g. 4/4).
+Evaluation runs on the shared cases and checks that the explanation matches the
+schema, states the same decision as the engine, and names every reason code. It
+is deterministic or LLM-backed depending on D4.
+
+### 5.5 Pull request loop and merge (steps 3–4)
+
+- One workflow `harness` on every pull request to `main`: lane check → build
+  image → `vv run` → post or update the score table as a pull-request comment →
+  one **required check named `harness`** that sums up the outcome. A single name
+  avoids skipped jobs blocking or slipping through.
+- Auto-merge is enabled on each pull request by a workflow step (D5), so green
+  merges with no click and red stays open with the table explaining why.
+- Ruleset on `main`: pull request required, `harness` required, no force push,
+  0 approvals (the merge gate is the checks, §4.4), and no bypass after setup (D6).
+
+### 5.6 Engine API (step 6)
+
+`POST /decide` (case input → engine output), `GET /cases` and `GET /health`,
+described in `engine/openapi.yaml`. The API only serves CI and local runs. A
+contract test checks responses against the OpenAPI file. The API is not hosted
+anywhere (no server).
+
+### 5.7 UI repository and combine (steps 7–9)
+
+- Lovable builds one screen: pick or enter a case → decision, ratio, reasons. It
+  uses `VITE_API_URL` when set, or bundled mock data otherwise.
+- UI repo: Lovable works on `lovable`. A workflow opens or updates the pull
+  request `lovable → main` and enables auto-merge. That pull request's checks:
+  build · contract check against `engine/openapi.yaml` fetched from
+  `dev-harness-lab@main` · lane check (Lovable may not touch `.github/`) ·
+  browser test, which starts the engine container and the UI and plays the four
+  cases.
+- **Combine** (in `dev-harness-lab`, D7): after a merge in either repo, build
+  the latest green UI from `dev-harness-lab-ui@main` and `/vv` from the latest
+  scores, then publish both to one Pages site (`/` UI, `/vv` scores).
+- **The published UI cannot call the API, because nothing hosts it.** The
+  combine step runs the real engine on the four cases and bakes those answers
+  in as the UI's data. Pages then shows real engine answers, for the four cases
+  only, and says so on screen (D8).
+- `git tag demo-vN` → the same combine, published under `/demo/vN/`, frozen.
+
+### 5.8 Measurements to bring back
+
+Filled in during the build, each with date and how measured.
+
+| Target | Lab measurement | Result |
+|---|---|---|
+| Works without installing anything | Claude Code web: Docker / network / env vars | — |
+| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | — |
+| Every push checked | minutes push → table on pull request | — |
+| Merge + deploy < 10 min | minutes merge → page updated | — |
+| Scores readable | screenshot of `/vv` | — |
+| Lovable under the pull-request rule | sync on `lovable` with `main` protected | — |
+| Tool independence | Claude vs Codex, same change: same checks, same result, `AGENTS.md` followed | — |
+
+Plus the four **deliberate failures**, each of which must be blocked before
+`main`, recorded with its pull-request link:
+
+1. Lovable edits outside the UI.
+2. A skill change breaks a case.
+3. The UI breaks the API contract.
+4. A coding agent tries to merge red.
+
+---
+
+## 6. Work required
+
+**Jimmy (GitHub and tool setup, unblocks the rest)**: brief steps 1–8, with
+the ruleset created after the docs-only first commit, and `harness` added as required after its first run (D6). Settings for the UI
+repo are done once Lovable has created it. If D7 uses a token, Jimmy creates
+the fine-grained token and stores it as a secret.
+
+**Build (Claude Code + Jimmy)**, each step verifiable on its own:
+
+| # | Piece | Done when |
+|---|---|---|
+| 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded |
+| 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded |
+| 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
+| 4 | Auto-merge | Breaking pull request stays open; fix merges with no click |
+| 5 | `/vv` page | Updates after a merge; merge → page minutes recorded |
+| 6 | API + OpenAPI | Contract test green in `vv run` |
+| 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
+| 8 | UI checks | Field rename in Lovable → its pull request blocked |
+| 9 | Combine + publish | UI + `/vv` on Pages after a merge in either repo; `demo-v1` frozen |
+| 10 | Second author | Same skill change via Claude web and Codex; results compared |
+
+---
+
+## 7. Decisions needed
+
+**D1. The brief in the repository.** *Resolved 2026-12-04:* the owner had it
+rewritten without any project reference (§4.1), which removes the original
+question (it named another project). What remains: (a) commit it at the root as the
+lab's origin document; (b) leave it out, since this spec carries the intent.
+**Recommend (a).** It is short and explains why the lab exists.
+**Decided 2026-12-04: (a)**, which the owner chose by approving the first commit
+with the brief in it.
+
+**D2. The architecture one-pager.** It is generic 2GuiZ material, stored
+outside the lab. (a) Cite by title only, as now. (b) Copy it into `docs/` so
+the lab is self-contained. **Recommend (b)**, now that the lab stands alone,
+as long as the copy carries no project names (to be checked before copying).
+
+**D3. Engine and `vv` language.** (a) Python, stdlib only: `python:3.12-slim`
+is cached and starts in 0.3–0.5 s, and it runs directly where Docker is
+missing. (b) Node/TypeScript: the same language as the Lovable UI, but a 1.1 GB
+image locally and more dependencies. **Recommend (a).** The OpenAPI file, not a
+shared language, is the contract with the UI.
+
+**D4. The toy agent.** (a) Deterministic (template). It needs no API key, gives
+a free and repeatable evaluation, and step 10 still compares the *coding*
+tools. (b) LLM-backed: realistic, but needs a key in CI (a secret in a public
+repository) and adds cost and flakiness. (c) (a) now, with (b) behind an env
+var later, which also exercises the "can the web session read env vars" probe.
+**Recommend (c).**
+
+**D5. Who turns on auto-merge.** (a) A workflow turns it on for every pull
+request: no click, at the cost of risk R2. (b) The author turns it on per pull
+request, which takes one click and contradicts "no click". **Recommend (a)**,
+with R2 tested in step 4.
+
+**D6. First commit vs ruleset.** (a) Push the skeleton first, then create the
+ruleset: no bypass list at all. (b) Ruleset first with Jimmy on bypass.
+**Recommend (a).**
+**Revised and decided 2026-12-04:** a ruleset needs `main` to exist, and the
+skeleton cannot be pushed before this spec is approved. So the first commit is
+**docs only** (brief, spec, `docs/specs/`), pushed straight to `main`. Then the
+ruleset is created without the status-check rule and with no bypass. The
+skeleton arrives as the first pull request, and once `harness` has run on it,
+`harness` is added as a required check. The owner chose this ("go ahead") over
+pushing the skeleton directly.
+
+**D7. How the main repo learns of a UI merge.** (a) The UI repo's merge workflow
+sends `repository_dispatch` to `dev-harness-lab`. This needs a fine-grained
+token (contents read, actions write) stored as a secret in the UI repo.
+(b) A schedule in the main repo polls every N minutes: no token, but it breaks
+the "< 10 min" criterion if N is large. (c) A git submodule bumped by a pull
+request: more machinery. **Recommend (a).**
+
+**D8. What the published UI shows with no server.** (a) Real engine answers for
+the four cases, baked in at combine time, labelled as such. (b) Lovable's own
+mock data, which may drift from the engine. (c) Run the engine in the browser
+(Pyodide), which is heavy and off-goal. **Recommend (a).**
+
+**D9. Naming.** Repository names, `vv`, `harness` as the required-check name,
+`explainer` as the skill, and `demo-vN` tags are as proposed here unless changed.
+**Recommend as proposed.**
+
+---
+
+## 8. Risks
+
+- **R1. Claude Code web has no Docker.** The `vv` script must then run on the
+  session's interpreter (§5.3). If it has no Python either, step 2 records that
+  as a finding against the "works without installing anything" target; it
+  is not worked around.
+- **R2. Merges done through `GITHUB_TOKEN` may not start the deploy workflow**
+  (§4.5). Mitigations, in order: trigger the deploy with `workflow_run` on the
+  `harness` workflow completing on `main`, or turn on auto-merge with the D7
+  token instead of `GITHUB_TOKEN`. Measured in steps 4–5.
+- **R3. Lovable and branch protection.** Lovable may only sync to the default
+  branch, or may fight the pull-request rule. That would be a lab finding, not
+  something to bypass.
+- **R4. The lane check relies on branch prefixes** that the tools choose
+  (§4.5). If Claude web or Codex use other prefixes, the lane map is adjusted
+  and the change recorded here.
+- **R5. Leakage through a tool session.** Pasting material from any real project
+  into Claude web, Codex or Lovable would publish it. The rule is in
+  `AGENTS.md` and in each session's first message.
+- **R6. arm64 vs amd64.** Only multi-arch bases are used, and the image used by
+  the UI repo's CI is built in CI, not pushed from the Mac.
+- Left deliberately unfinished: acceptance and production stages, AI gateway,
+  shadow mode, kill switch, pseudonymised data.
