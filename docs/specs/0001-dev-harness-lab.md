@@ -595,6 +595,46 @@ VV_PORT=8765 bin/vv serve → /health {"status": "ok", "max_ratio": 0.35}
   OPTIONS /decide (Origin: https://example.lovable.app) → 204 · Access-Control-Allow-Origin: *
 ```
 
+### 4.18 UI repository created by Lovable: probe 2026-12-04 21:18Z
+
+Owner's screenshot: the Lovable Git panel shows repository
+`nsejim/dev-harness-lab-ui`, **branch `main`**, "In sync with GitHub".
+
+```
+gh api repos/nsejim/dev-harness-lab-ui → visibility PRIVATE · default_branch main · created 21:17:12Z
+  allow_auto_merge false · delete_branch_on_merge false · has_pages false
+branches → [main]
+commits  → 5f535ad 2026-12-01 Lovable "template: tanstack_start_ts_current-…"
+           f83464e 21:16:42Z gpt-engineer-app[bot] "Add Affordability lab decision screen with mock data"
+           8b0e9b4 21:17:19Z Lovable "Add project README"
+rulesets → 403 "Upgrade to GitHub Pro or make this repository public to enable this feature."
+actions/permissions/workflow → read · can_approve false · pages → 404
+package.json scripts: dev/build = vite · test = vitest · lockfile bun.lock
+vite.config.ts → @lovable.dev/vite-tanstack-config; comment: "nitro (build-only using cloudflare as a default target)"
+AGENTS.md → Lovable block between <!-- LOVABLE:BEGIN/END -->; "Rules outside this block are the project's own."
+public/mock/cases.json → [{"id":"c01-comfortable","input":{…},"expected":"approve"}, …]
+public/mock/decisions.json → decisions match the engine; "explanation" texts written by Lovable
+```
+
+Findings:
+- **The repository is private**, unlike the brief, and **a private repository
+  on GitHub Free cannot have a ruleset** (403, measured). It must be made
+  public before step 8.
+- **Lovable syncs to `main`.** Its first two commits landed there unreviewed.
+  This was harmless because nothing protects `main` yet. The `lovable` branch
+  from the brief still has to be set in Lovable.
+- **First contract drift, before any check exists:** the mock `cases.json`
+  gives `expected` as a string, while the API's `Case.expected` is an object
+  (`engine/openapi.json`). Step 8's contract check must compare the mocks with
+  the contract, not only the live calls.
+- **The UI is TanStack Start built for a Cloudflare Worker (SSR), not a static
+  SPA.** GitHub Pages serves static files only, so step 9 needs a static or SPA
+  build of this app. *Not verified* whether the Lovable config allows one. See
+  R9.
+- The UI repo needs its own Actions settings (auto-merge, delete branches,
+  workflow write) and the harness app installed (D7, D10). It does **not** need
+  its own Pages: the UI is published from this repository (§5.7).
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -911,5 +951,10 @@ the reusable pattern. The owner chose (a).
   image step that downloads (pip, npm, apt, Playwright browsers) builds in CI
   but not in a web session. Keep images buildable offline, or pre-build and
   pull them; the daemon itself *can* pull.
+- **R9. The Lovable UI may not build as a static site** (§4.18). Lovable's
+  TanStack Start template targets a Cloudflare Worker. If it cannot produce a
+  static SPA, D8/step 9 (UI on Pages) needs another route: a SPA build option,
+  prerendering, or a static host that runs Workers, which changes the "no
+  server" constraint. To be investigated before step 9.
 - Left deliberately unfinished: acceptance and production stages, AI gateway,
   shadow mode, kill switch, pseudonymised data.
