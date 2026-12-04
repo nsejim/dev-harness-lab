@@ -1,0 +1,105 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "dev-harness-lab engine",
+    "version": "1.0.0",
+    "description": "Invented loan-affordability engine for a training lab. Toy rules only: not a real credit decision."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "The engine is up.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Health"}}}
+          }
+        }
+      }
+    },
+    "/cases": {
+      "get": {
+        "operationId": "listCases",
+        "description": "The reference cases shared by the engine, agent and UI checks.",
+        "responses": {
+          "200": {
+            "description": "All cases.",
+            "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Case"}}}}
+          }
+        }
+      }
+    },
+    "/decide": {
+      "post": {
+        "operationId": "decide",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DecideRequest"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "The decision, its reasons and a plain-language explanation.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DecideResponse"}}}
+          },
+          "400": {
+            "description": "The request body is not valid.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "max_ratio"],
+        "properties": {
+          "status": {"type": "string", "enum": ["ok"]},
+          "max_ratio": {"type": "number"}
+        }
+      },
+      "DecideRequest": {
+        "type": "object",
+        "required": ["monthly_debts", "new_loan_payment"],
+        "properties": {
+          "monthly_income": {"type": "number", "nullable": true, "description": "Missing, null or <= 0 means refer (NO_INCOME)."},
+          "monthly_debts": {"type": "number"},
+          "new_loan_payment": {"type": "number"}
+        }
+      },
+      "DecideResponse": {
+        "type": "object",
+        "required": ["decision", "ratio", "reasons", "explanation"],
+        "properties": {
+          "decision": {"type": "string", "enum": ["approve", "decline", "refer"]},
+          "ratio": {"type": "number", "nullable": true},
+          "reasons": {"type": "array", "items": {"type": "string", "enum": ["RATIO_WITHIN_LIMIT", "RATIO_OVER_LIMIT", "NO_INCOME"]}},
+          "explanation": {"type": "string"}
+        }
+      },
+      "Case": {
+        "type": "object",
+        "required": ["id", "input", "expected"],
+        "properties": {
+          "id": {"type": "string"},
+          "input": {"$ref": "#/components/schemas/DecideRequest"},
+          "expected": {
+            "type": "object",
+            "required": ["decision", "ratio", "reasons"],
+            "properties": {
+              "decision": {"type": "string", "enum": ["approve", "decline", "refer"]},
+              "ratio": {"type": "number", "nullable": true},
+              "reasons": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {"error": {"type": "string"}}
+      }
+    }
+  }
+}

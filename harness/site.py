@@ -65,6 +65,16 @@ def _inputs(inp: dict) -> str:
                       for k, v in inp.items())
 
 
+def _contract(checks) -> str:
+    if not checks:
+        return ""
+    items = "".join(
+        f"<li>{_pill('pass' if c['ok'] else 'FAIL')} {escape(c['check'])}"
+        + (f" <span class=\"gap\">{escape(c['detail'])}</span>" if c['detail'] and not c['ok'] else "")
+        + "</li>" for c in checks)
+    return f'<h2 style="font-size:18px;margin:28px 0 8px">API contract</h2><ul style="list-style:none;padding:0;margin:0;line-height:2">{items}</ul>'
+
+
 def render_vv(scores: dict, sha: str, repo: str, run_id: str, built_at: str) -> str:
     ok = scores["ok"]
     verdict = ('<span class="verdict ok">green</span>' if ok
@@ -80,6 +90,8 @@ def render_vv(scores: dict, sha: str, repo: str, run_id: str, built_at: str) -> 
             f"<td>{_pill(r['engine'])}</td>"
             f"<td>{_pill(r['agent'])}</td>"
             f"<td>{_gap(r['agent_gap'])}</td>"
+            f"<td>{_pill(r.get('api', 'n/a'))}</td>"
+            f"<td>{_gap(r.get('api_gap', '—'))}</td>"
             "</tr>"
         )
     commit = escape(sha[:7]) if sha else "local"
@@ -94,11 +106,13 @@ def render_vv(scores: dict, sha: str, repo: str, run_id: str, built_at: str) -> 
 <div class="stats">
   <div><b>{escape(scores['engine'])}</b><span>engine cases passing</span></div>
   <div><b>{escape(scores['agent'].split(' ')[0])}</b><span>agent <code>explainer</code> ({escape(scores['agent'].split('(')[-1].rstrip(')'))})</span></div>
+  <div><b>{escape(scores.get('api', 'n/a'))}</b><span>API contract checks (<a href="../openapi.json">openapi.json</a>)</span></div>
 </div>
 <div class="scroll"><table>
-<thead><tr><th>Case</th><th>Expected</th><th>Got</th><th>Gap</th><th>Engine</th><th>Agent</th><th>Agent gap</th></tr></thead>
+<thead><tr><th>Case</th><th>Expected</th><th>Got</th><th>Gap</th><th>Engine</th><th>Agent</th><th>Agent gap</th><th>API</th><th>API gap</th></tr></thead>
 <tbody>{''.join(rows)}</tbody>
 </table></div>
+{_contract(scores.get('contract', []))}
 <footer>Commit {commit}{run} · built <time datetime="{escape(built_at)}" id="built">{escape(built_at)}</time> ·
 <a href="scores.json">scores.json</a> · toy content: invented rule and cases, for training only.</footer>
 """
@@ -109,7 +123,7 @@ def render_home() -> str:
     body = """
 <h1>dev-harness-lab</h1>
 <p class="sub">A training lab: any AI tool proposes a change, the same checks run, green merges and is published here.</p>
-<p><a href="vv/">Scores on main (/vv)</a></p>
+<p><a href="vv/">Scores on main (/vv)</a> · <a href="openapi.json">Engine API contract (openapi.json)</a></p>
 <p class="none">The one-screen UI will be published here at step 9.</p>
 """
     return _page("dev-harness-lab", body)
@@ -123,4 +137,6 @@ def build(scores: dict, out: Path, sha: str = "", repo: str = "", run_id: str = 
     (site / "vv" / "index.html").write_text(render_vv(scores, sha, repo, run_id, built_at))
     stamped = dict(scores, commit=sha, built_at=built_at)
     (site / "vv" / "scores.json").write_text(json.dumps(stamped, indent=2) + "\n")
+    spec = Path(__file__).resolve().parent.parent / "engine" / "openapi.json"
+    (site / "openapi.json").write_text(spec.read_text())
     return site

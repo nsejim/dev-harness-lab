@@ -115,7 +115,7 @@ Measured 2026-12-04. **Nothing yet: this is a greenfield build.**
 |---|---|---|
 | Repository rules, lane folders, the test command | `AGENTS.md`; `CLAUDE.md` = `@AGENTS.md` + Claude specifics | Codex, Claude Code |
 | Cases | `cases/*.json` (one folder) | engine check, agent evaluation, UI browser test |
-| Engine API | `engine/openapi.yaml` | engine contract test, UI contract check |
+| Engine API | `engine/openapi.json` | engine contract test, UI contract check |
 | Agent skill | `skills/<name>/` (skill, allowed tools, output contract, threshold) | agent evaluation |
 | UI tool knowledge | UI repo `LOVABLE.md` / project knowledge: API address, field names | Lovable |
 | Test command | `vv run --case <id>` · `vv run` | sessions and CI, identical |
@@ -568,6 +568,33 @@ The split fixed it on the first try. That supports, but does not prove, the
 same-job visibility reading. Screenshot of the live page:
 [docs/evidence/vv-2026-12-04.png](../evidence/vv-2026-12-04.png).
 
+### 4.17 Step 6: engine API and contract, Mac 2026-12-04
+
+**Correction to §3.4, §5.2 and §5.6:** the contract is `engine/openapi.json`,
+not `.yaml`. Python's standard library has no YAML parser, and D3 keeps the lab
+stdlib-only. JSON is equally valid OpenAPI 3.0. Those sections now say
+`openapi.json`.
+
+Built: `engine/api.py` (stdlib `ThreadingHTTPServer`; `GET /health`,
+`GET /cases`, `POST /decide` → `{decision, ratio, reasons, explanation}`;
+CORS `*`), `engine/openapi.json`, `harness/schema.py` (validator for the
+OpenAPI subset used; it also replaces the skill's ad-hoc check) and
+`harness/contract.py`. That last one starts the API on a free port, calls every
+declared operation, validates against the contract, checks `/decide` = engine
+for every case, and fails if any declared operation has no test. Also
+`bin/vv serve` (Docker `-p $VV_PORT:8000`), and `openapi.json` published at
+the site root for the UI.
+
+```
+bin/vv run (Docker) → ✅ green · Engine 4/4 · agent 4/4 · API contract 10/10
+VV_NATIVE=1 bin/vv run → same
+break: /decide without "explanation" → ❌ red · API contract 6/10 · per case "$.explanation missing"
+break: /explain declared, not tested → ❌ red · "untested: [('/explain', 'post')]"
+VV_PORT=8765 bin/vv serve → /health {"status": "ok", "max_ratio": 0.35}
+  POST /decide c02 input → decline 0.5 RATIO_OVER_LIMIT + explanation
+  OPTIONS /decide (Origin: https://example.lovable.app) → 204 · Access-Control-Allow-Origin: *
+```
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -620,7 +647,7 @@ Each case is `cases/<id>.json`: `{id, input, expected: {decision, reasons}}`.
 AGENTS.md              rules, lanes, the test command (all agents)
 CLAUDE.md              @AGENTS.md + Claude-specific notes
 cases/                 the 4 cases                         — logic lane
-engine/                engine + api + openapi.yaml          — logic lane
+engine/                engine + api + openapi.json          — logic lane
 skills/explainer/      the one toy agent skill              — logic lane
 harness/               vv CLI, scorers, lane check, page    — harness lane
 deploy/                Dockerfile, combine + publish        — harness lane
@@ -665,7 +692,7 @@ is deterministic or LLM-backed depending on D4.
 ### 5.6 Engine API (step 6)
 
 `POST /decide` (case input → engine output), `GET /cases` and `GET /health`,
-described in `engine/openapi.yaml`. The API only serves CI and local runs. A
+described in `engine/openapi.json`. The API only serves CI and local runs. A
 contract test checks responses against the OpenAPI file. The API is not hosted
 anywhere (no server).
 
@@ -675,7 +702,7 @@ anywhere (no server).
   uses `VITE_API_URL` when set, or bundled mock data otherwise.
 - UI repo: Lovable works on `lovable`. A workflow opens or updates the pull
   request `lovable → main` and enables auto-merge. That pull request's checks:
-  build · contract check against `engine/openapi.yaml` fetched from
+  build · contract check against `engine/openapi.json` fetched from
   `dev-harness-lab@main` · lane check (Lovable may not touch `.github/`) ·
   browser test, which starts the engine container and the UI and plays the four
   cases.
@@ -728,7 +755,7 @@ the fine-grained token and stores it as a secret.
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
 | 4 | Auto-merge | Breaking pull request stays open; fix merges with no click. **Done 2026-12-04** (§4.10), but see D10 |
 | 5 | `/vv` page | Updates after a merge; merge → page minutes recorded. **Done 2026-12-04** (§4.16) |
-| 6 | API + OpenAPI | Contract test green in `vv run` |
+| 6 | API + OpenAPI | Contract test green in `vv run`. **Done 2026-12-04** (§4.17) |
 | 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
 | 8 | UI checks | Field rename in Lovable → its pull request blocked |
 | 9 | Combine + publish | UI + `/vv` on Pages after a merge in either repo; `demo-v1` frozen |

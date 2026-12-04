@@ -32,7 +32,8 @@ The map lives in `harness/lanes.json`.
 
 ```
 bin/vv run --case <id>   # one case, seconds
-bin/vv run               # all cases: engine + agent evaluation
+bin/vv run               # all cases: engine + agent evaluation + API contract
+bin/vv serve             # the engine API on http://localhost:8000 (VV_PORT to change)
 ```
 
 `bin/vv run` runs inside the lab's Docker image when Docker works (falling back
@@ -48,7 +49,7 @@ under its threshold. Results are written to `out/scores.md` and
 | Folder | What |
 |---|---|
 | `cases/<id>.json` | `{id, input, expected: {decision, ratio, reasons}}`, shared by engine, agent and UI checks |
-| `engine/` | `affordability.py` (the engine) and `rules.json` (the threshold) |
+| `engine/` | `affordability.py` (the engine), `rules.json` (the threshold), `api.py` (HTTP API) and `openapi.json` (its contract) |
 | `skills/<name>/` | one folder per agent skill: `SKILL.md`, `allowed-tools`, `output.schema.json`, `threshold`, code |
 | `harness/` | `vv.py`, scorers, lane check |
 | `deploy/` | Docker image |
@@ -64,3 +65,11 @@ invented.
 
 Changing a case's `expected` is allowed in the logic lane, but say why in the
 pull request.
+
+## The API contract
+
+`engine/openapi.json` is the contract between the engine and any UI. Changing
+the API means changing `openapi.json` in the same pull request. `bin/vv run`
+calls every operation it declares and checks the responses against it, so a
+response that drifts from the contract, or an operation without a test, turns
+the check red.

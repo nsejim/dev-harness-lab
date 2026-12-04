@@ -4,6 +4,8 @@
     vv run --case <id>     one case
     vv site [--sha S --repo R --run ID]
                            score, then build the Pages site in out/site/
+    vv serve [--port 8000]
+                           run the engine API (contract: engine/openapi.json)
     vv lanes <branch> [base-ref]
                            check that the changes on this branch stay in its lane
 """
@@ -18,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.affordability import decide  # noqa: E402
-from harness import lanes, site  # noqa: E402
+from harness import contract, lanes, site  # noqa: E402
+from harness.schema import validate  # noqa: E402
 from skills.explainer.explainer import explain  # noqa: E402
 
 OUT = ROOT / "out"
@@ -33,23 +36,6 @@ def load_cases(case_id=None):
         if not cases:
             sys.exit(f"vv: no case '{case_id}' in cases/")
     return cases
-
-
-def check_schema(obj, schema):
-    """Minimal checker for the subset of JSON Schema used by skill contracts."""
-    problems = []
-    for key in schema.get("required", []):
-        if key not in obj:
-            problems.append(f"missing {key}")
-    types = {"string": str, "array": list, "object": dict}
-    for key, spec in schema.get("properties", {}).items():
-        if key not in obj:
-            continue
-        if not isinstance(obj[key], types[spec["type"]]):
-            problems.append(f"{key} not {spec['type']}")
-        elif "enum" in spec and obj[key] not in spec["enum"]:
-            problems.append(f"{key} not in {spec['enum']}")
-    return problems
 
 
 def score_engine(case):
@@ -70,7 +56,7 @@ def score_engine(case):
 
 def score_agent(case, engine_result, schema):
     out = explain(case["input"], engine_result)
-    gaps = check_schema(out, schema)
+    gaps = validate(out, schema)
     if not gaps:
         if out["decision"] != case["expected"]["decision"]:
             gaps.append(f"says {out['decision']}")
@@ -93,6 +79,8 @@ def run(case_id=None):
     schema = json.loads((SKILL / "output.schema.json").read_text())
     threshold = float((SKILL / "threshold").read_text().strip())
 
+    api_gaps, api_checks = contract.run(cases)
+
     rows, agent_pass = [], 0
     for case in cases:
         t0 = time.perf_counter()
@@ -109,31 +97,40 @@ def run(case_id=None):
             "engine_gap": "; ".join(e_gaps) or "—",
             "agent": "pass" if not a_gaps else "FAIL",
             "agent_gap": "; ".join(a_gaps) or "—",
+            "api": "pass" if not api_gaps[case["id"]] else "FAIL",
+            "api_gap": "; ".join(api_gaps[case["id"]]) or "—",
             "ms": round(ms, 2),
         })
 
     engine_ok = all(r["engine"] == "pass" for r in rows)
     agent_rate = agent_pass / len(rows)
     agent_ok = agent_rate >= threshold
-    ok = engine_ok and agent_ok
+    api_ok = all(r["api"] == "pass" for r in rows) and all(c[1] for c in api_checks)
+    ok = engine_ok and agent_ok and api_ok
 
     summary = {
         "ok": ok,
         "engine": f"{sum(r['engine'] == 'pass' for r in rows)}/{len(rows)}",
         "agent": f"{agent_pass}/{len(rows)} (threshold {threshold:.0%})",
+        "api": f"{sum(r['api'] == 'pass' for r in rows) + sum(c[1] for c in api_checks)}"
+               f"/{len(rows) + len(api_checks)}",
+        "contract": [{"check": n, "ok": o, "detail": d} for n, o, d in api_checks],
         "rows": rows,
     }
     lines = [
         f"### vv: {'✅ green' if ok else '❌ red'}",
         "",
-        f"Engine {summary['engine']} · agent `explainer` {summary['agent']}",
+        f"Engine {summary['engine']} · agent `explainer` {summary['agent']} · API contract {summary['api']}",
         "",
-        "| Case | Expected | Got | Gap | Engine | Agent | Agent gap |",
-        "|---|---|---|---|---|---|---|",
+        "| Case | Expected | Got | Gap | Engine | Agent | Agent gap | API | API gap |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         lines.append(f"| `{r['case']}` | {r['expected']} | {r['got']} | {r['engine_gap']} "
-                     f"| {r['engine']} | {r['agent']} | {r['agent_gap']} |")
+                     f"| {r['engine']} | {r['agent']} | {r['agent_gap']} | {r['api']} | {r['api_gap']} |")
+    lines += ["", "API contract (`engine/openapi.json`):", ""]
+    for name, passed, detail in api_checks:
+        lines.append(f"- {'✅' if passed else '❌'} {name}" + (f": {detail}" if detail and not passed else ""))
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
@@ -152,6 +149,8 @@ def main(argv=None):
     sp.add_argument("--sha", default="")
     sp.add_argument("--repo", default="")
     sp.add_argument("--run", default="")
+    sv = sub.add_parser("serve")
+    sv.add_argument("--port", type=int, default=8000)
     lp = sub.add_parser("lanes")
     lp.add_argument("branch")
     lp.add_argument("base", nargs="?", default="origin/main")
@@ -163,6 +162,10 @@ def main(argv=None):
         scores = json.loads((OUT / "scores.json").read_text())
         path = site.build(scores, OUT, a.sha, a.repo, a.run)
         print(f"site: {path.relative_to(ROOT)}/ (index.html, vv/index.html, vv/scores.json)")
+        return 0
+    if a.cmd == "serve":
+        from engine.api import serve
+        serve(port=a.port)
         return 0
     return lanes.main(a.branch, a.base)
 
