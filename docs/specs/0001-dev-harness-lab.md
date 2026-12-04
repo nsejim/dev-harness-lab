@@ -305,6 +305,21 @@ Lane map, `allowed(branch, path)`: `claude/…`+`engine/` ✓ · `codex/…`+`ca
   check, scores, the comment on the pull request and the verdict. Auto-merge
   (step 4) and Pages (step 5) come in later pull requests.
 
+### 4.7 First push of the skeleton: refused, 2026-12-04 12:33 CET
+
+```
+$ git push -u origin harness/skeleton
+ ! [remote rejected] harness/skeleton -> harness/skeleton (refusing to allow an OAuth App
+   to create or update workflow `.github/workflows/harness.yml` without `workflow` scope)
+```
+
+The `gh` token on the Mac has `repo` but not `workflow` (§4.3). Any push that
+touches `.github/workflows/` needs that scope, so this affects every
+harness-lane change, not only this one. Fix: the owner runs
+`gh auth refresh -h github.com -s workflow`. *Worth watching:* the same rule
+may apply to Claude web, Codex and Lovable if they ever touch a workflow. That
+is acceptable, because workflows are harness-lane only.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
