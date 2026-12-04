@@ -1,6 +1,7 @@
-# Spec 0001, D5: every pull request to main gets auto-merge (squash) as soon as
-# it opens. GitHub merges it only once the required `harness` check is green;
-# red stays open, with the score table saying why.
+# Spec 0001, D5 + D10: every pull request to main gets auto-merge (squash) as
+# soon as it opens. The merge is turned on with a token minted by the lab's
+# GitHub App, not GITHUB_TOKEN, because merges made through GITHUB_TOKEN start
+# no workflow on main (spec §4.10).
 name: automerge
 
 on:
@@ -9,8 +10,7 @@ on:
     types: [opened, reopened, ready_for_review]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   enable:
@@ -18,8 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      - name: Mint a token from the harness app
+        id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.HARNESS_APP_ID }}
+          private-key: ${{ secrets.HARNESS_APP_PRIVATE_KEY }}
+
       - name: Enable auto-merge
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: gh pr merge --auto --squash "$PR_URL"

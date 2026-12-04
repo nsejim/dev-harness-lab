@@ -645,6 +645,12 @@ the `automerge` workflow waiting for the merge, then calling `workflow_dispatch`
 (which `GITHUB_TOKEN` *can* trigger). That avoids secrets, but it is a polling
 job and easy to get wrong. **Recommend (a)**, because it is the pattern a real
 harness would need, and the lab is for learning it.
+**Decided 2026-12-04: (a), chosen.** The owner first asked why not (c).
+The answer was that a better (c) exists, where a workflow does the merge itself
+and then calls `workflow_dispatch`, with no polling. (a) was still preferred
+for three reasons: D7 needs a credential anyway (`GITHUB_TOKEN` cannot reach
+another repository), `on: push` stays the single trigger on `main`, and (a) is
+the reusable pattern. The owner chose (a).
 
 ---
 
