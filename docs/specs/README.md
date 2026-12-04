@@ -15,4 +15,4 @@ Statuses: `draft` · `approved` · `building` · `shipped` · `abandoned`.
 
 | # | Spec | Status | Summary |
 |---|---|---|---|
-| 0001 | [Dev harness lab](0001-dev-harness-lab.md) | draft | Toy project to learn and measure the harness: any AI tool proposes a change, the same checks run, green merges and publishes. |
+| 0001 | [Dev harness lab](0001-dev-harness-lab.md) | building | Toy project to learn and measure the harness: any AI tool proposes a change, the same checks run, green merges and publishes. |

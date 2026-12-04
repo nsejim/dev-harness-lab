@@ -1,0 +1,78 @@
+# The one required check. Same command as in a session: bin/vv.
+name: harness
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: harness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Lane check
+        id: lanes
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -o pipefail
+          bin/vv lanes "$HEAD_REF" "origin/$BASE_REF" | tee "$RUNNER_TEMP/lanes.txt"
+
+      - name: Score all cases
+        id: vv
+        continue-on-error: true
+        run: bin/vv run
+
+      - name: Job summary
+        if: always()
+        run: cat out/scores.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Post scores on the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- vv-scores -->'
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "$marker"
+            echo '```'
+            cat "$RUNNER_TEMP/lanes.txt" 2>/dev/null || echo "lanes: (not run)"
+            echo '```'
+            cat out/scores.md 2>/dev/null || echo "vv: no scores produced"
+            echo
+            echo "<sub>head ${SHA:0:7} · scored $(date -u +%Y-%m-%dT%H:%M:%SZ) · run ${{ github.run_id }}</sub>"
+          } > "$body"
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+                 --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F "body=@$body" >/dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F "body=@$body" >/dev/null
+          fi
+
+      - name: Verdict
+        if: always()
+        run: |
+          echo "lanes: ${{ steps.lanes.outcome }} · vv: ${{ steps.vv.outcome }}"
+          [ "${{ steps.lanes.outcome }}" != "failure" ] && [ "${{ steps.vv.outcome }}" = "success" ]

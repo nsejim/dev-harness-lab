@@ -1,0 +1,64 @@
+# AGENTS.md: rules for every coding agent
+
+This repository is a **training lab**. It holds an invented "loan affordability"
+engine, one toy agent skill and four invented cases. Its purpose is to exercise
+a harness: any tool proposes a change, the same checks run, and only green
+merges.
+
+## Hard rules
+
+1. **Toy content only.** Never add real credit rules, real data, or material,
+   names or code from any real project or organisation.
+2. **Work on a branch and open a pull request.** You cannot push to `main`.
+   Name the branch after your tool: `claude/<topic>` or `codex/<topic>`.
+3. **Stay in your lane** (table below). A pull request that touches a folder
+   outside its lane is blocked by the `harness` check.
+4. **Never merge, and never try to bypass a red check.** Green pull requests
+   merge themselves. If `harness` is red, fix the cause.
+5. **Run the test command before you push.**
+
+## Lanes
+
+| Branch prefix | May change | Owner |
+|---|---|---|
+| `claude/`, `codex/` | `cases/`, `engine/`, `skills/` | logic (product owner) |
+| `harness/` | everything | harness engineer |
+
+Anything else (`harness/`, `deploy/`, `.github/`, `docs/`, `bin/`, this file,
+`CLAUDE.md`) belongs to the harness lane. Any other branch prefix is refused.
+The map lives in `harness/lanes.json`.
+
+## The test command
+
+```
+bin/vv run --case <id>   # one case, seconds
+bin/vv run               # all cases: engine + agent evaluation
+```
+
+`bin/vv` runs inside the lab's Docker image when Docker is available, and on
+the machine's own `python3` (3.10+, stdlib only) otherwise. The result is the
+same either way. The exit code is non-zero if any case fails or the agent is
+under its threshold. Results are written to `out/scores.md` and
+`out/scores.json`.
+
+## Layout
+
+| Folder | What |
+|---|---|
+| `cases/<id>.json` | `{id, input, expected: {decision, ratio, reasons}}`, shared by engine, agent and UI checks |
+| `engine/` | `affordability.py` (the engine) and `rules.json` (the threshold) |
+| `skills/<name>/` | one folder per agent skill: `SKILL.md`, `allowed-tools`, `output.schema.json`, `threshold`, code |
+| `harness/` | `vv.py`, scorers, lane check |
+| `deploy/` | Docker image |
+| `docs/specs/` | specifications: read `0001-dev-harness-lab.md` for the design |
+
+## The toy domain
+
+`ratio = (monthly_debts + new_loan_payment) / monthly_income`, rounded to 4
+places. `monthly_income` missing or ≤ 0 → `refer` (`NO_INCOME`).
+`ratio ≤ max_ratio` → `approve` (`RATIO_WITHIN_LIMIT`), otherwise `decline`
+(`RATIO_OVER_LIMIT`). `max_ratio` is in `engine/rules.json`, and it is
+invented.
+
+Changing a case's `expected` is allowed in the logic lane, but say why in the
+pull request.

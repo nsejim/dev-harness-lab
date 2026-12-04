@@ -1,0 +1,11 @@
+#!/bin/sh
+# vv: same command everywhere. Uses the lab's Docker image when Docker is
+# available, otherwise the machine's own python3 (stdlib only).
+set -e
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+IMAGE=dev-harness-lab:local
+if [ -z "$VV_NATIVE" ] && command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" -f "$ROOT/deploy/Dockerfile" "$ROOT" >/dev/null
+  exec docker run --rm -v "$ROOT":/lab -w /lab "$IMAGE" "$@"
+fi
+exec python3 "$ROOT/harness/vv.py" "$@"

@@ -1,7 +1,7 @@
 ---
 id: "0001"
 title: Dev harness lab
-status: draft            # draft · approved · building · shipped · abandoned
+status: building         # draft · approved · building · shipped · abandoned
 owner: Jimmy (playing the product owner)
 started: 2026-12-04
 shipped:
@@ -236,6 +236,27 @@ Steps 2, 4 and 5 are **done**. This also settles the open point in §4.3.2: Page
 for the skeleton push, per D6(a). The site will be at
 `https://nsejim.github.io/dev-harness-lab/`, with `/vv` beneath it.
 
+#### 4.3.4 Ruleset: probe 2026-12-04 12:27 CET
+
+After the docs-only first commit `062bb19` (D6):
+
+```
+$ gh api repos/nsejim/dev-harness-lab/rulesets/28742007
+  name main · target branch · enforcement active · bypass_actors []
+  conditions: include ~DEFAULT_BRANCH
+  rules: deletion · non_fast_forward
+         pull_request {required_approving_review_count 0, allowed_merge_methods [squash],
+                       dismiss_stale false, thread_resolution false, code_owner false}
+         required_status_checks {required_status_checks [], strict false}
+$ gh api repos/nsejim/dev-harness-lab/rules/branches/main
+  → deletion · non_fast_forward · pull_request · required_status_checks
+```
+
+This matches the proposed setup, with no bypass. The status-check rule is
+switched on with an **empty** list. *Not verified:* whether an empty list blocks
+anything. It is expected to block nothing, and becomes meaningful once
+`harness` is added after the skeleton pull request's first run.
+
 The rulesets, Pages and Actions-permission probes on `dev-harness-lab` also
 returned 404, which is consistent with the repository not existing.
 
@@ -250,6 +271,39 @@ skills and harness into one version. There are three loops: session (seconds,
 never blocks), pull request (minutes, blocks only the merge) and dev (minutes
 after merge). The merge gate is decided by the checks; the release gate by
 the product owner on scores. It is cited by title only (D2).
+
+### 4.6 Skeleton built: Mac, 2026-12-04 ~12:45 CET
+
+Branch `harness/skeleton`, via `bin/vv` (Docker image `dev-harness-lab:local`):
+
+```
+$ time bin/vv run            → 11.45 s total on first run (includes building the image)
+$ bin/vv run                 → ✅ green · Engine 4/4 · agent explainer 4/4 (threshold 100%) · exit 0
+$ bin/vv run --case c01-comfortable   (×3, image built) → real 0.53 · 0.58 · 0.53 s
+```
+
+Deliberate break, `max_ratio` 0.40 → 0.35 (restored afterwards):
+
+```
+$ bin/vv run → ❌ red · Engine 3/4 · agent 3/4 · exit 1
+  c03-at-limit | approve (0.4) | decline (0.4) | decision decline ≠ approve; reasons … | FAIL | FAIL
+```
+
+Lane map, `allowed(branch, path)`: `claude/…`+`engine/` ✓ · `codex/…`+`cases/` ✓
+· `claude/…`+`.github/` ✗ · `codex/…`+`AGENTS.md` ✗ · `harness/…`+`deploy/` ✓ ·
+`lovable`+`engine/` ✗ (no lane) · `main-hack`+`cases/` ✗ (no lane).
+
+**Corrections against §5 (2026-12-04):**
+- The command is **`bin/vv`**, not a bare `vv`, so that it needs no
+  installation. It picks Docker when available and `python3` otherwise
+  (`VV_NATIVE=1` forces `python3`).
+- The lane map has to say where root files and `docs/` belong. They are in the
+  **harness** lane; the logic lane is `cases/ engine/ skills/` only.
+- Cases carry `expected.ratio` as well as the decision and reasons, so the
+  "gap" column can show a numeric difference, not only a mismatch.
+- The `harness` workflow in this pull request does steps 1 and 3 only: lane
+  check, scores, the comment on the pull request and the verdict. Auto-merge
+  (step 4) and Pages (step 5) come in later pull requests.
 
 ### 4.5 Not verified
 
@@ -376,7 +430,7 @@ Filled in during the build, each with date and how measured.
 | Target | Lab measurement | Result |
 |---|---|---|
 | Works without installing anything | Claude Code web: Docker / network / env vars | — |
-| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | — |
+| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Web session: — |
 | Every push checked | minutes push → table on pull request | — |
 | Merge + deploy < 10 min | minutes merge → page updated | — |
 | Scores readable | screenshot of `/vv` | — |
@@ -404,7 +458,7 @@ the fine-grained token and stores it as a secret.
 
 | # | Piece | Done when |
 |---|---|---|
-| 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded |
+| 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded. **Done 2026-12-04** (§4.6) |
 | 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded |
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
 | 4 | Auto-merge | Breaking pull request stays open; fix merges with no click |
@@ -417,7 +471,30 @@ the fine-grained token and stores it as a secret.
 
 ---
 
-## 7. Decisions needed
+## 7. Decisions
+
+### Decisions taken
+
+Recorded 2026-12-04. D1 and D6 were actively chosen (see below). **D2–D5 and
+D7–D9 were adopted unchanged**: the owner replied "go" to the request to
+answer them, so each recommendation stands as decided, unopposed rather than
+argued. Any of them can be reopened.
+
+| # | Decision | How |
+|---|---|---|
+| D1 | Brief committed at the root | chosen |
+| D2 | One-pager copied to `docs/harness-way-of-working.html` (scanned first: no project names) | unopposed |
+| D3 | Python, stdlib only, for engine, skill and `vv` | unopposed |
+| D4 | Deterministic explainer now; LLM mode behind an env var later | unopposed |
+| D5 | A workflow turns on auto-merge for every pull request | unopposed |
+| D6 | Docs-only first commit → ruleset → skeleton by pull request | chosen |
+| D7 | UI repo notifies the main repo by `repository_dispatch` with a fine-grained token | unopposed |
+| D8 | Published UI shows real engine answers baked in at combine time | unopposed |
+| D9 | Names as proposed: `vv`, `harness`, `explainer`, `demo-vN` | unopposed |
+
+Status moved draft → **building** on 2026-12-04.
+
+### Options as written before the decisions
 
 **D1. The brief in the repository.** *Resolved 2026-12-04:* the owner had it
 rewritten without any project reference (§4.1), which removes the original

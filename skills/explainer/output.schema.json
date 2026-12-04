@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["decision", "reasons", "text"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["approve", "decline", "refer"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "text": {"type": "string"}
+  }
+}

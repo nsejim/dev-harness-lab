@@ -1,0 +1,5 @@
+{
+  "id": "c04-no-income",
+  "input": {"monthly_income": 0, "monthly_debts": 200, "new_loan_payment": 300},
+  "expected": {"decision": "refer", "ratio": null, "reasons": ["NO_INCOME"]}
+}
