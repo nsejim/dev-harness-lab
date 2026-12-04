@@ -451,6 +451,56 @@ earlier session **resumed**, not a new one. That is consistent with the
 explanation in §4.12 that variables apply when a session starts or resumes, but
 it does not prove it. Step 2 is complete.
 
+### 4.13 Docker in Claude Code web: daemon yes, image build no; fixed 2026-12-04
+
+**Docs** ([cloud-environments](https://code.claude.com/docs/en/cloud-environments.md),
+read 2026-12-04 by a docs-lookup agent): `docker`, `dockerd` and `docker compose`
+are installed, and "Docker is available for running containerized services"
+(via `docker compose up`). Setup scripts run as root. Background processes
+started by a setup script are *not* kept, so a daemon must be started per
+session (by asking Claude, or with a SessionStart hook). There is no mention of
+the daemon starting by itself, or of networking inside build containers.
+
+**Session's own report** (pasted by the owner):
+
+```
+whoami → root · sudo -n true → sudo-ok
+dockerd started in background → docker info OK after ~2 s · server 29.9.3 · overlayfs · cgroup v1 deprecation warning
+daemon pulled python:3.12-slim → OK (the daemon gets through the session's network proxy)
+bin/vv run --case c01-comfortable (×3) → exit 1 · 12.0 / 7.6 / 7.6 s until the error
+  deploy/Dockerfile: apt-get update → Err:1 http://deb.debian.org/debian trixie InRelease · Could not resolve 'deb.debian.org'
+container HTTPS to pypi.org → CERTIFICATE_VERIFY_FAILED: self-signed certificate in certificate chain
+echo CLAUDE_CODE_REMOTE → true
+```
+
+Findings:
+- **Docker can be started in a web session** (as root, in ~2 s), but **build and
+  run containers have no direct network**: there is no DNS, and HTTPS goes
+  through a proxy whose certificate they do not trust. Anything that downloads
+  inside a container fails there.
+- **Two harness bugs exposed:** (1) the image needed the network
+  (`apt-get install git`, only for the lane check); (2) `bin/vv` chose Docker
+  whenever a daemon answered, so a failed build **failed the run instead of
+  falling back**.
+- `CLAUDE_CODE_REMOTE=true` distinguishes a web session from the Mac.
+
+**Fix (this pull request), measured on the Mac:**
+- The image is now `python:3.12-slim` + `COPY` only, so it builds offline.
+  `vv lanes` always runs on the host's `python3`, since it needs git.
+- `bin/vv run` falls back to `python3` if the image cannot build. CI sets
+  `VV_DOCKER=1` so that a broken image fails the check instead.
+
+```
+fresh image build + one case → 1.75 s (was 11.5 s with apt) · cached → 0.62 s
+docker run --network none … dev-harness-lab:local run → ✅ green   (works offline)
+DOCKER_HOST=unix:///nonexistent VV_DOCKER=1 bin/vv run → "VV_DOCKER is set but Docker is not available" · exit 1
+DOCKER_HOST=unix:///nonexistent bin/vv run → ✅ green (python3 fallback)
+```
+
+*Not verified:* the "image build fails → fallback" path was not reproduced on
+the Mac, where the build succeeds. It needs a web session with the daemon
+started.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -754,5 +804,9 @@ the reusable pattern. The owner chose (a).
   in the image. A green session does not then guarantee a green pull request.
   The pull-request check stays the arbiter. If a dependency is ever added,
   pin it and record the interpreter version in `out/scores.json`.
+- **R8. No network inside containers in Claude Code web** (§4.13). Any future
+  image step that downloads (pip, npm, apt, Playwright browsers) builds in CI
+  but not in a web session. Keep images buildable offline, or pre-build and
+  pull them; the daemon itself *can* pull.
 - Left deliberately unfinished: acceptance and production stages, AI gateway,
   shadow mode, kill switch, pseudonymised data.
