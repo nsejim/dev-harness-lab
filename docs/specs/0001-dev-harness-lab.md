@@ -751,6 +751,41 @@ otherwise a merge commit, never a rebase.
 checks content already on `main`. Merging it while red is the owner's call; the
 coding agent does not merge red (AGENTS.md rule 4).
 
+### 4.22 First Lovable loop, end to end, 2026-12-04
+
+The owner chose (a) for the bootstrap: UI #1 was merged by the owner, red, at
+21:49:35Z (`475b01a`), and `ui-harness` was added as the UI ruleset's required
+check (`[{"context":"ui-harness","integration_id":15368}]`).
+
+**Gap found: the harness app was not installed on `dev-harness-lab-ui`.** Both
+`automerge` (on "ready for review") and `sync-lovable` (after the merge) failed
+at `create-github-app-token`: `404 Not Found …
+#get-a-repository-installation-for-the-authenticated-app`. The variable and
+secret were present (§4.19); the installation was not. The owner added the
+repository to the app's installation, and the sync was re-run at 21:56:25Z.
+
+Meanwhile the owner had asked Lovable for the fix. Lovable pushed it to
+`lovable` at 21:51:45Z (`cffc796` "Make reference-case expected a {decision,
+ratio, reasons} object": `public/mock/cases.json`, `src/routes/index.tsx`, and a
+new `src/test/mock-cases.test.ts`). No pull request followed, because `lovable`
+did not yet carry the workflows.
+
+```
+21:56:38Z sync-lovable  → merge commit 5362893 "Merge main into lovable (harness sync)" pushed by the app
+21:56:44Z lovable-pr    → PR #2 opened by app/nsejim-harness-lab
+          automerge     → auto-merge enabled by the app
+          ui-harness    → pass in 40 s: Lane ✅ · Mock data = contract + engine ✅ · Lovable's tests ✅ ·
+                          Static build ✅ · Browser test, 4 cases vs live engine ✅
+21:57:38Z PR #2 merged by app/nsejim-harness-lab → 2cf2fb2 (merge commit)
+          → lovable push → PR open: 54 s; → merged: 60 s; no click
+21:57:41Z ui-harness on main → success @ 2cf2fb2 (was failure @ 475b01a)
+          sync-lovable → lovable fast-forwarded to 2cf2fb2 · lovable-pr → nothing ahead, no PR
+```
+
+So **Lovable works under the pull-request rule**: it syncs on `lovable` with
+`main` protected, its changes reach `main` only through `ui-harness`, and they
+merge with no click. Measured on this one change; not yet repeated.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -882,7 +917,7 @@ Filled in during the build, each with date and how measured.
 | Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
 | Merge + deploy < 10 min | minutes merge → page updated | **33 s** (PR #13 → `/vv` live), §4.16.1 |
 | Scores readable | screenshot of `/vv` | [vv-2026-12-04.png](../evidence/vv-2026-12-04.png), live at https://nsejim.github.io/dev-harness-lab/vv/ |
-| Lovable under the pull-request rule | sync on `lovable` with `main` protected | — |
+| Lovable under the pull-request rule | sync on `lovable` with `main` protected | **Yes**: Lovable's fix went `lovable` → PR (opened by the app) → `ui-harness` green in 40 s → merged, no click, 60 s after the push (§4.22) |
 | Tool independence | Claude vs Codex, same change: same checks, same result, `AGENTS.md` followed | — |
 
 Plus the four **deliberate failures**, each of which must be blocked before
