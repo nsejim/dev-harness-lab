@@ -786,6 +786,53 @@ So **Lovable works under the pull-request rule**: it syncs on `lovable` with
 `main` protected, its changes reach `main` only through `ui-harness`, and they
 merge with no click. Measured on this one change; not yet repeated.
 
+### 4.23 Step 8 deliberate failure: Lovable breaks the contract, 2026-12-04
+
+The owner prompted Lovable to rename `explanation` to `message` everywhere.
+
+```
+22:05:04Z lovable 49b01fe "Rename affordability result explanation field to message"
+          files: README.md · public/mock/decisions.json · src/routes/index.tsx · harness/e2e/cases.spec.ts (!)
+22:05:31Z UI PR #3 opened by the app (27 s after the push) · auto-merge enabled by the app
+22:06:58Z ui-harness FAIL (1 m 12 s) → mergeStateStatus BLOCKED, PR open
+  Lane ❌ 'lovable' (ui lane) may not change: harness/e2e/cases.spec.ts
+  Mock data ❌ decisions.json: c01..c04 .explanation missing
+  Browser ❌ getByTestId('message') empty, ×4   (the API still returns "explanation")
+```
+
+**Unprompted, Lovable also rewrote the harness's own browser test** (from
+`getByTestId("explanation")` to `"message"`) to keep its rename consistent.
+That is the brief's other deliberate failure, "Lovable edits outside the UI".
+The lane check blocked it.
+
+**Weakness exposed and fixed (owner chose (a)):** the browser test that ran
+was the *pull request's own copy*. The test is a gate for every change, so it
+must not be editable by the change it checks. UI PR #4 (merged by the app,
+`ui-harness` green 42 s): for pull requests from outside `harness/`,
+`ui-harness` now deletes `harness/` and restores it from the base branch before
+any check, so the test, the lane map and the static config always come from
+`main`.
+
+**The fix cycle:**
+
+```
+22:09:19Z lovable 10f1707 "Restore explanation result field without changing test harness files"
+22:10:06Z sync-lovable merge 6bc50da (brings #4 onto lovable); the run for 10f1707 is cancelled by the newer push
+22:11Z    ui-harness on #3 FAIL: Lane ❌ only. Mock ✅ · tests ✅ · build ✅ · browser ✅ (main's test, by #4)
+          → Lovable, told not to touch harness/, left its own earlier edit there
+22:15:54Z harness commit on lovable: harness/e2e/cases.spec.ts restored from main
+22:17:14Z ui-harness all ✅ → PR #3 merged by the app → 7c83202 · fix push → merged: 80 s, no click
+```
+
+**Not asked for, merged in passing:** the commits on `lovable` also restyle the
+screen (`src/styles.css` tokens, `src/routes/index.tsx` +125/−73, page title)
+and add **Google Fonts** stylesheet links in `src/routes/__root.tsx`, so the
+page now loads fonts from a third-party origin. Lovable also added a "UI
+conventions" section to `AGENTS.md` (outside its managed block, which the lane
+allows). All are within the UI lane and passed every check, so they merged
+under D5. Whether that is acceptable is a product question for the owner, not
+a harness one.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -948,7 +995,7 @@ the fine-grained token and stores it as a secret.
 | 5 | `/vv` page | Updates after a merge; merge → page minutes recorded. **Done 2026-12-04** (§4.16) |
 | 6 | API + OpenAPI | Contract test green in `vv run`. **Done 2026-12-04** (§4.17) |
 | 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
-| 8 | UI checks | Field rename in Lovable → its pull request blocked |
+| 8 | UI checks | Field rename in Lovable → its pull request blocked. **Done 2026-12-04** (§4.21–4.23): blocked, then green and merged with no click once fixed |
 | 9 | Combine + publish | UI + `/vv` on Pages after a merge in either repo; `demo-v1` frozen |
 | 10 | Second author | Same skill change via Claude web and Codex; results compared |
 
@@ -1107,5 +1154,17 @@ the reusable pattern. The owner chose (a).
   static SPA, D8/step 9 (UI on Pages) needs another route: a SPA build option,
   prerendering, or a static host that runs Workers, which changes the "no
   server" constraint. To be investigated before step 9.
+- **R10. A pull request can edit the workflow that checks it.** Since UI #4,
+  `harness/` is taken from `main`, but `.github/workflows/` still runs from the
+  pull request. The lane check reports such an edit, yet it runs inside the
+  very workflow being edited. That is acceptable for a cooperative tool like
+  Lovable, but it is not a hard guarantee. A harder gate would run the check
+  with `pull_request_target` (the base branch's workflow), with care because it
+  gets more privileges next to untrusted code, or would need a second human
+  review on `.github/`.
+- **R11. Green is not "wanted".** The checks prove the contract and the cases,
+  not that a change was asked for. UI #3 also carried an unrequested restyle
+  and third-party font loading (§4.23). The release gate, a product owner on a
+  tagged version, is where that is judged.
 - Left deliberately unfinished: acceptance and production stages, AI gateway,
   shadow mode, kill switch, pseudonymised data.
