@@ -6,7 +6,9 @@
                            score, then build the Pages site in out/site/
     vv serve [--port 8000]
                            run the engine API (contract: engine/openapi.json)
-    vv lanes <branch> [base-ref]
+    vv mocks --cases F --decisions F
+                           check a UI's mock data against the contract and the engine
+    vv lanes <branch> [base-ref] [--map lanes.json]
                            check that the changes on this branch stay in its lane
 """
 
@@ -154,6 +156,10 @@ def main(argv=None):
     lp = sub.add_parser("lanes")
     lp.add_argument("branch")
     lp.add_argument("base", nargs="?", default="origin/main")
+    lp.add_argument("--map", help="lane map JSON (default: harness/lanes.json)")
+    mp = sub.add_parser("mocks")
+    mp.add_argument("--cases", required=True)
+    mp.add_argument("--decisions", required=True)
     a = p.parse_args(argv)
     if a.cmd == "run":
         return run(a.case)
@@ -167,7 +173,10 @@ def main(argv=None):
         from engine.api import serve
         serve(port=a.port)
         return 0
-    return lanes.main(a.branch, a.base)
+    if a.cmd == "mocks":
+        from harness import mocks
+        return mocks.main(a.cases, a.decisions)
+    return lanes.main(a.branch, a.base, a.map)
 
 
 if __name__ == "__main__":
