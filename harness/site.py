@@ -1,6 +1,7 @@
 """Static Pages site: the /vv scores page (expected · got · gap per case).
 
-Stdlib only. The UI lands at / in step 9; until then / links to /vv.
+Stdlib only. publish.yml lays the Lovable UI over / (step 9); this landing page
+is what / shows when the UI build fails, so /vv is still published.
 """
 
 import json
@@ -124,7 +125,7 @@ def render_home() -> str:
 <h1>dev-harness-lab</h1>
 <p class="sub">A training lab: any AI tool proposes a change, the same checks run, green merges and is published here.</p>
 <p><a href="vv/">Scores on main (/vv)</a> · <a href="openapi.json">Engine API contract (openapi.json)</a></p>
-<p class="none">The one-screen UI will be published here at step 9.</p>
+<p class="none">The UI is not in this build: its build failed, see the publish run.</p>
 """
     return _page("dev-harness-lab", body)
 

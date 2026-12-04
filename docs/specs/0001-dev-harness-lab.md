@@ -689,7 +689,8 @@ The static config is a **harness-owned file in the UI repository**, so
 Lovable's `vite.config.ts` stays untouched. The UI fetches `/mock/…` and
 `/assets/…` from the site root. Publishing under
 `nsejim.github.io/dev-harness-lab/` (step 9) will need a base path. *Not yet
-handled.*
+handled.* (Update 2026-12-04: the base path is handled by UI #5, and one gap is
+left in Lovable's code. See §4.24.)
 
 **Read in the UI code** (`src/routes/index.tsx@8b0e9b4`): the case dropdown
 renders `{c.expected}`. With the real API, `expected` is an object, so React
@@ -832,6 +833,50 @@ conventions" section to `AGENTS.md` (outside its managed block, which the lane
 allows). All are within the UI lane and passed every check, so they merged
 under D5. Whether that is acceptable is a product question for the owner, not
 a harness one.
+
+### 4.24 Step 9, part 1: combine under the Pages sub-path, 2026-12-04
+
+**UI #5** (`harness/base-path-and-notify`) adds two things:
+- `UI_BASE` sets both Vite's `base` and the router `basepath` in
+  `harness/vite.static.config.ts`.
+- `notify-lab.yml` sends `repository_dispatch` `ui-merged` to this repository
+  after every merge to the UI's `main`.
+
+**Auto-merge stalled once.** The app enabled auto-merge at 22:38:28Z, before
+`ui-harness` finished (green at 22:39). The pull request was then `CLEAN` and
+`MERGEABLE`, auto-merge was still on, and no merge happened for 8 minutes. The
+timeline shows only `auto_merge_enabled`. I turned auto-merge off and re-ran
+the app's `enable` job, which re-enabled it, and the app merged at 22:47:07Z.
+No human merge was involved. *Cause not found.* Earlier pull requests with the
+same order of events merged on their own. If this happens again, the automerge
+workflow should also run on `check_suite` / `workflow_run` completion.
+
+`notify-lab` on the merge commit `dea9d48`: **success**. The receiving side
+(`publish.yml` on `repository_dispatch`) is this pull request.
+
+**Local combine, under the sub-path.** This is the publish job's build, done by
+hand:
+- the UI at `dea9d48` was built with `UI_BASE=/dev-harness-lab/` in
+  `oven/bun:1`;
+- it was laid over `out/site`, then `vv bake` was run;
+- it was served at `localhost:4180/dev-harness-lab/`.
+
+```
+/ 200 · vv/ 200 · openapi.json 200 · mock/cases.json 200 · favicon.ico 200
+assets: src="/dev-harness-lab/assets/index-….js"            ← base path applied
+headless Chromium: 404 http://localhost:4180/mock/cases.json
+page text: "… Could not load reference cases."
+```
+
+The site combines correctly. **The UI does not work under a sub-path yet.**
+`src/routes/index.tsx:48,50` fetches `"/mock/cases.json"` and
+`"/mock/decisions.json"` from the domain root rather than from
+`import.meta.env.BASE_URL`. An earlier local patch to those two lines, since
+reverted, made it work. That fix is in Lovable's lane. `ui-harness` is green
+anyway because it serves the UI at `/` (R12).
+
+`vv bake` writes the engine's answers, explanations included, as
+`mock/cases.json` and `mock/decisions.json`. Its output passes `vv mocks` (4/4).
 
 ### 4.5 Not verified
 
@@ -1166,5 +1211,11 @@ the reusable pattern. The owner chose (a).
   not that a change was asked for. UI #3 also carried an unrequested restyle
   and third-party font loading (§4.23). The release gate, a product owner on a
   tagged version, is where that is judged.
+- **R12. The checked build differs from the published build** (§4.24).
+  `ui-harness` builds and tests the UI at `/`; Pages serves it under
+  `/dev-harness-lab/`. A root-absolute path passes the check and fails in
+  production. To close it, `ui-harness` should build with the Pages
+  `UI_BASE` and serve under that path. That change will be red until the
+  Lovable fix is on `main`, so it comes after that fix.
 - Left deliberately unfinished: acceptance and production stages, AI gateway,
   shadow mode, kill switch, pseudonymised data.

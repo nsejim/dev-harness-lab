@@ -1,12 +1,16 @@
-# Step 5: after every merge to main, re-score and publish the Pages site
-# (/vv now; the UI joins at step 9). Merges by the harness app trigger this
-# (spec §4.11); merges through GITHUB_TOKEN would not (§4.10).
+# Steps 5 and 9: after every merge to main here, and after every merge to the
+# UI repo's main (its notify-lab sends `ui-merged`), re-score, build the UI and
+# publish both: the UI at /, scores at /vv, the contract at /openapi.json.
+# Merges by the harness app trigger this (spec §4.11); merges through
+# GITHUB_TOKEN would not (§4.10).
 name: publish
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [ui-merged]
 
 permissions:
   contents: read
@@ -32,6 +36,54 @@ jobs:
           VV_DOCKER: "1"
         run: bin/vv site --sha "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --run "$GITHUB_RUN_ID"
 
+      # The UI repo is public, so no token is needed to read it.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/dev-harness-lab-ui
+          ref: main
+          path: ui
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      # A UI that does not build must not take /vv down with it: on failure the
+      # landing page from `vv site` stays at / and the run says why.
+      - name: Build the UI for the Pages sub-path
+        id: ui
+        continue-on-error: true
+        working-directory: ui
+        env:
+          UI_BASE: /${{ github.event.repository.name }}/
+        run: |
+          bun install --frozen-lockfile
+          bunx vite build --config harness/vite.static.config.ts
+          test -f .output/public/index.html
+
+      # No API on Pages: the UI runs in mock mode on the engine's own answers
+      # (spec D8), baked here rather than trusted from the UI repo.
+      - name: Combine
+        env:
+          VV_DOCKER: "1"
+          UI_OUTCOME: ${{ steps.ui.outcome }}
+          UI_EVENT_SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          UI_SHA=$(git -C ui rev-parse HEAD)
+          sudo chown -R "$(id -u):$(id -g)" out   # written by the container as root
+          if [ "$UI_OUTCOME" = success ]; then
+            cp -R ui/.output/public/. out/site/
+            bin/vv bake --out out/site
+          fi
+          printf '{"ui_sha":"%s","ui_build":"%s","lab_sha":"%s","event":"%s","dispatched_ui_sha":"%s"}\n' \
+            "$UI_SHA" "$UI_OUTCOME" "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$UI_EVENT_SHA" > out/site/build.json
+          {
+            echo "### Published"
+            echo "| Part | Source | Result |"
+            echo "|---|---|---|"
+            echo "| /vv, /openapi.json | lab \`${GITHUB_SHA:0:7}\` | built |"
+            echo "| / (UI) | ui \`${UI_SHA:0:7}\` | $UI_OUTCOME |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out/site
@@ -42,7 +94,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}vv/
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Deploy to Pages
         id: deploy
