@@ -501,6 +501,18 @@ DOCKER_HOST=unix:///nonexistent bin/vv run → ✅ green (python3 fallback)
 the Mac, where the build succeeds. It needs a web session with the daemon
 started.
 
+### 4.14 SessionStart hook (D11), Mac checks 2026-12-04
+
+```
+CLAUDE_CODE_REMOTE unset   → harness/session-start.sh: no output, exit 0   (Mac: hook does nothing)
+CLAUDE_CODE_REMOTE=true    → "harness: Docker already running", exit 0     (Docker Desktop up)
+```
+
+*Not verified until the next web session:* that the hook fires on start and on
+resume, that a `setsid`-detached `dockerd` outlives the hook, the start time,
+and the first-build time. The hook never fails the session: if `dockerd` does
+not come up within 20 s, `bin/vv` uses `python3`.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -691,6 +703,14 @@ argued. Any of them can be reopened.
 | D9 | Names as proposed: `vv`, `harness`, `explainer`, `demo-vN` | unopposed |
 
 Status moved draft → **building** on 2026-12-04.
+
+**D11 (2026-12-04): start Docker in every Claude Code web session.** Proposed
+after §4.13 as (a) a SessionStart hook that starts `dockerd` only when
+`CLAUDE_CODE_REMOTE=true`, or (b) leave it to ask per session. Recommended
+(a), and the owner chose (a) ("add the hook"). Cost: about 2 s more per
+session start, plus about 2 s to build the image the first time. Gain: web
+sessions run CI's image (Python 3.12), which closes R7 for the Docker path.
+Implemented as `.claude/settings.json` → `harness/session-start.sh`.
 
 ### Options as written before the decisions
 
