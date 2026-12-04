@@ -712,6 +712,45 @@ allowed(): lovable+src/ ✓ · lovable+public/mock ✓ · lovable+.github/ ✗ �
            harness/x+.github/ ✓ · codex/x+src/ ✗ (no lane)
 ```
 
+### 4.21 Step 8, part 2: the UI checks run, and are red for real reasons, 2026-12-04
+
+UI repo pull request **#1** (`harness/ui-checks`, opened as a **draft** so it
+is not auto-merged while the UI repo has no required check):
+`.github/workflows/ui-harness.yml`, `lovable-pr.yml`, `automerge.yml` and
+`sync-lovable.yml`, plus `harness/` (lane map, static Vite config, Playwright
+1.65.2 test).
+
+Local run first (Docker network: engine API `dev-harness-lab:local serve`, the
+static UI built with `VITE_API_URL=http://vv-api:8000` and served by
+`python -m http.server`, Playwright `v1.65.2-noble`): 4/4 failed. The page
+showed "This page didn't load". Browser console: `Minified React error #31 …
+object with keys {decision, ratio, reasons}`, after `GET /cases` → 200. **This
+confirms §4.20's reading:** `src/routes/index.tsx` renders `{c.expected}`, and
+with the real API `expected` is an object.
+
+CI on UI #1 (first run, push 21:43:25Z → comment 21:44:49Z: **84 s**; job 1 m 8 s):
+
+```
+Lane ✅ ('harness/ui-checks', harness lane, 10 files) · Lovable's own tests ✅ · Static build ✅
+Mock data = contract + engine ❌  public/mock/cases.json: $[0..3].expected not object
+Browser test ❌ 4/4 (second run, after making page errors the first assertion:
+  "the page must load without errors" → console: Minified React error #31 … {decision, ratio, reasons})
+```
+
+So **the harness blocks Lovable's work for two real defects, both from the
+same drift** (mocks and screen built on `expected` as a string). Both are
+Lovable's to fix.
+
+**Gap found in the design and fixed in UI #1:** a `push` workflow runs only if
+its file is on the pushed branch. `lovable` predates the harness, so Lovable's
+pushes would never have opened a pull request. `sync-lovable.yml` brings
+`lovable` up to date with `main` after every merge: fast-forward when possible,
+otherwise a merge commit, never a rebase.
+
+**Bootstrap decision (owner):** UI #1 cannot turn green on its own, because it
+checks content already on `main`. Merging it while red is the owner's call; the
+coding agent does not merge red (AGENTS.md rule 4).
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
