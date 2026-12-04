@@ -1,0 +1,5 @@
+{
+  "id": "c02-stretched",
+  "input": {"monthly_income": 3000, "monthly_debts": 900, "new_loan_payment": 600},
+  "expected": {"decision": "decline", "ratio": 0.5, "reasons": ["RATIO_OVER_LIMIT"]}
+}

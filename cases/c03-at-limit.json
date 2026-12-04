@@ -1,0 +1,5 @@
+{
+  "id": "c03-at-limit",
+  "input": {"monthly_income": 2500, "monthly_debts": 600, "new_loan_payment": 400},
+  "expected": {"decision": "approve", "ratio": 0.4, "reasons": ["RATIO_WITHIN_LIMIT"]}
+}

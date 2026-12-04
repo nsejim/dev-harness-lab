@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness way of working</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page explainer shown to a UI or agent owner
+   IDEA a medicine-box label: lanes cut into flat blocks, one green "passed" field in the middle
+   PICTURE the flow: three lanes push branches, one block of identical checks, harness combines, three stages to production
+   COLOUR white, ink black, emerald #00a86b for checks, pale pink #ffd6e0 for the owners' lanes; night #04140d
+   TYPE Schibsted Grotesk 800 for titles, Schibsted Grotesk 400/600 for text
+   LAYOUT title and principle across the top, diagram full width beneath, then two tables side by side, gates, switch / don't skip */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#4a4f4c,#a9b8b0);--em:#00a86b;--emt:light-dark(#e3f6ee,#0b3324);--pk:light-dark(#ffd6e0,#4a2430);--pkink:light-dark(#0b0b0b,#ffe9ef);--line:light-dark(#0b0b0b,#cfe0d7);--card:light-dark(#ffffff,#0a1f16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lead{font-size:17px;max-width:62ch;margin:0}
+.by{color:var(--mute);font-size:14px;margin:0 0 6px}
+.who{background:var(--pk);color:var(--pkink);padding:18px 20px;border-radius:4px}
+.who p{margin:0;font-size:16px}
+.who b{font-weight:800}
+.fig{border-block:3px solid var(--line);padding:18px 0;margin-top:8px}
+.scroll{overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:780px;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+svg text{fill:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.lane{fill:var(--pk);stroke:none}
+.lane-h{fill:var(--card);stroke:var(--line);stroke-width:2}
+.chk{fill:var(--emt);stroke:var(--em);stroke-width:3}
+.cmb{fill:var(--card);stroke:var(--line);stroke-width:2}
+.stg{fill:var(--card);stroke:var(--line);stroke-width:2}
+.prod{fill:var(--line)}
+.prod-t{fill:var(--bg)!important}
+.arr{stroke:var(--line);stroke-width:2;fill:none}
+.ah{fill:var(--line)}
+.t-b{font-weight:800;font-size:16px}
+.t{font-size:13px}
+.t-s{font-size:12px;fill:var(--mute)!important}
+.ok{fill:var(--em)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--line);padding:6px 8px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid color-mix(in srgb,var(--line) 22%,transparent);padding:8px 8px 8px 0;vertical-align:top}
+td:first-child{font-weight:600;width:32%}
+.gates td:first-child{width:24%}
+.pill{display:inline-block;background:var(--em);color:#fff;font-weight:600;font-size:13px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.rules div{padding:18px 20px}
+.can{background:var(--emt)}
+.cant{background:var(--pk);color:var(--pkink)}
+.rules ul{margin:0;padding-left:1.1em}
+.rules li{margin:4px 0}
+.loops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.loops div{border-top:3px solid var(--em);padding-top:8px}
+.loops b{display:block;font-weight:800}
+.loops span{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rules,.loops{grid-template-columns:minmax(0,1fr)}table{font-size:14px}td:first-child{width:38%}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <p class="by">2GuiZ · AI harness architect &amp; engineer · how I work</p>
+   <h1>Build with any tool. The harness decides what ships.</h1>
+   <p class="lead">The people responsible for the UI and for the agents work in the tools they prefer: Lovable, Claude, ChatGPT or the next one. Each tool pushes to its own branch. The harness runs the same checks on every change, whoever or whatever wrote it, combines what passed and deploys it. Changing tool changes nothing else.</p>
+  </div>
+  <div class="who">
+   <p><b>You own the content</b>: screens, rules, agent skills, reference cases, thresholds, and the quality sign-off.</p>
+   <p style="margin-top:10px"><b>I own the harness</b>: the checks, the environments, the AI gateway and the deployment, and I answer for them working.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <figure class="fig" style="margin-left:0;margin-right:0">
+   <div class="scroll">
+   <svg viewBox="0 0 1060 400" role="img" aria-label="Three lanes (UI owner, agent owner, harness engineer) push branches through one block of identical checks; the harness combines what passed and deploys it to dev, then acceptance by tag, then production on the business owner's go.">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+    <!-- lanes -->
+    <rect class="lane" x="10" y="20" width="240" height="100" rx="4"/>
+    <text class="t-b" x="26" y="50">UI owner</text>
+    <text class="t" x="26" y="74">Lovable · v0 · any UI tool</text>
+    <text class="t-s" x="26" y="98">ui repo · branch lovable</text>
+    <rect class="lane" x="10" y="150" width="240" height="100" rx="4"/>
+    <text class="t-b" x="26" y="180">Agent &amp; logic owner</text>
+    <text class="t" x="26" y="204">Claude · ChatGPT · others</text>
+    <text class="t-s" x="26" y="228">main repo · claude/… codex/…</text>
+    <rect class="lane-h" x="10" y="280" width="240" height="100" rx="4"/>
+    <text class="t-b" x="26" y="310">Harness engineer</text>
+    <text class="t" x="26" y="334">checks, environments, gateway</text>
+    <text class="t-s" x="26" y="358">main repo · harness/ deploy/</text>
+    <!-- lane arrows -->
+    <path class="arr" d="M260 70H346" marker-end="url(#a)"/>
+    <path class="arr" d="M260 200H346" marker-end="url(#a)"/>
+    <path class="arr" d="M260 330H346" marker-end="url(#a)"/>
+    <text class="t-s" x="266" y="62">pull request</text>
+    <text class="t-s" x="266" y="192">pull request</text>
+    <text class="t-s" x="266" y="322">pull request</text>
+    <!-- checks -->
+    <rect class="chk" x="350" y="20" width="230" height="360" rx="4"/>
+    <text class="t-b" x="368" y="52">Same checks,</text>
+    <text class="t-b" x="368" y="72">whoever wrote it</text>
+    <g class="t">
+     <circle class="ok" cx="374" cy="110" r="5"/><text class="t" x="388" y="115">Reference cases scored</text>
+     <circle class="ok" cx="374" cy="146" r="5"/><text class="t" x="388" y="151">Agent evaluations</text>
+     <circle class="ok" cx="374" cy="182" r="5"/><text class="t" x="388" y="187">API contract respected</text>
+     <circle class="ok" cx="374" cy="218" r="5"/><text class="t" x="388" y="223">Screens tested on cases</text>
+     <circle class="ok" cx="374" cy="254" r="5"/><text class="t" x="388" y="259">Each lane in its own folders</text>
+    </g>
+    <text class="t" x="368" y="320">Green: merged automatically</text>
+    <text class="t" x="368" y="344">Red: blocked, the author</text>
+    <text class="t" x="368" y="362">sees why on the pull request</text>
+    <!-- checks to combine -->
+    <path class="arr" d="M580 200H636" marker-end="url(#a)"/>
+    <text class="t-s" x="588" y="192">merge</text>
+    <!-- combine -->
+    <rect class="cmb" x="640" y="20" width="160" height="360" rx="4"/>
+    <text class="t-b" x="656" y="52">Harness</text>
+    <text class="t-b" x="656" y="72">combines</text>
+    <text class="t" x="656" y="112">latest green UI</text>
+    <text class="t" x="656" y="136">+ engines</text>
+    <text class="t" x="656" y="160">+ agent skills</text>
+    <text class="t" x="656" y="184">+ harness</text>
+    <text class="t" x="656" y="232">one image,</text>
+    <text class="t" x="656" y="256">one version</text>
+    <!-- stages -->
+    <path class="arr" d="M800 60H846" marker-end="url(#a)"/>
+    <rect class="stg" x="850" y="20" width="200" height="80" rx="4"/>
+    <text class="t-b" x="866" y="52">Dev</text>
+    <text class="t" x="866" y="76">every merge, in minutes</text>
+    <path class="arr" d="M950 100V156" marker-end="url(#a)"/>
+    <text class="t-s" x="960" y="124">version tag,</text>
+    <text class="t-s" x="960" y="140">owner signs</text>
+    <rect class="stg" x="850" y="160" width="200" height="80" rx="4"/>
+    <text class="t-b" x="866" y="192">Acceptance</text>
+    <text class="t" x="866" y="216">signed version</text>
+    <path class="arr" d="M950 240V296" marker-end="url(#a)"/>
+    <text class="t-s" x="960" y="264">same image,</text>
+    <text class="t-s" x="960" y="280">business go</text>
+    <rect class="prod" x="850" y="300" width="200" height="80" rx="4"/>
+    <text class="t-b prod-t" x="866" y="332">Production</text>
+    <text class="t prod-t" x="866" y="356">real data</text>
+   </svg>
+   </div>
+   <figcaption>Every lane goes through the same checks before anything reaches main; the image that passes acceptance is the image that runs in production.</figcaption>
+  </figure>
+  <div class="loops">
+   <div><b>Session</b><span>Run one case while you work: seconds. Never blocks.</span></div>
+   <div><b>Pull request</b><span>All cases and evaluations: minutes. Blocks only the merge.</span></div>
+   <div><b>Dev</b><span>The whole app with its scores page, minutes after the merge.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>Who does what</h2>
+   <table>
+    <thead><tr><th>Role</th><th>Does</th></tr></thead>
+    <tbody>
+     <tr><td>UI owner</td><td>Designs and builds the screens in a UI tool; decides look and flow.</td></tr>
+     <tr><td>Agent &amp; logic owner</td><td>Writes rules, engines, agent skills, reference cases and thresholds with a coding agent; decides when an agent goes live.</td></tr>
+     <tr><td>Harness engineer (2GuiZ)</td><td>Builds and runs the development, V&amp;V and production harnesses. Answers for the harness working, not for what the engines or agents answer.</td></tr>
+     <tr><td>Coding agents</td><td>Write what is asked, within the repository rules. Never merge without green checks.</td></tr>
+     <tr><td>Business owner</td><td>Decides production and real data.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h2>What keeps any tool in line</h2>
+   <table>
+    <thead><tr><th>Contract</th><th>Fixes</th></tr></thead>
+    <tbody>
+     <tr><td>AGENTS.md + CLAUDE.md</td><td>Repository rules, folders, the test command. Read by any coding agent.</td></tr>
+     <tr><td>UI tool knowledge</td><td>Design tokens, screen rules, the API address.</td></tr>
+     <tr><td>API contract</td><td>What the UI may call and what it gets back. Checked on every UI change.</td></tr>
+     <tr><td>Skill format</td><td>One folder per agent: skill, allowed tools, output contract, cases, threshold.</td></tr>
+     <tr><td>Reference cases</td><td>The same cases score the engines, the agents and the screens.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>Four gates, one decider each</h2>
+   <table class="gates">
+    <thead><tr><th>Gate</th><th>Who</th><th>On what basis</th></tr></thead>
+    <tbody>
+     <tr><td>Merge</td><td><span class="pill">the checks</span></td><td>Everything green</td></tr>
+     <tr><td>Release</td><td>Product owner</td><td>Scores on the reference cases</td></tr>
+     <tr><td>Agent live</td><td>Agent owner</td><td>Threshold met in shadow mode; a kill switch falls back to the flow without AI</td></tr>
+     <tr><td>Production</td><td>Business owner</td><td>Signed release and security accepted</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="rules">
+   <div class="can"><h2>You can switch</h2><ul><li>The UI tool</li><li>The coding agent</li><li>A web session or your own machine</li><li>The order of the backlog, every week</li></ul></div>
+   <div class="cant"><h2>You can't skip</h2><ul><li>Cases before code</li><li>The pull request and its checks</li><li>Your lane's folders</li><li>Pseudonymised data outside production</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Progress is tracked by what runs on dev and which reference cases pass, not by days spent.</div></footer>
+</body>
+</html>

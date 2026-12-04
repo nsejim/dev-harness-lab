@@ -1,0 +1,6 @@
+{
+  "lanes": [
+    {"name": "logic", "branches": ["claude/", "codex/"], "paths": ["cases/", "engine/", "skills/"]},
+    {"name": "harness", "branches": ["harness/"], "paths": ["*"]}
+  ]
+}
