@@ -379,6 +379,24 @@ gh run list --branch main → only the 18d980b run
 `main` is therefore not re-checked after an auto-merge, and step 5's publish
 would never fire. See D10.
 
+### 4.11 D10 in place: app-driven auto-merge, measured 2026-12-04
+
+The owner created GitHub App `nsejim-harness-lab` (App ID in repository variable
+`HARNESS_APP_ID`, key in secret `HARNESS_APP_PRIVATE_KEY`, both set ~18:42Z) and
+installed it on `dev-harness-lab`.
+
+```
+PR #5 harness/app-automerge  push 18:43:00Z
+  auto-merge enabledBy app/nsejim-harness-lab · harness pass 33 s
+  merged 18:43:47Z by app/nsejim-harness-lab → 17aac99
+  harness push run on main created 18:43:51Z → merge → main run starts: 4 s
+```
+
+R2 is **resolved**: an app-made merge starts `on: push` workflows exactly like a
+manual merge (§4.9: 4 s as well). `gh api repos/…/installation` returns 401
+with a user token (it needs the app's own token), so the installation was
+verified by its effect, not by reading it.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -664,7 +682,7 @@ the reusable pattern. The owner chose (a).
   (§4.5). **Confirmed 2026-12-04** (§4.10). The first mitigation written here,
   `workflow_run` on `harness` completing on `main`, **cannot work**, because
   `harness` does not run on `main` at all after such a merge. The remaining
-  options are in D10.
+  options are in D10. **Resolved 2026-12-04** by D10(a) (§4.11).
 - **R3. Lovable and branch protection.** Lovable may only sync to the default
   branch, or may fight the pull-request rule. That would be a lab finding, not
   something to bypass.
