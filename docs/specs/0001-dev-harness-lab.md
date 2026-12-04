@@ -397,6 +397,42 @@ manual merge (§4.9: 4 s as well). `gh api repos/…/installation` returns 401
 with a user token (it needs the app's own token), so the installation was
 verified by its effect, not by reading it.
 
+### 4.12 Step 2: Claude Code web session, 2026-12-04
+
+**Source:** the session's own report, pasted to this conversation by the owner.
+It was not observed directly from here. The prompt asked for no file changes
+and no pull request. The session reported `git status` clean.
+
+```
+docker info  → failed to connect to the docker API at unix:///var/run/docker.sock;
+               … connect: no such file or directory   (client present, no daemon)
+python3 --version → Python 3.13.18
+bin/vv run --case c01-comfortable (×3) → green, exit 0 · 0.146 · 0.093 · 0.115 s   (python3 fallback)
+bin/vv run → green · Engine 4/4 · agent 4/4 (threshold 100%) · 0.104 s
+echo "$VV_PROBE" → empty line
+curl https://api.github.com → 200 · curl https://pypi.org/simple/ → 200
+branch → claude/gallant-mendel-1x1k2l
+```
+
+Findings:
+- **No Docker in Claude Code web** (R1 happened). The `python3` fallback in
+  `bin/vv` (§4.6) made the session loop work anyway, at about **0.1 s per
+  case**, which is faster than the Mac's Docker path (0.53–0.58 s) because no
+  container starts.
+- **"Same command" holds, but not the same runtime.** The session ran Python
+  3.13.18 natively; the image uses 3.12. With stdlib-only code this has caused
+  no difference so far. It would matter as soon as either side gains a
+  dependency, and it is logged as risk R7.
+- **Network: yes** (GitHub and PyPI reachable), at the environment's default
+  network level.
+- **Env vars: not established.** `VV_PROBE` was empty. The session explained
+  that the variable was saved to the environment after the session started,
+  and only applies to new or resumed sessions. That explanation is the
+  session's, not verified. It needs a **fresh session** that only runs
+  `echo "$VV_PROBE"`.
+- **Branch prefix `claude/` confirmed** for Claude Code web (R4's assumption
+  holds for this tool), with a generated suffix (`gallant-mendel-1x1k2l`).
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -523,8 +559,8 @@ Filled in during the build, each with date and how measured.
 
 | Target | Lab measurement | Result |
 |---|---|---|
-| Works without installing anything | Claude Code web: Docker / network / env vars | — |
-| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Web session: — |
+| Works without installing anything | Claude Code web: Docker / network / env vars | Docker **no** (no daemon) but `bin/vv` falls back to `python3` 3.13 → works · network **yes** · env vars **not yet established** (§4.12) |
+| Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Claude Code web (python3, no Docker): **0.09–0.15 s** per case, all four 0.10 s (§4.12) |
 | Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
 | Merge + deploy < 10 min | minutes merge → page updated | — |
 | Scores readable | screenshot of `/vv` | — |
@@ -553,7 +589,7 @@ the fine-grained token and stores it as a secret.
 | # | Piece | Done when |
 |---|---|---|
 | 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded. **Done 2026-12-04** (§4.6) |
-| 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded |
+| 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded. **Done 2026-12-04 except env vars** (§4.12) |
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
 | 4 | Auto-merge | Breaking pull request stays open; fix merges with no click. **Done 2026-12-04** (§4.10), but see D10 |
 | 5 | `/vv` page | Updates after a merge; merge → page minutes recorded |
@@ -674,7 +710,8 @@ the reusable pattern. The owner chose (a).
 
 ## 8. Risks
 
-- **R1. Claude Code web has no Docker.** The `vv` script must then run on the
+- **R1. Claude Code web has no Docker.** **Happened 2026-12-04** (§4.12); the
+  `python3` fallback covered it. The `vv` script must then run on the
   session's interpreter (§5.3). If it has no Python either, step 2 records that
   as a finding against the "works without installing anything" target; it
   is not worked around.
@@ -694,5 +731,10 @@ the reusable pattern. The owner chose (a).
   `AGENTS.md` and in each session's first message.
 - **R6. arm64 vs amd64.** Only multi-arch bases are used, and the image used by
   the UI repo's CI is built in CI, not pushed from the Mac.
+- **R7. Session runtime ≠ CI runtime.** Without Docker, a web session runs
+  `bin/vv` on its own Python (3.13.18 in Claude Code web) while CI runs 3.12
+  in the image. A green session does not then guarantee a green pull request.
+  The pull-request check stays the arbiter. If a dependency is ever added,
+  pin it and record the interpreter version in `out/scores.json`.
 - Left deliberately unfinished: acceptance and production stages, AI gateway,
   shadow mode, kill switch, pseudonymised data.
