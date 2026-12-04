@@ -554,6 +554,20 @@ pins the same versions used here (`upload-pages-artifact@v3`,
 `deploy-pages@v4`). Fix: split into `build` and `deploy` (`needs: build`).
 *The cause is inferred, not proven;* the next merge tests it.
 
+#### 4.16.1 Fixed: two jobs, 2026-12-04
+
+```
+PR #13 merged 20:53:57Z by app → 6910f84
+publish run 47423231015 created 20:54:00Z · success 20:54:34Z (build job, then deploy job)
+https://nsejim.github.io/dev-harness-lab/vv/scores.json → commit 6910f84 · ok true · 4/4 · 4/4 · built 20:54:11Z
+  first seen live 20:54:30Z → merge → page updated: 33 s
+/vv/ → 200 · / → 200
+```
+
+The split fixed it on the first try. That supports, but does not prove, the
+same-job visibility reading. Screenshot of the live page:
+[docs/evidence/vv-2026-12-04.png](../evidence/vv-2026-12-04.png).
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -683,8 +697,8 @@ Filled in during the build, each with date and how measured.
 | Works without installing anything | Claude Code web: Docker / network / env vars | Docker **no** (no daemon) but `bin/vv` falls back to `python3` 3.13 → works · network **yes** · env vars **yes** (§4.12.1) |
 | Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Claude Code web: python3 **0.08–0.15 s** per case (§4.12); Docker via D11 hook **0.62–0.72 s** per case, all four 0.64 s, first build 6.7 s, daemon 1 s (§4.15) |
 | Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
-| Merge + deploy < 10 min | minutes merge → page updated | — |
-| Scores readable | screenshot of `/vv` | — |
+| Merge + deploy < 10 min | minutes merge → page updated | **33 s** (PR #13 → `/vv` live), §4.16.1 |
+| Scores readable | screenshot of `/vv` | [vv-2026-12-04.png](../evidence/vv-2026-12-04.png), live at https://nsejim.github.io/dev-harness-lab/vv/ |
 | Lovable under the pull-request rule | sync on `lovable` with `main` protected | — |
 | Tool independence | Claude vs Codex, same change: same checks, same result, `AGENTS.md` followed | — |
 
@@ -713,7 +727,7 @@ the fine-grained token and stores it as a secret.
 | 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded. **Done 2026-12-04** (§4.12, §4.12.1) |
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
 | 4 | Auto-merge | Breaking pull request stays open; fix merges with no click. **Done 2026-12-04** (§4.10), but see D10 |
-| 5 | `/vv` page | Updates after a merge; merge → page minutes recorded |
+| 5 | `/vv` page | Updates after a merge; merge → page minutes recorded. **Done 2026-12-04** (§4.16) |
 | 6 | API + OpenAPI | Contract test green in `vv run` |
 | 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
 | 8 | UI checks | Field rename in Lovable → its pull request blocked |
