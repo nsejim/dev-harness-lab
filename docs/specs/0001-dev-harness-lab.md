@@ -433,6 +433,24 @@ Findings:
 - **Branch prefix `claude/` confirmed** for Claude Code web (R4's assumption
   holds for this tool), with a generated suffix (`gallant-mendel-1x1k2l`).
 
+#### 4.12.1 Second run, same branch, 2026-12-04
+
+Again the session's own report, pasted by the owner:
+
+```
+docker info → exit 1, same "no such file or directory" on /var/run/docker.sock
+bin/vv run --case c01-comfortable (×3) → green · 0.125 · 0.076 · 0.080 s · bin/vv run → green 0.081 s
+echo "$VV_PROBE" → hello
+curl api.github.com → 200 · pypi.org → 200
+branch → claude/gallant-mendel-1x1k2l   (same as the first run)
+```
+
+**Env vars: yes.** An environment variable set in the web environment reaches
+the session's shell. The branch is unchanged, so this was most likely the
+earlier session **resumed**, not a new one. That is consistent with the
+explanation in §4.12 that variables apply when a session starts or resumes, but
+it does not prove it. Step 2 is complete.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -559,7 +577,7 @@ Filled in during the build, each with date and how measured.
 
 | Target | Lab measurement | Result |
 |---|---|---|
-| Works without installing anything | Claude Code web: Docker / network / env vars | Docker **no** (no daemon) but `bin/vv` falls back to `python3` 3.13 → works · network **yes** · env vars **not yet established** (§4.12) |
+| Works without installing anything | Claude Code web: Docker / network / env vars | Docker **no** (no daemon) but `bin/vv` falls back to `python3` 3.13 → works · network **yes** · env vars **yes** (§4.12.1) |
 | Session loop < 10 s | seconds per case (Mac: container floor 0.3–0.5 s, §4.2) | Mac, Docker: **0.53–0.58 s** per case; first run 11.5 s with image build (§4.6). Claude Code web (python3, no Docker): **0.09–0.15 s** per case, all four 0.10 s (§4.12) |
 | Every push checked | minutes push → table on pull request | **29 s** on pull request #1 (job 23 s, image built in the job), §4.8 |
 | Merge + deploy < 10 min | minutes merge → page updated | — |
@@ -589,7 +607,7 @@ the fine-grained token and stores it as a secret.
 | # | Piece | Done when |
 |---|---|---|
 | 1 | Skeleton: layout, `AGENTS.md`, `CLAUDE.md`, Dockerfile, engine, 4 cases, `vv` | `docker run … vv run` → 4/4 on the Mac, time recorded. **Done 2026-12-04** (§4.6) |
-| 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded. **Done 2026-12-04 except env vars** (§4.12) |
+| 2 | Session loop | `vv run --case c01-comfortable` from a Claude web session. Docker, network, env vars and time recorded. **Done 2026-12-04** (§4.12, §4.12.1) |
 | 3 | Pull-request loop | Table appears on a pull request; push → table minutes recorded |
 | 4 | Auto-merge | Breaking pull request stays open; fix merges with no click. **Done 2026-12-04** (§4.10), but see D10 |
 | 5 | `/vv` page | Updates after a merge; merge → page minutes recorded |
