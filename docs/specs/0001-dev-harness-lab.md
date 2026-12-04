@@ -533,6 +533,27 @@ almost all of it container start-up; four cases cost the same as one. **R7 is
 closed for the Docker path:** web sessions now run CI's image (Python 3.12).
 *Still not verified:* the hook on session **resume**.
 
+### 4.16 Step 5: first publish failed, 2026-12-04
+
+PR #12 (`vv site` + `publish.yml`, build and deploy **in one job**) merged at
+20:40:56Z (`eceb110`, by the app). `publish` then ran, but failed three times:
+
+```
+run 47421061201 attempt 1  upload-pages-artifact@v3 → "Artifact github-pages.zip successfully finalized" (2367 B)
+                           deploy-pages@v4, ~1 s later → "Found 0 artifact(s)" → No artifacts named "github-pages"
+           attempt 2 (re-run of failed job) → "Found 2 artifact(s)" → Multiple artifacts named "github-pages"
+run 47422627176 (fresh, workflow_dispatch 20:50:22Z) → "Found 0 artifact(s)" again
+https://nsejim.github.io/dev-harness-lab/vv/ → 404
+```
+
+Reading: listing artifacts works (attempt 2 saw both), but an artifact uploaded
+in the **same job** about 1 s earlier was not yet visible. **Re-running a
+failed Pages job is no recovery**, because attempts share artifacts. The
+`actions/deploy-pages` README shows build and deploy as separate jobs, and
+pins the same versions used here (`upload-pages-artifact@v3`,
+`deploy-pages@v4`). Fix: split into `build` and `deploy` (`needs: build`).
+*The cause is inferred, not proven;* the next merge tests it.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:

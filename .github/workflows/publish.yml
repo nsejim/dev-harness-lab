@@ -18,12 +18,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # Build and deploy are separate jobs, as in the actions/deploy-pages README:
+  # with both in one job, deploy-pages found 0 artifacts 1 s after a successful
+  # upload, on two fresh runs (spec §4.16).
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}vv/
     steps:
       - uses: actions/checkout@v4
 
@@ -36,6 +36,14 @@ jobs:
         with:
           path: out/site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}vv/
+    steps:
       - name: Deploy to Pages
         id: deploy
         uses: actions/deploy-pages@v4
