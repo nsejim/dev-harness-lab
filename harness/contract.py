@@ -54,7 +54,8 @@ def run(cases):
         status, _, body = _call(base, "get", "/cases")
         exercised.add(("/cases", "get"))
         problems = validate(body, _schema("/cases", "get", 200), SPEC) if status == 200 else [f"status {status}"]
-        if not problems and sorted(c["id"] for c in body) != sorted(c["id"] for c in cases):
+        every = sorted(f.stem for f in (ROOT / "cases").glob("*.json"))  # all of cases/, even for --case
+        if not problems and sorted(c["id"] for c in body) != every:
             problems.append("case ids differ from cases/")
         check("GET /cases → 200 Case[] = cases/", not problems, "; ".join(problems))
 

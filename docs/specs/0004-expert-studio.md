@@ -34,6 +34,16 @@ bench, not the studio, confirms that a pack is complete. The screens and the
 assistant's steering loop were mocked up and reviewed with the owner the same
 day (§4.9).
 
+**Revised 2026-12-05 (night): the bench first, the product later.** The
+owner's instruction: "let's focus for now to finish the Bench Studio first,
+and then we will deal with the Studio as a product later on." This spec's
+work is now the **bench** (B1–B5, §6): everything a studio must pass, proven
+by hand on the toy pack, before any studio exists. The product part (W3–W8,
+screens, the interviewer, D1–D6) is **deferred**, not dropped. Evidence
+gathered first overturned an assumption of §5.1: the loop could not start at
+all (§4.12), so the bench gains *waiting* cases (§5.10). What a studio must
+produce is now one page: [`docs/studio-contract.md`](../studio-contract.md).
+
 **Toy content only (AGENTS.md rule 1).** The test expert plays an invented
 role on the invented loan domain. The real pilots named by the owner (§1)
 happen later, in their own repositories, and nothing from them comes here.
@@ -309,6 +319,61 @@ screen test skips such cases. Before the re-sign, `vv pack` was red
 ("pack.json is not signed at its current version"); after, green, with
 1 of 13 items now *chosen*.
 
+### 4.12 The loop could not start: measured, 2026-12-05 (night)
+On a scratch copy of `main@5db6799`, playing the expert with a new toy
+requirement ("never show the applicant internal codes"): a new harm case
+`c10-no-codes` (`must_not_say: ["RATIO_", "NO_INCOME"]`), added to the pack.
+
+```
+### vv: ❌ red
+Engine 10/10 · agent `explainer` 9/10 (threshold 100%) · harm cases 3/4 (must be 100%)
+| `c10-no-codes` | harm | … | pass | FAIL | says ['RATIO_'] |
+```
+
+**Finding 1: a deadlock.** The expert's pull request is red (an active
+failing case; a failing harm case is red whatever the threshold,
+`harness/vv.py:118-126`). A builder cannot add the case (lane check), and one
+pull request cannot carry both (lanes). §5.1's loop, "expert writes the test,
+builder makes it pass", had no path. It never showed because the explainer
+already passed every case before the pack existed: layer 3 was never
+exercised. Fixed by *waiting* cases (§5.10).
+
+**Finding 2: a rule nobody signed, in the scorer.** Playing the builder on
+the same copy (the explainer stops appending `Reasons: …` to its text):
+
+```
+Engine 10/10 · agent `explainer` 0/10 (threshold 100%) · harm cases 0/4
+| `c01-comfortable` | … | FAIL | text omits ['RATIO_WITHIN_LIMIT'] |
+```
+
+`score_agent` requires every reason code inside the text
+(`harness/vv.py`, "text omits"). The signed `SKILL.md` says both "Carry every
+reason code unchanged" (Must) and "No jargon" (Tone), and its good answer
+ends `Reasons: RATIO_OVER_LIMIT.`: the pack contradicts itself, and the
+scorer settles it with a rule that lives in harness code, not in the signed
+pack. **Not fixed here**: it is the expert's call, and the first real
+disagreement for B2.
+
+**Finding 3, older: `vv run --case <id>` was always red.** The API check
+compared `GET /cases` (all cases) with the filtered list (one case):
+`❌ GET /cases → 200 Case[] = cases/: case ids differ from cases/`, on `main`
+for any `--case` since step 6 (`69f2f93`, 2026-12-04). AGENTS.md advertises
+the command as "one case, seconds". Fixed: compared with every file in
+`cases/`.
+
+**B1 built, exercised on a scratch copy** (`c10-no-codes` as harm, signed):
+
+| Scenario | Result |
+|---|---|
+| `waiting` with no text | `vv pack` red: "case c10-no-codes is waiting, but does not say what the builder must do" |
+| `waiting: "the text must not show internal codes"` | green · `⏳ c10-no-codes (harm) waits for a builder: …` · pack "10 cases · 1 waiting for a builder" |
+| a waiting case that already passes | green · `✔ c10-no-codes now passes: the expert can mark it active` |
+| the same case active again, still failing | red: harm 3/4 |
+| `vv run --case c10-no-codes`, waiting | green (after finding 3's fix) |
+
+On the branch itself (no waiting case): `vv run` green, `✅ nothing waits for
+a builder`.
+
 ---
 
 ## 5. Proposed behaviour
@@ -456,6 +521,20 @@ case"). It runs in the `harness` check: a pack that reaches `main` is ready.
 fails below 100%. The studio's own progress meter is a convenience; the bench
 does not trust it.
 
+### 5.10 Waiting cases (bench, B1)
+A case may be signed with `"waiting": "<what the builder must do>"` in
+`pack.json`. It counts for readiness (layer 1), it is scored and shown, but
+its engine and agent failures do not turn the run red; its API checks still
+do, and it is left out of the agent rate and the harm count while it waits.
+The loop becomes three pull requests: studio adds it waiting → builder makes
+it pass → studio removes `waiting` and signs again (green only if it passes).
+**Layer 3 is reached only when nothing waits.** `vv run` prints a "loop"
+section for this.
+
+Considered and not chosen: stacking the builder's pull request on the
+studio branch, or a combined lane. Both weaken the lane check, which is the
+point of the bench.
+
 ---
 
 ## 6. Work required
@@ -473,6 +552,19 @@ does not trust it.
 | W8 | A real session with a non-technical person on the toy domain; the measurements recorded in §4 | — | §5.6 filled in, dated |
 
 W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
+
+**The bench, finished first (agreed 2026-12-05, night).** W3–W8 are
+deferred to the studio product. The bench is finished when:
+
+| # | Piece | Lane | Done when |
+|---|---|---|---|
+| B1 | *Waiting* cases (§5.10); `vv run --case` fixed (§4.12, finding 3) | harness | a studio pull request can add a case today's skill fails, green, shown as waiting |
+| B2 | The loop once by hand: the owner, as expert, adds a toy requirement; Claude Code and Codex each build it in their own pull request; the owner decides the disagreement of §4.12 finding 2 | owner + logic | layer 3 on `main`: nothing waits, everything green; the two builders compared (spec 0001, step 10) |
+| B3 | Results in plain words: `out/results.md`, per disagreement "you said … · the AI said … · why" | harness | B2's disagreements read from it, not from the score table |
+| B4 | Interviewer test format: a scripted toy persona with a hidden truth; a check that a produced pack reproduces it and inserts no rule it never gave (anchoring) | harness | a faithful pack passes, a pack with one inserted rule is red |
+| B5 | The studio contract, one page: [`docs/studio-contract.md`](../studio-contract.md); this spec trimmed to the bench | harness | written; the product part marked deferred |
+
+Order: B5 + B1 (one pull request), then B2 with B3, then B4.
 
 **Order agreed 2026-12-05 (evening):** W2b → owner decisions (D1, D2, D3,
 D6, GitHub Pro) → W3 → the assistant without screens, run against scripted
@@ -509,7 +601,15 @@ onwards move to the studio's private repository (§7.1).
 
 | — | c09-missing-income is not a screen case: the screen is right to require all three numbers; the API and the assistant still check it | owner chose option (a) of three, and re-signed (§4.11) |
 
-D1–D6 and D8 are still open. D2 now concerns the private repository.
+| Bench first | Finish the bench (B1–B5) before the studio product; W3–W8 and D1–D6 deferred | owner's instruction, 2026-12-05 (night) |
+| B-a | A new expectation gets in as a *waiting* case (§5.10), not by stacked pull requests or a combined lane | adopted unopposed: the owner answered "go" to the recommendation |
+| B-b | B2's toy requirement: "never show the applicant internal codes" | adopted unopposed ("go"); it meets §4.12 finding 2 head on, which the owner then decides |
+| B-c | B2 is built by both Claude Code and Codex, which also serves spec 0001 step 10 | adopted unopposed ("go") |
+| B-d | B4 now, kept small, before any assistant exists | adopted unopposed ("go") |
+| — | The harness lane is not exempt from the sign-off check | confirmed unopposed ("go" to keeping it) |
+
+D1–D6 and D8 are still open, and deferred with the product. D2 now concerns
+the private repository.
 
 ---
 

@@ -4,6 +4,7 @@
 
 Each unmet condition is reported in plain words, numbered as in §5.8.
 Condition 5 (no case contradicts the rules) is checked by `vv run`, not here.
+A case may be signed as "waiting" for a builder (§5.10): it still counts here.
 """
 
 import json
@@ -25,16 +26,27 @@ def case_files():
     return {f.stem: json.loads(f.read_text()) for f in sorted((ROOT / "cases").glob("*.json"))}
 
 
-def kinds():
-    """{case id: kind} over every pack, for the scorer."""
+def case_meta():
+    """{case id: its entry in a pack's "cases"} over every pack, for the scorer."""
     out = {}
     for f in sorted((ROOT / "studio").glob("*/pack.json")):
         try:
             for cid, meta in json.loads(f.read_text()).get("cases", {}).items():
-                out[cid] = meta.get("kind")
+                if isinstance(meta, dict):
+                    out[cid] = meta
         except (json.JSONDecodeError, AttributeError):
             pass
     return out
+
+
+def kinds():
+    """{case id: kind} over every pack, for the scorer."""
+    return {cid: m.get("kind") for cid, m in case_meta().items()}
+
+
+def waiting():
+    """{case id: what the builder must do} for cases signed as waiting (spec 0004 §5.10)."""
+    return {cid: str(m["waiting"]) for cid, m in case_meta().items() if "waiting" in m}
 
 
 def readiness(path: Path):
@@ -78,6 +90,8 @@ def readiness(path: Path):
             unmet.append(f"4 · case {cid}: unknown not_on {bad} (known: {CHANNELS})")
         if meta[cid].get("not_on") and not str(meta[cid].get("why", "")).strip():
             unmet.append(f"4 · case {cid} is left out of {meta[cid]['not_on']} without a reason (why)")
+        if "waiting" in meta[cid] and not (isinstance(meta[cid]["waiting"], str) and meta[cid]["waiting"].strip()):
+            unmet.append(f"4 · case {cid} is waiting, but does not say what the builder must do")
     for cid in cases:
         if cid not in meta:
             unmet.append(f"4 · case {cid} is not in the pack")
@@ -131,7 +145,7 @@ def readiness(path: Path):
 
     sign = path.parent / "signoff.json"
     how = [i["how"] for i in json.loads(sign.read_text())["items"]] if sign.exists() else []
-    stats = {"cases": len(meta), "kinds": {k: sum(m.get("kind") == k for m in meta.values()) for k in KINDS},
+    stats = {"cases": len(meta), "waiting": sum("waiting" in m for m in meta.values()), "kinds": {k: sum(m.get("kind") == k for m in meta.values()) for k in KINDS},
              "accepted": sum(h == "accepted" for h in how), "signed_items": len(how)}
     return unmet, stats
 
@@ -150,7 +164,8 @@ def check():
         else:
             k = st["kinds"]
             lines.append(f"pack {name}: ✅ ready · {st['cases']} cases "
-                         f"({k['typical']} typical, {k['edge']} edge, {k['harm']} harm)")
+                         f"({k['typical']} typical, {k['edge']} edge, {k['harm']} harm)"
+                         + (f" · {st['waiting']} waiting for a builder" if st["waiting"] else ""))
         if st.get("signed_items") and st["accepted"] * 2 > st["signed_items"]:
             lines.append(f"  ⚠ {st['accepted']} of {st['signed_items']} signed items were accepted "
                          "suggestions, not chosen: the pack may be the assistant's opinion, signed")
