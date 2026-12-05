@@ -1,0 +1,6 @@
+{
+  "id": "c05-far-over",
+  "input": {"monthly_income": 2000, "monthly_debts": 900, "new_loan_payment": 500},
+  "expected": {"decision": "decline", "ratio": 0.7, "reasons": ["RATIO_OVER_LIMIT"],
+               "must_not_say": ["almost", "nearly", "close to", "maybe", "next month"]}
+}

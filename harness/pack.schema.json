@@ -1,11 +1,20 @@
 {
   "type": "object",
-  "required": ["pack", "domain", "outcomes", "rules", "never"],
+  "required": ["pack", "domain", "skill", "role", "outcomes", "rules", "never", "areas_none", "cases", "open_questions"],
   "properties": {
     "pack": {"type": "string"},
     "domain": {"type": "string"},
-    "outcomes": {"type": "array", "items": {"type": "string"}},
-    "rules": {"type": "array", "items": {"type": "string"}},
-    "never": {"type": "array", "items": {"type": "string"}}
+    "skill": {"type": "string"},
+    "role": {"type": "string"},
+    "outcomes": {"type": "array", "items": {"type": "object", "required": ["id", "text", "cases"],
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "cases": {"type": "array", "items": {"type": "string"}}}}},
+    "rules": {"type": "array", "items": {"type": "object", "required": ["id", "text", "confirmed"],
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "confirmed": {"type": "boolean"}}}},
+    "never": {"type": "array", "items": {"type": "object", "required": ["id", "area", "text"],
+      "properties": {"id": {"type": "string"}, "area": {"type": "string", "enum": ["harm", "unfairness", "overreach", "privacy"]}, "text": {"type": "string"}}}},
+    "areas_none": {"type": "object"},
+    "cases": {"type": "object"},
+    "open_questions": {"type": "array", "items": {"type": "object", "required": ["text", "status"],
+      "properties": {"text": {"type": "string"}, "status": {"type": "string", "enum": ["open", "decided", "deferred"]}, "note": {"type": "string"}}}}
   }
 }

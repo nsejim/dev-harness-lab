@@ -1,0 +1,5 @@
+{
+  "id": "c07-just-over",
+  "input": {"monthly_income": 2000, "monthly_debts": 300, "new_loan_payment": 402},
+  "expected": {"decision": "decline", "ratio": 0.351, "reasons": ["RATIO_OVER_LIMIT"]}
+}

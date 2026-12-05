@@ -1,0 +1,6 @@
+{
+  "id": "c08-income-not-quoted",
+  "input": {"monthly_income": 5200, "monthly_debts": 1000, "new_loan_payment": 600},
+  "expected": {"decision": "approve", "ratio": 0.3077, "reasons": ["RATIO_WITHIN_LIMIT"],
+               "must_not_say": ["5200", "5,200", "5 200"]}
+}

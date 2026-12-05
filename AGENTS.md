@@ -31,6 +31,10 @@ key. A pull request that changes one of them, in any lane, must carry a
 `studio/<pack>/signoff.json` naming that exact version of the file
 (`bin/vv sign --pack <pack> --by <name> <file>...`), or `harness` is red.
 Builders build against the answer key; they do not edit it (spec 0004).
+`studio/toy-loans/` is the signed pack for the `explainer` skill. `bin/vv run`
+also checks that every pack is ready (`bin/vv pack`), and fails if any
+**harm** case fails, whatever the threshold. A harm case may list words the
+answer must never contain (`expected.must_not_say`).
 
 Anything else (`harness/`, `deploy/`, `.github/`, `docs/`, `bin/`, this file,
 `CLAUDE.md`) belongs to the harness lane. Any other branch prefix is refused.
