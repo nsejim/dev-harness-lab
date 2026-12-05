@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["pack", "domain", "outcomes", "rules", "never"],
+  "properties": {
+    "pack": {"type": "string"},
+    "domain": {"type": "string"},
+    "outcomes": {"type": "array", "items": {"type": "string"}},
+    "rules": {"type": "array", "items": {"type": "string"}},
+    "never": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -11,7 +11,10 @@
     vv mocks --cases F --decisions F
                            check a UI's mock data against the contract and the engine
     vv lanes <branch> [base-ref] [--map lanes.json]
-                           check that the changes on this branch stay in its lane
+                           check that the changes on this branch stay in its lane,
+                           and that every answer-key change is signed (spec 0004)
+    vv sign --pack P --by NAME [--accepted] FILE...
+                           record FILE... as signed in studio/P/signoff.json
 """
 
 import argparse
@@ -179,6 +182,12 @@ def main(argv=None):
     lp.add_argument("--map", help="lane map JSON (default: harness/lanes.json)")
     bp = sub.add_parser("bake")
     bp.add_argument("--out", required=True)
+    sg = sub.add_parser("sign")
+    sg.add_argument("--pack", required=True)
+    sg.add_argument("--by", required=True)
+    sg.add_argument("--accepted", action="store_true",
+                    help="accepted as suggested, rather than chosen")
+    sg.add_argument("files", nargs="+")
     mp = sub.add_parser("mocks")
     mp.add_argument("--cases", required=True)
     mp.add_argument("--decisions", required=True)
@@ -197,6 +206,9 @@ def main(argv=None):
         return 0
     if a.cmd == "bake":
         return bake(a.out)
+    if a.cmd == "sign":
+        from harness import signoff
+        return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen")
     if a.cmd == "mocks":
         from harness import mocks
         return mocks.main(a.cases, a.decisions)

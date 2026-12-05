@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["pack", "signed_by", "signed_at", "items"],
+  "properties": {
+    "pack": {"type": "string"},
+    "signed_by": {"type": "string"},
+    "signed_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "how"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"},
+          "how": {"type": "string", "enum": ["chosen", "accepted"]}
+        }
+      }
+    }
+  }
+}

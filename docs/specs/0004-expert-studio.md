@@ -1,7 +1,7 @@
 ---
 id: "0004"
 title: Expert studio (toy)
-status: draft            # draft · approved · building · shipped · abandoned
+status: building         # draft · approved · building · shipped · abandoned
 owner: Jimmy (playing the product owner)
 started: 2026-12-05
 shipped:
@@ -18,8 +18,14 @@ summary: >
 # Expert studio (toy): specification
 
 Written 2026-12-05 against `dev-harness-lab@e546c4b`, the UI repo's pull
-request history, `harness/lanes.py`, and Lovable's documentation. Nothing has
-been built.
+request history, `harness/lanes.py`, and Lovable's documentation.
+
+**Revised 2026-12-05 (afternoon), after the owner's decisions in §7.1.** The
+studio itself is the product and is built in its own **private** repository.
+This lab stays public and is the studio's **bench**: the lane, the pack
+format and the sign-off check that any studio must pass (W1–W2, built, §4.8).
+This spec will be reduced here to the bench part, and the product part moved
+to the studio's repository, once that repository exists.
 
 **Toy content only (AGENTS.md rule 1).** The test expert plays an invented
 role on the invented loan domain. The real pilots named by the owner (§1)
@@ -190,6 +196,36 @@ one-time form.**
 - How long a non-technical person takes to produce a usable pack, and where
   they get stuck. This is the main measurement (§5.6).
 
+### 4.8 W1–W2 built and exercised, 2026-12-05
+Branch `harness/studio-bench`. `harness/lanes.py` now matches globs
+(`fnmatch`; a pattern ending in `/` stays a folder prefix, so the old map
+means the same). `harness/lanes.json` gains the `studio` lane and a `truth`
+list. New `harness/signoff.py`, run by `vv lanes` after the lane check, and
+`vv sign` to write a sign-off. Run in a scratch clone, `bin/vv lanes <branch>
+main`, one commit per branch:
+
+| Branch | Change | Result |
+|---|---|---|
+| `claude/edit-case` | a case | ❌ lane, ❌ unsigned |
+| `codex/skill-md` | `skills/explainer/SKILL.md` | ❌ lane, ❌ unsigned |
+| `claude/code` | `engine/affordability.py`, `skills/explainer/explainer.py` | ✅ |
+| `studio/nosign` | a case | ✅ lane, ❌ unsigned |
+| `studio/signed` | a case + `vv sign` | ✅ |
+| `studio/stale` | a case, signed, then edited again | ❌ "signed, but not this version" |
+| `studio/code` | `engine/affordability.py` | ❌ lane |
+| `harness/case` | a case, unsigned | ❌ unsigned (the harness lane is not exempt) |
+| `studio/badpack` | `pack.json` missing fields, signed | ❌ pack schema |
+| `studio/delete` | a case deleted, signed as `deleted` | ✅ |
+| `lovable/x` | `README.md` | ❌ no lane |
+
+`bin/vv run` stays green (Docker and `VV_NATIVE=1`): engine 4/4, agent 4/4,
+contract 10/10.
+
+**What the sign-off proves, and what it does not.** It proves that the
+answer-key file merged is byte for byte the one named in a sign-off. It does
+not prove *who* signed: `signed_by` is typed text, and anyone with the harness
+lane can write it. Identity is D6, and it belongs to the studio, not the bench.
+
 ---
 
 ## 5. Proposed behaviour
@@ -243,7 +279,7 @@ branch, opened by the harness app.
 |---|---|---|
 | `studio/` | `cases/`, `skills/*/SKILL.md`, `skills/*/threshold`, `skills/*/output.schema.json`, `studio/` | needs glob lanes (§4.3) |
 | `claude/`, `codex/` | `engine/`, `skills/*` **except** the files above | the answer key leaves the builders' lane (0003 D3) |
-| `harness/` | everything | as today |
+| `harness/` | everything | as today, but an answer-key change still needs a sign-off (§4.8) |
 
 ### 5.5 The studio's own assistant is tested too
 The studio's interviewer is itself an AI skill, and it gets the same
@@ -282,6 +318,9 @@ through the interview, and the harness checks:
 
 W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
 
+**Status 2026-12-05:** W1 and W2 built on `harness/studio-bench` (§4.8). W3
+onwards move to the studio's private repository (§7.1).
+
 ---
 
 ## 7. Decisions needed
@@ -296,6 +335,16 @@ W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
 | D6 | Who signed: identity | (a) a sign-in (Lovable Cloud auth); (b) a typed name | (a): a sign-off is only as good as the identity behind it |
 | D7 | Adopt 0003 D3 now (the answer key leaves the builders' lane) | yes / later | **yes**: the studio is its natural door, and W1 needs it |
 | D8 | Order against 0002 and 0003 | (a) 0004 first; (b) 0003 W1–W4 first | **(a)**, with 0003 W6 (recommender) built as the studio's first target |
+
+### 7.1 Answers, 2026-12-05
+
+| # | Answer | How |
+|---|---|---|
+| Split | The studio is built in its own private repository (GitHub Pro, so its checks are enforced); this lab and the UI repository stay public, as the bench; this spec is reduced to the bench part once that repository exists | owner agreed to the recommendation ("ok I agree") |
+| D7 | **Yes**: the answer key leaves the builders' lane now | adopted unopposed: implied by the owner's instruction to start the bench ("now we work on the bench studio for the lab"), not chosen explicitly |
+| — | The harness lane is not exempt from the sign-off check | implementer's default, for the owner to confirm or reverse; a harness change to a case is signed with `vv sign` like any other |
+
+D1–D6 and D8 are still open. D2 now concerns the private repository.
 
 ---
 
