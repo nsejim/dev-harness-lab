@@ -10,7 +10,7 @@ summary: >
   A simple web studio where someone who knows a field but not AI tools is
   guided, step by step, to say what is true and what is wrong: outcomes, rules,
   example cases, things that must never happen. The studio turns those answers
-  into an agent skill and its tests, sends them through the harness, shows back
+  into a signed pack: the skill's job description and its tests, sends them through the harness, shows back
   in plain words where the AI agreed and where it did not, and lets the expert
   correct either side. First proven end to end on the lab's toy loan domain.
 ---
@@ -26,6 +26,13 @@ This lab stays public and is the studio's **bench**: the lane, the pack
 format and the sign-off check that any studio must pass (W1–W2, built, §4.8).
 This spec will be reduced here to the bench part, and the product part moved
 to the studio's repository, once that repository exists.
+
+**Revised 2026-12-05 (evening): the end result is named.** The studio's
+product is a **signed pack** (§5.7). What "done" means is defined in three
+layers (§5.8), and the bench gains a readiness check (§5.9, W2b), so the
+bench, not the studio, confirms that a pack is complete. The screens and the
+assistant's steering loop were mocked up and reviewed with the owner the same
+day (§4.9).
 
 **Toy content only (AGENTS.md rule 1).** The test expert plays an invented
 role on the invented loan domain. The real pilots named by the owner (§1)
@@ -47,6 +54,11 @@ The owner's words (2026-12-05):
 > one who has to provide the truth … how do we provide them a studio … an
 > assistant that is going to help them define what they need to be
 > accountable for, what they are expert in."*
+
+**The product** (the owner's words, 2026-12-05):
+
+> *"We build the studio to help/guide domain experts, non-technical, not
+> strong in prompting, to build specialised signed packs."*
 
 **The value proposition** (agreed 2026-12-05): domain experts become the
 owners of truth for AI agents without learning AI tools. The studio guides
@@ -226,6 +238,13 @@ answer-key file merged is byte for byte the one named in a sign-off. It does
 not prove *who* signed: `signed_by` is typed text, and anyone with the harness
 lane can write it. Identity is D6, and it belongs to the studio, not the bench.
 
+### 4.9 Mockups reviewed with the owner, 2026-12-05
+A design canvas (private to the owner) holds the screens of §5.2 for the toy
+loan explainer, a definition-of-done board, the assistant's steering loop,
+and one annotated session "from hello to end result". The owner's reaction to
+the session: "very clear". It is the source of §5.7–§5.9. Everything in it is
+invented.
+
 ---
 
 ## 5. Proposed behaviour
@@ -301,6 +320,78 @@ through the interview, and the harness checks:
 | Times the expert needed help outside the studio | observer's notes |
 | The expert's own confidence, before and after | a 1–5 question |
 
+### 5.7 The signed pack
+The studio's one output. The skill's code is not part of it: AI builders write
+that, against the pack.
+
+| File | Holds | Written by |
+|---|---|---|
+| `cases/<id>.json` | the answer key, one case per file (format unchanged) | studio |
+| `skills/<name>/SKILL.md` | the assistant's job: sections **Job**, **Must**, **Must not**, **Tone**, **A good answer**, **A bad answer** | studio |
+| `skills/<name>/threshold` | the pass bar | studio |
+| `skills/<name>/output.schema.json` | the output format, from a fixed template per skill kind | studio |
+| `studio/<pack>/pack.json` | what the expert said, linked (below) | studio |
+| `studio/<pack>/signoff.json` | who signed, when, each file's sha256, chosen or accepted (built, §4.8) | studio |
+
+`pack.json` links everything, so completeness can be checked by a machine:
+
+```json
+{
+  "pack": "toy-loans", "domain": "toy loans (invented)", "skill": "explainer",
+  "role": "I say what the right answer is, so the computer can be checked.",
+  "outcomes": [{"id": "o1", "text": "The applicant understands why", "cases": ["c01-comfortable"]}],
+  "rules":    [{"id": "r1", "text": "Over 35% of income: decline", "confirmed": true}],
+  "never":    [{"id": "n1", "area": "harm", "text": "Never soften a decline"}],
+  "areas_none": {"privacy": "nothing personal is repeated: decided 5 Dec"},
+  "cases":    {"c03-at-limit": {"kind": "edge", "rules": ["r1"], "never": []}},
+  "open_questions": [{"text": "…", "status": "decided", "note": "…"}]
+}
+```
+
+`kind` is `typical`, `edge` or `harm`. The four never-areas are `harm`,
+`unfairness`, `overreach` and `privacy`; each has a never-line or an explicit
+"none, because…" in `areas_none`.
+
+### 5.8 Done, in three layers
+The process has gone well when **an AI skill passes tests the expert wrote and
+signed, and the expert decided every disagreement.**
+
+**Layer 1: a ready pack.** Eight conditions. The studio steers the
+conversation towards them, one question at a time (the steering loop), and
+stops when all eight are met, not when it runs out of questions.
+
+| # | Condition | Checked by |
+|---|---|---|
+| 1 | The expert said, in their own words, what they are responsible for | `role` not empty (content: human) |
+| 2 | 2–5 outcomes, each tied to at least one case | machine |
+| 3 | Every rule read back and confirmed | machine (`confirmed`) |
+| 4 | Every rule has a `typical` and an `edge` case; every possible answer of the skill appears in some case | machine |
+| 5 | No case contradicts the rules | the engine and agent checks (`vv run`), plus the studio during the session |
+| 6 | Each never-area has a never-line or a reason; every never-line has a `harm` case | machine |
+| 7 | `SKILL.md` has its six sections; `threshold` set | machine |
+| 8 | Signed: every pack file signed at its current version; no open question with status `open` | machine (`signoff`, built) |
+
+**Layer 2: done in the lab.** The studio's pull request is green and merged:
+lane ✓, sign-off ✓, readiness ✓, `vv run` ✓.
+
+**Layer 3: done in the loop.** An AI builder's pull request makes the skill
+pass the pack: agent score ≥ `threshold`, and **100% on `harm` cases whatever
+the threshold**. Every disagreement on the way was decided by the expert
+("the AI was wrong" → task for the builder; "my case was wrong" → corrected
+and signed again).
+
+**Not done, even if green:** most items accepted rather than chosen (the
+studio warns above half; the bench reports the share); no `edge` cases; an
+open question skipped.
+
+### 5.9 The readiness check (bench)
+`vv pack` checks every `studio/*/pack.json` against layer 1's machine
+conditions and prints which are unmet, in plain words ("rule r2 has no edge
+case"). It runs in the `harness` check: a pack that reaches `main` is ready.
+`vv run` additionally reports the agent score on `harm` cases separately and
+fails below 100%. The studio's own progress meter is a convenience; the bench
+does not trust it.
+
 ---
 
 ## 6. Work required
@@ -309,6 +400,7 @@ through the interview, and the harness checks:
 |---|---|---|---|
 | W1 | Glob lanes in `lanes.py`, the `studio/` lane, the answer key out of the builders' lane | harness | a builder pull request that edits a case is blocked; a studio pull request that edits a case passes |
 | W2 | Pack format (`studio/<pack>/pack.json`, `signoff.json`) and a harness check: no truth change without a matching sign-off | harness | a case change with no sign-off is red |
+| W2b | Readiness check `vv pack` (§5.9); `harm` cases scored separately at 100%; `pack.json` schema as in §5.7; `SKILL.md` sections for the explainer; then **the first signed pack by hand**: `studio/toy-loans/`, from the 4 existing cases, gaps filled, signed by the owner | harness + owner | a ready, signed toy-loans pack on `main`, before any screen exists |
 | W3 | Studio repository, with its own harness (lanes, checks, auto-merge), built the way the UI repository was | harness | first studio pull request merges on green |
 | W4 | Screens 1–7 (Lovable, per D2) | studio-ui | the screens work with a scripted persona |
 | W5 | Server side: the interviewer assistant, and submission as a pull request through the app | studio + harness (the key, the app) | a signed pack lands as a pull request in `dev-harness-lab` |
@@ -317,6 +409,11 @@ through the interview, and the harness checks:
 | W8 | A real session with a non-technical person on the toy domain; the measurements recorded in §4 | — | §5.6 filled in, dated |
 
 W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
+
+**Order agreed 2026-12-05 (evening):** W2b → owner decisions (D1, D2, D3,
+D6, GitHub Pro) → W3 → the assistant without screens, run against scripted
+experts (W5's interviewer and W7) → W4 screens → W5 submission and W6
+results → the build loop to layer 3 → W8 a real person.
 
 **Status 2026-12-05:** W1 and W2 built on `harness/studio-bench` (§4.8). W3
 onwards move to the studio's private repository (§7.1).
