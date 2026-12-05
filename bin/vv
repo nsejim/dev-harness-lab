@@ -2,7 +2,7 @@
 # vv: same command everywhere.
 #   run    → in the lab's Docker image when Docker works, else on python3 (stdlib only)
 #   serve  → the engine API on port $VV_PORT (default 8000)
-#   lanes  → always on the host's python3: it needs git and the host checkout
+#   lanes, sign → always on the host's python3: they need git and the host checkout
 # VV_NATIVE=1 forces python3. VV_DOCKER=1 (set in CI) makes Docker mandatory,
 # so a broken image fails instead of silently falling back.
 set -e
@@ -11,7 +11,7 @@ IMAGE=dev-harness-lab:local
 
 native() { exec python3 "$ROOT/harness/vv.py" "$@"; }
 
-[ "$1" = lanes ] && native "$@"
+case "$1" in lanes|sign) native "$@" ;; esac
 [ -n "$VV_NATIVE" ] && native "$@"
 
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then

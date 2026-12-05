@@ -21,8 +21,16 @@ merges.
 
 | Branch prefix | May change | Owner |
 |---|---|---|
-| `claude/`, `codex/` | `cases/`, `engine/`, `skills/` | logic (product owner) |
+| `claude/`, `codex/` | `engine/`, `skills/`, except each skill's `SKILL.md`, `threshold` and `output.schema.json` | logic (builders) |
+| `studio/` | `cases/`, each skill's `SKILL.md`, `threshold`, `output.schema.json`, and `studio/` | the expert, through the studio |
 | `harness/` | everything | harness engineer |
+
+**The answer key needs a sign-off.** Cases, each skill's `SKILL.md`,
+`threshold` and `output.schema.json`, and `studio/*/pack.json` are the answer
+key. A pull request that changes one of them, in any lane, must carry a
+`studio/<pack>/signoff.json` naming that exact version of the file
+(`bin/vv sign --pack <pack> --by <name> <file>...`), or `harness` is red.
+Builders build against the answer key; they do not edit it (spec 0004).
 
 Anything else (`harness/`, `deploy/`, `.github/`, `docs/`, `bin/`, this file,
 `CLAUDE.md`) belongs to the harness lane. Any other branch prefix is refused.
@@ -33,6 +41,7 @@ The map lives in `harness/lanes.json`.
 ```
 bin/vv run --case <id>   # one case, seconds
 bin/vv run               # all cases: engine + agent evaluation + API contract
+bin/vv sign --pack P --by NAME FILE...   # sign answer-key files (studio/P/signoff.json)
 bin/vv serve             # the engine API on http://localhost:8000 (VV_PORT to change)
 ```
 
@@ -63,8 +72,9 @@ places. `monthly_income` missing or ≤ 0 → `refer` (`NO_INCOME`).
 (`RATIO_OVER_LIMIT`). `max_ratio` is in `engine/rules.json`, and it is
 invented.
 
-Changing a case's `expected` is allowed in the logic lane, but say why in the
-pull request.
+Changing a case's `expected` is not allowed in the logic lane: it goes
+through the `studio/` lane with a sign-off. If you think a case is wrong, say
+so in your pull request.
 
 ## The API contract
 

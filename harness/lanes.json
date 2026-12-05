@@ -1,6 +1,11 @@
 {
   "lanes": [
-    {"name": "logic", "branches": ["claude/", "codex/"], "paths": ["cases/", "engine/", "skills/"]},
+    {"name": "studio", "branches": ["studio/"],
+     "paths": ["cases/*", "skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json", "studio/"]},
+    {"name": "logic", "branches": ["claude/", "codex/"],
+     "paths": ["engine/", "skills/"],
+     "except": ["skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json"]},
     {"name": "harness", "branches": ["harness/"], "paths": ["*"]}
-  ]
+  ],
+  "truth": ["cases/*.json", "skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json", "studio/*/pack.json"]
 }
