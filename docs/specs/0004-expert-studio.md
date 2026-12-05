@@ -245,6 +245,55 @@ and one annotated session "from hello to end result". The owner's reaction to
 the session: "very clear". It is the source of §5.7–§5.9. Everything in it is
 invented.
 
+### 4.10 W2b: the first signed pack, by hand, 2026-12-05
+Branch `harness/toy-loans-pack`. `harness/pack.py` (`vv pack`, also run by
+`vv run`), the `pack.json` schema of §5.7, `must_not_say` on a case's
+`expected` (declared in `engine/openapi.json`), harm cases scored separately.
+
+**First draft from the 4 existing cases, `bin/vv pack`: red, 21 unmet**
+(first lines):
+
+```
+pack toy-loans: ❌ not ready, 21 condition(s) unmet:
+  - 1 · the expert has not said, in their own words, what they are responsible for
+  - 2 · 0 outcome(s): 2 to 5 are needed
+  - 4 · rule r2 has no edge case
+  - 6 · the area “harm” has no never-line and no reason why none
+  - 6 · the area “unfairness” has no never-line and no reason why none
+  - 6 · the area “overreach” has no never-line and no reason why none
+  - 6 · the area “privacy” has no never-line and no reason why none
+  …
+```
+
+**Filled:** 5 invented cases (`c05`–`c09`: two edges, three harm cases with
+words that must never be said), three never-lines (harm, overreach, privacy)
+and a reason for “unfairness” (the input holds only amounts), two outcomes,
+`SKILL.md` rewritten in the six sections. Then signed:
+`bin/vv sign --pack toy-loans --by Jimmy --accepted …` (13 files).
+
+```
+pack toy-loans: ✅ ready · 9 cases (3 typical, 3 edge, 3 harm)
+  ⚠ 13 of 13 signed items were accepted suggestions, not chosen: …
+```
+
+`bin/vv run` (Docker): engine 9/9 · agent 9/9 · harm 3/3 · API 15/15, green.
+
+**Signed as accepted, on purpose.** Claude drafted every item; the owner
+accepted them. Recording that as *chosen* would have been false, so the bench
+shows its anchoring warning. A pack produced by the studio with a real
+expert should show mostly *chosen*.
+
+**The harm rule bites.** A deliberately bad explainer (scratch copy; softens
+declines, says “declined” for referrals) with the threshold lowered to 0.6:
+agent 7/9, above the bar, but harm 1/3: red (`c05` “says ['almost']”, `c09`
+“says ['declined']”).
+
+**Ripple, found while building:** the UI repository's `ui-harness` compares
+its `public/mock/cases.json` with this repository's `cases/`. After this
+merges, the UI's mocks (4 cases) differ from the lab's (9) until refreshed
+with `vv bake`: the contract doing its job, fixed by a harness pull request
+in the UI repository.
+
 ---
 
 ## 5. Proposed behaviour
@@ -414,6 +463,8 @@ W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
 D6, GitHub Pro) → W3 → the assistant without screens, run against scripted
 experts (W5's interviewer and W7) → W4 screens → W5 submission and W6
 results → the build loop to layer 3 → W8 a real person.
+
+**Status 2026-12-05 (evening):** W2b built; the toy-loans pack signed (§4.10).
 
 **Status 2026-12-05:** W1 and W2 built on `harness/studio-bench` (§4.8). W3
 onwards move to the studio's private repository (§7.1).

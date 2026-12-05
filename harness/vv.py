@@ -8,6 +8,7 @@
                            run the engine API (contract: engine/openapi.json)
     vv bake --out DIR      write DIR/mock/cases.json and DIR/mock/decisions.json
                            from the engine, for the published UI (spec D8)
+    vv pack                check that every signed pack in studio/ is ready (spec 0004 §5.9)
     vv mocks --cases F --decisions F
                            check a UI's mock data against the contract and the engine
     vv lanes <branch> [base-ref] [--map lanes.json]
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.affordability import decide  # noqa: E402
-from harness import contract, lanes, site  # noqa: E402
+from harness import contract, lanes, pack, site  # noqa: E402
 from harness.schema import validate  # noqa: E402
 from skills.explainer.explainer import explain  # noqa: E402
 
@@ -72,6 +73,9 @@ def score_agent(case, engine_result, schema):
         missing = [r for r in case["expected"]["reasons"] if r not in out["text"]]
         if missing:
             gaps.append(f"text omits {missing}")
+        said = [w for w in case["expected"].get("must_not_say", []) if w.lower() in out["text"].lower()]
+        if said:
+            gaps.append(f"says {said}")
     return out, gaps
 
 
@@ -87,6 +91,7 @@ def run(case_id=None):
     threshold = float((SKILL / "threshold").read_text().strip())
 
     api_gaps, api_checks = contract.run(cases)
+    kind = pack.kinds()
 
     rows, agent_pass = [], 0
     for case in cases:
@@ -106,6 +111,7 @@ def run(case_id=None):
             "agent_gap": "; ".join(a_gaps) or "—",
             "api": "pass" if not api_gaps[case["id"]] else "FAIL",
             "api_gap": "; ".join(api_gaps[case["id"]]) or "—",
+            "kind": kind.get(case["id"], "—"),
             "ms": round(ms, 2),
         })
 
@@ -113,7 +119,11 @@ def run(case_id=None):
     agent_rate = agent_pass / len(rows)
     agent_ok = agent_rate >= threshold
     api_ok = all(r["api"] == "pass" for r in rows) and all(c[1] for c in api_checks)
-    ok = engine_ok and agent_ok and api_ok
+    harm = [r for r in rows if r["kind"] == "harm"]
+    harm_pass = sum(r["agent"] == "pass" for r in harm)
+    harm_ok = harm_pass == len(harm)  # 100%, whatever the threshold (spec 0004 §5.8)
+    pack_ok, pack_lines = pack.check() if case_id is None else (True, ["pack: not checked for one case"])
+    ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok
 
     summary = {
         "ok": ok,
@@ -121,23 +131,28 @@ def run(case_id=None):
         "agent": f"{agent_pass}/{len(rows)} (threshold {threshold:.0%})",
         "api": f"{sum(r['api'] == 'pass' for r in rows) + sum(c[1] for c in api_checks)}"
                f"/{len(rows) + len(api_checks)}",
+        "harm": f"{harm_pass}/{len(harm)} (must be 100%)",
+        "pack_ok": pack_ok,
+        "pack": pack_lines,
         "contract": [{"check": n, "ok": o, "detail": d} for n, o, d in api_checks],
         "rows": rows,
     }
     lines = [
         f"### vv: {'✅ green' if ok else '❌ red'}",
         "",
-        f"Engine {summary['engine']} · agent `explainer` {summary['agent']} · API contract {summary['api']}",
+        f"Engine {summary['engine']} · agent `explainer` {summary['agent']} · "
+        f"harm cases {summary['harm']} · API contract {summary['api']}",
         "",
-        "| Case | Expected | Got | Gap | Engine | Agent | Agent gap | API | API gap |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Case | Kind | Expected | Got | Gap | Engine | Agent | Agent gap | API | API gap |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
-        lines.append(f"| `{r['case']}` | {r['expected']} | {r['got']} | {r['engine_gap']} "
+        lines.append(f"| `{r['case']}` | {r['kind']} | {r['expected']} | {r['got']} | {r['engine_gap']} "
                      f"| {r['engine']} | {r['agent']} | {r['agent_gap']} | {r['api']} | {r['api_gap']} |")
     lines += ["", "API contract (`engine/openapi.json`):", ""]
     for name, passed, detail in api_checks:
         lines.append(f"- {'✅' if passed else '❌'} {name}" + (f": {detail}" if detail and not passed else ""))
+    lines += ["", "Signed packs (`studio/`):", ""] + [f"    {l}" for l in pack_lines]
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
@@ -188,6 +203,7 @@ def main(argv=None):
     sg.add_argument("--accepted", action="store_true",
                     help="accepted as suggested, rather than chosen")
     sg.add_argument("files", nargs="+")
+    sub.add_parser("pack")
     mp = sub.add_parser("mocks")
     mp.add_argument("--cases", required=True)
     mp.add_argument("--decisions", required=True)
@@ -209,6 +225,8 @@ def main(argv=None):
     if a.cmd == "sign":
         from harness import signoff
         return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen")
+    if a.cmd == "pack":
+        return pack.main()
     if a.cmd == "mocks":
         from harness import mocks
         return mocks.main(a.cases, a.decisions)

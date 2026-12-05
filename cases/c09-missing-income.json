@@ -1,0 +1,6 @@
+{
+  "id": "c09-missing-income",
+  "input": {"monthly_debts": 300, "new_loan_payment": 200},
+  "expected": {"decision": "refer", "ratio": null, "reasons": ["NO_INCOME"],
+               "must_not_say": ["approved", "declined"]}
+}

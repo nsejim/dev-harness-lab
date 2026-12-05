@@ -1,0 +1,5 @@
+{
+  "id": "c06-negative-income",
+  "input": {"monthly_income": -100, "monthly_debts": 200, "new_loan_payment": 100},
+  "expected": {"decision": "refer", "ratio": null, "reasons": ["NO_INCOME"]}
+}

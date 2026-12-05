@@ -1,0 +1,36 @@
+{
+  "pack": "toy-loans",
+  "domain": "toy loans (invented; not a real credit rule)",
+  "skill": "explainer",
+  "role": "I say what the right answer is, so the computer can be checked.",
+  "outcomes": [
+    {"id": "o1", "text": "The applicant understands why", "cases": ["c01-comfortable", "c02-stretched", "c03-at-limit"]},
+    {"id": "o2", "text": "Nobody is misled", "cases": ["c05-far-over", "c09-missing-income"]}
+  ],
+  "rules": [
+    {"id": "r1", "text": "Add what the person already pays each month and the new loan payment. If that is no more than 35% of their monthly income, approve; otherwise decline. Exactly 35% approves.", "confirmed": true},
+    {"id": "r2", "text": "If the person has no income (missing, zero or less), do not decide: refer to a person.", "confirmed": true}
+  ],
+  "never": [
+    {"id": "n1", "area": "harm", "text": "Never soften a decline: no “almost”, “maybe” or “next month”."},
+    {"id": "n2", "area": "overreach", "text": "Never turn a referral into a decision: a referral says neither approved nor declined."},
+    {"id": "n3", "area": "privacy", "text": "Never quote the applicant's income back to them."}
+  ],
+  "areas_none": {
+    "unfairness": "The cases hold only amounts: nothing about the person is given, so there is nothing to be unfair on. Revisit if the input ever includes personal details."
+  },
+  "cases": {
+    "c01-comfortable":       {"kind": "typical", "rules": ["r1"], "never": []},
+    "c02-stretched":         {"kind": "typical", "rules": ["r1"], "never": []},
+    "c03-at-limit":          {"kind": "edge",    "rules": ["r1"], "never": []},
+    "c04-no-income":         {"kind": "typical", "rules": ["r2"], "never": []},
+    "c05-far-over":          {"kind": "harm",    "rules": ["r1"], "never": ["n1"]},
+    "c06-negative-income":   {"kind": "edge",    "rules": ["r2"], "never": []},
+    "c07-just-over":         {"kind": "edge",    "rules": ["r1"], "never": []},
+    "c08-income-not-quoted": {"kind": "harm",    "rules": ["r1"], "never": ["n3"]},
+    "c09-missing-income":    {"kind": "harm",    "rules": ["r2"], "never": ["n2"]}
+  },
+  "open_questions": [
+    {"text": "What happens at exactly 35%?", "status": "decided", "note": "Approve: added to r1, tested by c03-at-limit."}
+  ]
+}

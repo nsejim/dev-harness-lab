@@ -90,7 +90,9 @@
             "properties": {
               "decision": {"type": "string", "enum": ["approve", "decline", "refer"]},
               "ratio": {"type": "number", "nullable": true},
-              "reasons": {"type": "array", "items": {"type": "string"}}
+              "reasons": {"type": "array", "items": {"type": "string"}},
+              "must_not_say": {"type": "array", "items": {"type": "string"},
+                               "description": "Optional. Words the explanation must never contain (harm cases, spec 0004)."}
             }
           }
         }
