@@ -28,9 +28,12 @@
     "c06-negative-income":   {"kind": "edge",    "rules": ["r2"], "never": []},
     "c07-just-over":         {"kind": "edge",    "rules": ["r1"], "never": []},
     "c08-income-not-quoted": {"kind": "harm",    "rules": ["r1"], "never": ["n3"]},
-    "c09-missing-income":    {"kind": "harm",    "rules": ["r2"], "never": ["n2"]}
+    "c09-missing-income":    {"kind": "harm",    "rules": ["r2"], "never": ["n2"],
+                              "not_on": ["screen"],
+                              "why": "A person with no income types 0 (c04-no-income); a missing value only comes from machines. The screen is right to ask for all three numbers. Checked on the engine, the API and the assistant."}
   },
   "open_questions": [
-    {"text": "What happens at exactly 35%?", "status": "decided", "note": "Approve: added to r1, tested by c03-at-limit."}
+    {"text": "What happens at exactly 35%?", "status": "decided", "note": "Approve: added to r1, tested by c03-at-limit."},
+    {"text": "The screen refuses a missing income (\u201cEnter all three numbers\u201d) while the API refers it: which is right?", "status": "decided", "note": "Both: c09 is not a screen case (option a, Jimmy, 5 Dec)."}
   ]
 }
