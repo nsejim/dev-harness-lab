@@ -16,3 +16,4 @@ Statuses: `draft` · `approved` · `building` · `shipped` · `abandoned`.
 | # | Spec | Status | Summary |
 |---|---|---|---|
 | 0001 | [Dev harness lab](0001-dev-harness-lab.md) | building | Toy project to learn and measure the harness: any AI tool proposes a change, the same checks run, green merges and publishes. |
+| 0003 | [Documents in, recommendation out](0003-documents-and-recommendation.md) | draft | Invented payslips and bank statements instead of typed numbers: AI reads them and shows its sources, rules cross-check them, the engine still decides, AI suggests only re-checked options. Built on generated ground truth (oracles). |
