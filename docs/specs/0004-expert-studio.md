@@ -1,0 +1,321 @@
+---
+id: "0004"
+title: Expert studio (toy)
+status: draft            # draft · approved · building · shipped · abandoned
+owner: Jimmy (playing the product owner)
+started: 2026-12-05
+shipped:
+commits:
+summary: >
+  A simple web studio where someone who knows a field but not AI tools is
+  guided, step by step, to say what is true and what is wrong: outcomes, rules,
+  example cases, things that must never happen. The studio turns those answers
+  into an agent skill and its tests, sends them through the harness, shows back
+  in plain words where the AI agreed and where it did not, and lets the expert
+  correct either side. First proven end to end on the lab's toy loan domain.
+---
+
+# Expert studio (toy): specification
+
+Written 2026-12-05 against `dev-harness-lab@e546c4b`, the UI repo's pull
+request history, `harness/lanes.py`, and Lovable's documentation. Nothing has
+been built.
+
+**Toy content only (AGENTS.md rule 1).** The test expert plays an invented
+role on the invented loan domain. The real pilots named by the owner (§1)
+happen later, in their own repositories, and nothing from them comes here.
+
+---
+
+## 1. Intent
+
+The owner's words (2026-12-05):
+
+> *"Build such a studio so that we have a full end-to-end, where we have a
+> studio for someone that is not expert, that can be not very comfortable to
+> go to ChatGPT or Claude and try to prompt … that can really help him to
+> compose the skills.md … and context and everything, but with a UI-based
+> interface."*
+
+> *"Those experts don't know their new role. They don't know that they are the
+> one who has to provide the truth … how do we provide them a studio … an
+> assistant that is going to help them define what they need to be
+> accountable for, what they are expert in."*
+
+**The value proposition** (agreed 2026-12-05): domain experts become the
+owners of truth for AI agents without learning AI tools. The studio guides
+them; the harness proves the agents against what they defined.
+
+**What changes for the expert.** They open a link, not a terminal. An
+assistant explains their role in one screen, then interviews them, one question
+at a time, in their field's words. They see drafts as plain cards they can
+accept, edit or reject. They sign off. Later they see "the assistant agreed
+with you on 7 of 8 cases; here is the one it got wrong", and decide who was
+wrong: the AI, or their own case.
+
+**Sequence the owner set:**
+1. **This spec:** the studio, end to end, on the toy domain.
+2. **Later:** two real pilots, an HR shortlisting team and an engine and
+   skills project, if allowed. Each is in its own repositories.
+3. **After those:** domain packs, where an expert picks their field and
+   starts from a prepared base.
+
+**Non-goals here:** domain packs; the real pilots; real data of any kind;
+multiple organisations or teams; the studio writing engine code (AI coding
+tools do that, checked by the harness); replacing the harness's checks with
+the studio's judgment.
+
+---
+
+## 2. What already exists
+
+- **The skill shape the studio must produce.** `skills/explainer/` holds
+  `SKILL.md`, `allowed-tools`, `output.schema.json` and `threshold`, plus code.
+  The harness already scores a skill from these files (`harness/vv.py:59-70`).
+  The studio writes the same files, never a new format.
+- **The truth format.** `cases/<id>.json` = `{id, input, expected: {decision,
+  ratio, reasons}}`, used by the engine, agent, API and UI checks. The
+  studio's cases are written in this format.
+- **A path into the harness.** The harness GitHub App already opens pull
+  requests: UI pull requests #2 and #3 were opened by
+  `nsejim-harness-lab[bot]` (§4.2). A studio can submit through it, with the
+  same checks as everyone else.
+- **Machine-readable results.** `bin/vv run` writes `out/scores.json`, and
+  the published site serves `/vv/scores.json` (0001 §4.24). The studio reads
+  these to show results back.
+- **An interaction prototype.** The owner's `~/.claude/commands/vv-*.md`
+  already work the way the studio's assistant should: one question at a time,
+  a proposed default, open points turned into decisions with an owner, and
+  nothing written until confirmed. They are written for a technical V&V lead.
+  Only their structure is reused here.
+- **The oracle method.** Spec 0003 §5.3 (truth by construction, invariants,
+  metamorphic relations, adversarial cases, the oracle in its own lane). The
+  studio is how a non-technical person contributes to that.
+
+---
+
+## 3. Constraints
+
+### 3.1 The user is not technical (hard)
+- No Git, YAML, JSON, prompts or file names on screen. The files are produced
+  behind the scenes (§5.3).
+- Every screen says, in one sentence, what the expert is responsible for there.
+- The assistant proposes; the expert decides. Nothing becomes truth without an
+  explicit confirmation by the expert.
+
+### 3.2 The harness stays the judge
+- The studio's output goes through the same pull request, checks and
+  auto-merge as any tool (0001 D5). The studio cannot merge, and cannot bypass
+  a red check.
+- The studio may change **truth and skill descriptions only**: cases,
+  `SKILL.md`, threshold and sign-off records. It may not change engine or
+  skill code.
+- Under spec 0003 D3, cases and thresholds leave the AI builders' lane. The
+  studio becomes the normal way the answer key changes, always with a
+  recorded sign-off.
+
+### 3.3 Inherited
+- Toy content only. Spec-first. Owner decisions are listed, not taken.
+- No secrets in the browser or in a repository (0001; Lovable's docs agree,
+  §4.4).
+
+---
+
+## 4. Evidence
+
+### 4.1 The skill folder, read 2026-12-05
+```
+$ ls skills/explainer
+SKILL.md  __init__.py  allowed-tools  explainer.py  output.schema.json  threshold
+```
+`SKILL.md` is about 15 lines of plain English: what the skill does, its
+input and output, what it must and must not do, its mode and its threshold.
+**A non-technical expert could own every line of it except "Mode".** This is
+the file the studio composes.
+
+### 4.2 The app can open pull requests: measured, UI repository
+```
+$ gh api 'repos/nsejim/dev-harness-lab-ui/pulls?state=all' --jq '… by .user.login'
+#5 harness/base-path-and-notify by nsejim
+#4 harness/trusted-test by nsejim
+#3 lovable by nsejim-harness-lab[bot]
+#2 lovable by nsejim-harness-lab[bot]
+#1 harness/ui-checks by nsejim
+```
+The bot-opened pull requests went through `ui-harness` and merged on green
+(0001 §4.22). The same path works for a studio, as long as the studio's
+server side can mint the app's token (§4.4).
+
+### 4.3 The lane check is prefix-only, read 2026-12-05
+`harness/lanes.py:17-20`: a lane allows a path when the path starts with one
+of the lane's prefixes, with an optional `except` list of prefixes.
+**"`skills/*/SKILL.md` but not `skills/*/*.py`" cannot be expressed.** A
+studio lane needs glob patterns (stdlib `fnmatch`), which is a small harness
+change.
+
+### 4.4 Where a studio's server side could run: documentation only, 2026-12-05
+Lovable's documentation (not tried):
+- [Cloud](https://docs.lovable.dev/features/cloud): a built-in backend with
+  database, authentication, storage, edge functions and AI, enabled by
+  default.
+- [Edge functions](https://docs.lovable.dev/features/edge-functions): handle
+  work the browser can't do; written by Lovable from chat.
+- [Secrets](https://docs.lovable.dev/features/secrets): encrypted, injected
+  into edge functions, never reach the browser.
+- [AI](https://docs.lovable.dev/features/ai): calls go through an edge
+  function, billed as "Run credits".
+
+GitHub Pages, which the lab uses today, is static only (0001 §4.18) and cannot
+hold a key or call a model.
+
+### 4.5 No existing open-source studio covers the guidance: search 2026-12-05
+Kiln, Argilla, Langfuse annotation queues, ChainForge with EvalGen, OpenL
+Tablets, GoRules and AWS Agent-EvalKit each cover a piece: rating outputs,
+labelling, rule tables, or goal-to-test generation. None guides a
+non-technical expert through defining truth, finding contradictions and
+signing off. This comes from web search results, not hands-on use.
+
+### 4.6 Criteria come from grading, not only up front
+The EvalGen study ([arXiv 2404.12272](https://arxiv.org/abs/2404.12272))
+reports "criteria drift": people need criteria to grade outputs, and grading
+outputs is what helps them define criteria. **The studio must be a loop, not a
+one-time form.**
+
+### 4.7 Not verified
+- Whether Lovable Cloud can hold the GitHub App's private key and mint
+  installation tokens from an edge function.
+- What the studio's assistant would cost in credits per session.
+- Whether a Lovable-built app with a backend can be checked by our harness
+  the way the static UI is.
+- How long a non-technical person takes to produce a usable pack, and where
+  they get stuck. This is the main measurement (§5.6).
+
+---
+
+## 5. Proposed behaviour
+
+### 5.1 The loop
+
+```
+ expert ──► studio (guided) ──► sign-off ──► pull request ──► harness checks
+   ▲                                              │
+   │                                    AI builder (Claude Code / Codex)
+   │                                    builds the skill against the pack,
+   │                                    its own pull request, same checks
+   │                                              │
+   └──── studio shows results in plain words ◄── scores ◄┘
+         expert decides: "the AI is wrong" (→ a task for the builder)
+                      or "my case was wrong" (→ correct it, sign again)
+```
+
+### 5.2 Screens
+
+| # | Screen | The expert is responsible for | The assistant does |
+|---|---|---|---|
+| 1 | **Your role** | Understanding that they own what is true | Explains in five sentences, with one toy example |
+| 2 | **Outcomes** | What success looks like for the people served | Asks, then drafts 3–5 outcome cards to accept, edit or reject |
+| 3 | **Rules** | The rules in their own words | Turns the answers into rule cards, reads each back ("So: if…, then…?") |
+| 4 | **Cases** | Example situations and the right answer, with why | Asks for typical cases, then pushes for edge and harmful ones; asks "how sure: exact, a range, a judgment?"; flags contradictions between cases and rules |
+| 5 | **Never** | What must never happen | Asks directly, with domain-neutral prompts (harm, unfairness, overreach) |
+| 6 | **The assistant's job** | What the AI skill should do and not do, its tone, its pass bar | Drafts the skill as a "job description" from screens 2–5; explains the pass bar in plain words |
+| 7 | **Review and sign** | Confirming the whole pack | Shows a one-page summary; records each item as *chosen* or *accepted as suggested* |
+| 8 | **Results** | Deciding, for each disagreement, who was wrong | Shows per case "you said … · the AI said … · why"; turns each decision into a task or a corrected case |
+
+The assistant asks **one question at a time**, always offers a default the
+expert can change, and never fills a screen silently.
+
+### 5.3 Behind the scenes (what the expert never sees)
+
+| Studio content | Becomes | Checked by |
+|---|---|---|
+| Cases (screen 4) | `cases/<id>.json` | engine, agent, API and UI checks, as today |
+| The assistant's job (screen 6) | `skills/<name>/SKILL.md`, `output.schema.json` (from a fixed template), `threshold` | the agent score |
+| Never-events (screen 5) | adversarial cases + `SKILL.md` "must not" | the agent score |
+| Outcomes and rules (screens 2–3) | `studio/<pack>/pack.json` (readable record) | the lane check (studio lane only) |
+| Sign-off (screen 7) | `studio/<pack>/signoff.json`: who, when, item by item, chosen vs accepted | the lane check; required for truth changes |
+
+The studio submits all of it as **one pull request** from a `studio/<pack>`
+branch, opened by the harness app.
+
+### 5.4 Lanes after this spec
+
+| Branch prefix | May change | Note |
+|---|---|---|
+| `studio/` | `cases/`, `skills/*/SKILL.md`, `skills/*/threshold`, `skills/*/output.schema.json`, `studio/` | needs glob lanes (§4.3) |
+| `claude/`, `codex/` | `engine/`, `skills/*` **except** the files above | the answer key leaves the builders' lane (0003 D3) |
+| `harness/` | everything | as today |
+
+### 5.5 The studio's own assistant is tested too
+The studio's interviewer is itself an AI skill, and it gets the same
+treatment. Scripted toy "experts" (personas with a hidden truth) are replayed
+through the interview, and the harness checks:
+- the assistant asked about never-events and edge cases;
+- it did not insert a rule the persona never gave (**anchoring check**);
+- the produced pack reproduces the persona's hidden truth.
+
+### 5.6 Measurements to bring back
+
+| What | How |
+|---|---|
+| Time for a non-technical person to reach a signed pack | timestamps per screen |
+| Cases produced; edge and harm cases among them | from the pack |
+| Contradictions caught by the studio | from the session |
+| Items *chosen* vs *accepted as suggested* | from the sign-off (anchoring) |
+| Loops until the expert and the built skill agree | number of studio pull requests |
+| Times the expert needed help outside the studio | observer's notes |
+| The expert's own confidence, before and after | a 1–5 question |
+
+---
+
+## 6. Work required
+
+| # | Piece | Lane | Done when |
+|---|---|---|---|
+| W1 | Glob lanes in `lanes.py`, the `studio/` lane, the answer key out of the builders' lane | harness | a builder pull request that edits a case is blocked; a studio pull request that edits a case passes |
+| W2 | Pack format (`studio/<pack>/pack.json`, `signoff.json`) and a harness check: no truth change without a matching sign-off | harness | a case change with no sign-off is red |
+| W3 | Studio repository, with its own harness (lanes, checks, auto-merge), built the way the UI repository was | harness | first studio pull request merges on green |
+| W4 | Screens 1–7 (Lovable, per D2) | studio-ui | the screens work with a scripted persona |
+| W5 | Server side: the interviewer assistant, and submission as a pull request through the app | studio + harness (the key, the app) | a signed pack lands as a pull request in `dev-harness-lab` |
+| W6 | Screen 8: results read back from the pull request and the scores | studio-ui + harness | a deliberately wrong case shows as a disagreement the expert can resolve |
+| W7 | Interviewer tests (§5.5) | harness | the anchoring check catches a scripted assistant that inserts a rule |
+| W8 | A real session with a non-technical person on the toy domain; the measurements recorded in §4 | — | §5.6 filled in, dated |
+
+W1 and W2 need no decision beyond D7. W3 onwards wait for D2 and D3.
+
+---
+
+## 7. Decisions needed
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| D1 | The studio's name | yours | "Expert studio" is a placeholder |
+| D2 | Where the studio is built and runs | (a) **Lovable** with its Cloud backend (edge functions for the assistant and for pull requests; key in its secrets); (b) built by Claude Code, static UI plus a small serverless host (needs a new hosting account, a spec 0002 topic); (c) local only, run on your machine for the toy test | **(a)**: the user is non-technical and needs a link; Lovable is already in the lab. Cost: credits, and the app's private key held by Lovable (§4.7, to verify first). (c) as fallback |
+| D3 | The model behind the assistant, and its budget | Lovable's AI gateway (credits) vs your own provider key | Lovable's gateway for the toy, with a monthly cap you set; revisit for the pilots |
+| D4 | Which skill the toy expert composes first | (a) the **recommender** from 0003 (new, small, engine re-checks it); (b) rewrite the **explainer** with a real model | **(a)**: a real build loop, and the engine re-check makes wrong advice detectable |
+| D5 | Who plays the expert in W8 | (a) you; (b) a non-technical person you know, on the toy domain | **(b)**: the measurement exists to find where a non-technical person gets stuck. You can run W4–W7 rehearsals as (a) |
+| D6 | Who signed: identity | (a) a sign-in (Lovable Cloud auth); (b) a typed name | (a): a sign-off is only as good as the identity behind it |
+| D7 | Adopt 0003 D3 now (the answer key leaves the builders' lane) | yes / later | **yes**: the studio is its natural door, and W1 needs it |
+| D8 | Order against 0002 and 0003 | (a) 0004 first; (b) 0003 W1–W4 first | **(a)**, with 0003 W6 (recommender) built as the studio's first target |
+
+---
+
+## 8. Risks
+
+- **R1. The assistant writes the truth.** An expert who accepts every
+  suggestion signs the AI's opinion as their own. Mitigations: chosen vs
+  accepted is recorded; the anchoring check (§5.5); the measurement in §5.6.
+- **R2. A form nobody finishes.** Too many screens or questions and the
+  expert gives up. Mitigation: W8 measures it; screens can merge.
+- **R3. Criteria drift.** The first pack will be incomplete by nature
+  (§4.6). The loop is the mitigation; the studio should say so to the expert.
+- **R4. Results misread.** "The AI is wrong" vs "my case is wrong" is hard
+  for a non-technical reader. Screen 8 must show the reason, not only the
+  verdict.
+- **R5. Keys in a builder's platform.** Under D2 (a), the GitHub App's key and
+  the model key live in Lovable's secrets. That is fine for a toy; for the
+  pilots it needs the security baseline of spec 0002.
+- **R6. Lovable changes what wasn't asked** (0001 R11). The studio repository
+  gets the same lanes and trusted harness as the UI repository.
+- **R7. Toy too easy.** Loan rules are clear-cut. Judgment domains (HR,
+  education) will stress screens 4 and 8 much more. That is what the pilots
+  are for, and the spec says so rather than claiming more.
