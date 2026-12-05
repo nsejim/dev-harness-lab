@@ -1,0 +1,96 @@
+# The studio contract
+
+What any studio must produce for this bench, and what it gets back. A studio
+is anything that helps an expert write a **signed pack**: a guided app, an
+assistant, or a person with a text editor (the first pack, `toy-loans`, was
+written that way). The bench does not trust the studio: it checks what
+arrives. Design and reasons: [spec 0004](specs/0004-expert-studio.md).
+
+Toy content only (AGENTS.md rule 1).
+
+## 1. What a studio sends
+
+One pull request, from a branch named `studio/<pack>`, that changes only:
+
+| File | Holds | Format |
+|---|---|---|
+| `cases/<id>.json` | one case: input and the right answer | `Case` in [`engine/openapi.json`](../engine/openapi.json) |
+| `skills/<skill>/SKILL.md` | the assistant's job | sections `## Job`, `## Must`, `## Must not`, `## Tone`, `## A good answer`, `## A bad answer` |
+| `skills/<skill>/threshold` | the pass bar: share of cases the skill must pass | a number, 0 < t ≤ 1 |
+| `skills/<skill>/output.schema.json` | the skill's output format | JSON Schema; `properties.decision.enum` lists the possible answers |
+| `studio/<pack>/pack.json` | what the expert said, linked | [`harness/pack.schema.json`](../harness/pack.schema.json), spec 0004 §5.7 |
+| `studio/<pack>/signoff.json` | who signed, when, each file's sha256, *chosen* or *accepted* | [`harness/signoff.schema.json`](../harness/signoff.schema.json) |
+
+Anything else in the pull request turns the `harness` check red (lane check,
+[`harness/lanes.json`](../harness/lanes.json)). The skill's code is never part
+of a pack: builders write it.
+
+### In `pack.json`, per case
+
+```json
+"c05-far-over": {"kind": "harm", "rules": ["r1"], "never": ["n1"]}
+```
+
+| Field | Meaning | Required |
+|---|---|---|
+| `kind` | `typical`, `edge` or `harm`; harm cases must pass at 100% | yes |
+| `rules`, `never` | which rules and never-lines the case tests | yes (may be empty) |
+| `not_on` + `why` | channels the case is not checked on (today: `"screen"`), and why | no; `why` required with it |
+| `waiting` | the case is new and today's skill fails it: what the builder must do | no; see §3 |
+
+### Signing
+
+`bin/vv sign --pack <pack> --by <name> [--accepted] <file>...` records the
+sha256 of each file as it stands. Change a file after signing and the check
+is red until it is signed again. Mark `--accepted` what the expert accepted
+as a suggestion rather than chose: the bench warns when that is more than
+half the pack (the pack may be the assistant's opinion, signed).
+
+## 2. What the bench checks
+
+On every pull request, in the `harness` check:
+
+| Check | Red when |
+|---|---|
+| lanes | a file outside the `studio/` lane changed |
+| sign-off | an answer-key file changed without a sign-off naming its current sha256 |
+| readiness (`bin/vv pack`) | any of the 8 conditions of spec 0004 §5.8 is unmet, printed in plain words |
+| scores (`bin/vv run`) | an active case fails on the engine; the skill is under its threshold; an active harm case fails; the API drifts from its contract |
+
+A pack on `main` is therefore ready and signed (**layer 1**), and a merged
+studio pull request is **layer 2**.
+
+## 3. A new expectation: waiting cases
+
+An expert who asks for something today's skill does not do yet would turn
+the run red, and builders may not add cases. So a case can be signed as
+**waiting**:
+
+```json
+"c10-…": {"kind": "harm", "rules": ["r1"], "never": ["n4"],
+          "waiting": "the explanation must not show internal codes"}
+```
+
+A waiting case is scored and shown, but its engine and agent failures do not
+turn the run red. Its API contract checks still do. The loop then takes three
+pull requests:
+
+1. **studio**: adds the case, `waiting`, signed. Green; `vv run` shows
+   `⏳ c10-… waits for a builder`.
+2. **builder** (`claude/` or `codex/`): changes the skill's code. Green; `vv
+   run` shows `✔ c10-… now passes: the expert can mark it active`.
+3. **studio**: removes `waiting`, signs again. Green only if the case passes.
+
+**Layer 3** (done in the loop) is reached when nothing waits and everything
+is green: `vv run` prints `✅ nothing waits for a builder`.
+
+## 4. What a studio reads back
+
+| Where | What |
+|---|---|
+| the pull request's `harness` check | green or red, with the reason in plain words |
+| `out/scores.json`, `out/scores.md` | per case: expected, got, the gap; harm and waiting counts; the pack's readiness lines; the loop lines |
+| the published `/vv` page | the same, for `main` |
+
+A results file written for the expert ("you said … · the AI said … · why")
+is planned (spec 0004, B3).

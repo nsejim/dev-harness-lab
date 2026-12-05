@@ -34,7 +34,10 @@ Builders build against the answer key; they do not edit it (spec 0004).
 `studio/toy-loans/` is the signed pack for the `explainer` skill. `bin/vv run`
 also checks that every pack is ready (`bin/vv pack`), and fails if any
 **harm** case fails, whatever the threshold. A harm case may list words the
-answer must never contain (`expected.must_not_say`).
+answer must never contain (`expected.must_not_say`). A case the skill does
+not pass yet can be signed as **waiting** for a builder (`"waiting"` in the
+pack): it is shown but does not turn the run red, and a builder's job is to
+make it pass. What a studio must produce: `docs/studio-contract.md`.
 
 Anything else (`harness/`, `deploy/`, `.github/`, `docs/`, `bin/`, this file,
 `CLAUDE.md`) belongs to the harness lane. Any other branch prefix is refused.

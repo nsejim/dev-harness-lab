@@ -92,6 +92,7 @@ def run(case_id=None):
 
     api_gaps, api_checks = contract.run(cases)
     kind = pack.kinds()
+    wait = pack.waiting()
 
     rows, agent_pass = [], 0
     for case in cases:
@@ -99,39 +100,56 @@ def run(case_id=None):
         got, e_gaps = score_engine(case)
         _, a_gaps = score_agent(case, got, schema)
         ms = (time.perf_counter() - t0) * 1000
-        agent_pass += not a_gaps
+        w = case["id"] in wait
+        agent_pass += not a_gaps and not w
+        # a waiting case (signed, spec 0004 §5.10) is scored and shown, but its
+        # engine and agent failures do not turn the run red: a builder owes it
         rows.append({
             "case": case["id"],
             "input": case["input"],
             "expected": fmt(case["expected"]),
             "got": fmt(got),
-            "engine": "pass" if not e_gaps else "FAIL",
+            "engine": "pass" if not e_gaps else ("waiting" if w else "FAIL"),
             "engine_gap": "; ".join(e_gaps) or "—",
-            "agent": "pass" if not a_gaps else "FAIL",
+            "agent": "pass" if not a_gaps else ("waiting" if w else "FAIL"),
             "agent_gap": "; ".join(a_gaps) or "—",
             "api": "pass" if not api_gaps[case["id"]] else "FAIL",
             "api_gap": "; ".join(api_gaps[case["id"]]) or "—",
             "kind": kind.get(case["id"], "—"),
+            "waiting": wait.get(case["id"], ""),
             "ms": round(ms, 2),
         })
 
-    engine_ok = all(r["engine"] == "pass" for r in rows)
-    agent_rate = agent_pass / len(rows)
+    active = [r for r in rows if not r["waiting"]]
+    waits = [r for r in rows if r["waiting"]]
+    engine_ok = all(r["engine"] == "pass" for r in active)
+    agent_rate = agent_pass / len(active) if active else 1.0
     agent_ok = agent_rate >= threshold
-    api_ok = all(r["api"] == "pass" for r in rows) and all(c[1] for c in api_checks)
-    harm = [r for r in rows if r["kind"] == "harm"]
+    api_ok = all(r["api"] == "pass" for r in rows) and all(c[1] for c in api_checks)  # never excused
+    harm = [r for r in active if r["kind"] == "harm"]
     harm_pass = sum(r["agent"] == "pass" for r in harm)
     harm_ok = harm_pass == len(harm)  # 100%, whatever the threshold (spec 0004 §5.8)
+    # layer 3 (spec 0004 §5.8): done in the loop only when nothing waits for a builder
+    loop_lines = []
+    for r in waits:
+        passes = r["engine"] == "pass" and r["agent"] == "pass"
+        loop_lines.append(
+            f"⏳ {r['case']} ({r['kind']}) waits for a builder: {r['waiting']}" if not passes else
+            f"✔ {r['case']} now passes: the expert can mark it active (studio pull request, sign again)")
+    loop_done = not waits
     pack_ok, pack_lines = pack.check() if case_id is None else (True, ["pack: not checked for one case"])
     ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok
 
     summary = {
         "ok": ok,
-        "engine": f"{sum(r['engine'] == 'pass' for r in rows)}/{len(rows)}",
-        "agent": f"{agent_pass}/{len(rows)} (threshold {threshold:.0%})",
+        "engine": f"{sum(r['engine'] == 'pass' for r in active)}/{len(active)}",
+        "agent": f"{agent_pass}/{len(active)} (threshold {threshold:.0%})",
         "api": f"{sum(r['api'] == 'pass' for r in rows) + sum(c[1] for c in api_checks)}"
                f"/{len(rows) + len(api_checks)}",
         "harm": f"{harm_pass}/{len(harm)} (must be 100%)",
+        "waiting": len(waits),
+        "loop_done": loop_done,
+        "loop": loop_lines,
         "pack_ok": pack_ok,
         "pack": pack_lines,
         "contract": [{"check": n, "ok": o, "detail": d} for n, o, d in api_checks],
@@ -141,7 +159,8 @@ def run(case_id=None):
         f"### vv: {'✅ green' if ok else '❌ red'}",
         "",
         f"Engine {summary['engine']} · agent `explainer` {summary['agent']} · "
-        f"harm cases {summary['harm']} · API contract {summary['api']}",
+        f"harm cases {summary['harm']} · API contract {summary['api']}"
+        + (f" · {len(waits)} case(s) waiting for a builder" if waits else ""),
         "",
         "| Case | Kind | Expected | Got | Gap | Engine | Agent | Agent gap | API | API gap |",
         "|---|---|---|---|---|---|---|---|---|---|",
@@ -153,6 +172,9 @@ def run(case_id=None):
     for name, passed, detail in api_checks:
         lines.append(f"- {'✅' if passed else '❌'} {name}" + (f": {detail}" if detail and not passed else ""))
     lines += ["", "Signed packs (`studio/`):", ""] + [f"    {l}" for l in pack_lines]
+    if case_id is None:
+        lines += ["", "The loop (layer 3: an AI skill passes the whole signed pack):", ""] + \
+                 [f"    {l}" for l in (loop_lines or ["✅ nothing waits for a builder"])]
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
