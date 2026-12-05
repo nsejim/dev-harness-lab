@@ -294,6 +294,21 @@ merges, the UI's mocks (4 cases) differ from the lab's (9) until refreshed
 with `vv bake`: the contract doing its job, fixed by a harness pull request
 in the UI repository.
 
+### 4.11 The first disagreement, settled by the owner, 2026-12-05
+Refreshing the UI repository's mocks to the 9 cases (UI pull request #6), the
+screen test passed 8 of 9. `c09-missing-income`: the engine's contract says a
+missing income is `refer`; the screen refuses to decide ("Enter all three
+numbers."). The signed pack found a gap between the screen and the contract
+on its first run.
+
+Options put to the owner: (a) c09 is not a screen case; (b) the screen lets
+an empty income through; (c) the API rejects a missing income. **The owner
+chose (a)** and re-signed: `pack.json` marks c09 `"not_on": ["screen"]` with
+the reason, `vv pack` requires a reason for any `not_on`, and the UI's
+screen test skips such cases. Before the re-sign, `vv pack` was red
+("pack.json is not signed at its current version"); after, green, with
+1 of 13 items now *chosen*.
+
 ---
 
 ## 5. Proposed behaviour
@@ -491,6 +506,8 @@ onwards move to the studio's private repository (§7.1).
 | Split | The studio is built in its own private repository (GitHub Pro, so its checks are enforced); this lab and the UI repository stay public, as the bench; this spec is reduced to the bench part once that repository exists | owner agreed to the recommendation ("ok I agree") |
 | D7 | **Yes**: the answer key leaves the builders' lane now | adopted unopposed: implied by the owner's instruction to start the bench ("now we work on the bench studio for the lab"), not chosen explicitly |
 | — | The harness lane is not exempt from the sign-off check | implementer's default, for the owner to confirm or reverse; a harness change to a case is signed with `vv sign` like any other |
+
+| — | c09-missing-income is not a screen case: the screen is right to require all three numbers; the API and the assistant still check it | owner chose option (a) of three, and re-signed (§4.11) |
 
 D1–D6 and D8 are still open. D2 now concerns the private repository.
 

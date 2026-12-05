@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((Path(__file__).parent / "pack.schema.json").read_text())
 AREAS = ["harm", "unfairness", "overreach", "privacy"]
 KINDS = ["typical", "edge", "harm"]
+CHANNELS = ["screen"]  # a case may be left out of the UI test, with a reason
 SECTIONS = ["Job", "Must", "Must not", "Tone", "A good answer", "A bad answer"]
 
 
@@ -72,6 +73,11 @@ def readiness(path: Path):
             unmet.append(f"4 · the pack names case {cid}, which is not in cases/")
         elif meta[cid].get("kind") not in KINDS:
             unmet.append(f"4 · case {cid} has no kind (typical, edge or harm)")
+        bad = [c for c in meta[cid].get("not_on", []) if c not in CHANNELS]
+        if bad:
+            unmet.append(f"4 · case {cid}: unknown not_on {bad} (known: {CHANNELS})")
+        if meta[cid].get("not_on") and not str(meta[cid].get("why", "")).strip():
+            unmet.append(f"4 · case {cid} is left out of {meta[cid]['not_on']} without a reason (why)")
     for cid in cases:
         if cid not in meta:
             unmet.append(f"4 · case {cid} is not in the pack")
