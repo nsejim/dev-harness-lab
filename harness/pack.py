@@ -44,6 +44,18 @@ def kinds():
     return {cid: m.get("kind") for cid, m in case_meta().items()}
 
 
+def never_lines():
+    """{never-line id: its text} over every pack, for the results page (B3)."""
+    out = {}
+    for f in sorted((ROOT / "studio").glob("*/pack.json")):
+        try:
+            for n in json.loads(f.read_text()).get("never", []):
+                out[n["id"]] = n["text"]
+        except (json.JSONDecodeError, AttributeError, KeyError, TypeError):
+            pass
+    return out
+
+
 def waiting():
     """{case id: what the builder must do} for cases signed as waiting (spec 0004 §5.10)."""
     return {cid: str(m["waiting"]) for cid, m in case_meta().items() if "waiting" in m}

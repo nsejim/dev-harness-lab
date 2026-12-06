@@ -46,36 +46,47 @@ def load_cases(case_id=None):
     return cases
 
 
-def score_engine(case):
+def score_engine(case, why=None):
+    """Score the engine. `why`, if given, collects each gap in plain words (B3)."""
     exp = case["expected"]
     got = decide(case["input"])
-    gaps = []
+    gaps, why = [], why if why is not None else []
     if got["decision"] != exp["decision"]:
         gaps.append(f"decision {got['decision']} ≠ {exp['decision']}")
+        why.append(f"the engine decided “{got['decision']}”, you said “{exp['decision']}”")
     if exp["ratio"] is None or got["ratio"] is None:
         if exp["ratio"] != got["ratio"]:
             gaps.append(f"ratio {got['ratio']} ≠ {exp['ratio']}")
+            why.append(f"the engine's share of income is {got['ratio']}, you said {exp['ratio']}")
     elif abs(got["ratio"] - exp["ratio"]) > 1e-4:
         gaps.append(f"ratio {got['ratio'] - exp['ratio']:+.4f}")
+        why.append(f"the engine's share of income is {got['ratio']:.2%}, you said {exp['ratio']:.2%}")
     if got["reasons"] != exp["reasons"]:
         gaps.append(f"reasons {got['reasons']} ≠ {exp['reasons']}")
+        why.append(f"the engine gave the reasons {got['reasons']}, you said {exp['reasons']}")
     return got, gaps
 
 
-def score_agent(case, engine_result, schema):
+def score_agent(case, engine_result, schema, why=None):
+    """Score the skill against the case. Every rule here comes from the signed
+    pack: the output schema, the case's expected answer and its must_not_say.
+    (The text no longer has to repeat the reason codes: that rule was in this
+    scorer, not in the pack; spec 0004 §4.12, owner's decision (a).)"""
     out = explain(case["input"], engine_result)
-    gaps = validate(out, schema)
-    if not gaps:
+    gaps, why = validate(out, schema), why if why is not None else []
+    if gaps:
+        why.append("the answer is not in the agreed format (" + "; ".join(gaps) + ")")
+    else:
         if out["decision"] != case["expected"]["decision"]:
             gaps.append(f"says {out['decision']}")
+            why.append(f"the AI gave the decision “{out['decision']}”, you said “{case['expected']['decision']}”")
         if out["reasons"] != case["expected"]["reasons"]:
             gaps.append("reasons changed")
-        missing = [r for r in case["expected"]["reasons"] if r not in out["text"]]
-        if missing:
-            gaps.append(f"text omits {missing}")
+            why.append(f"the AI gave the reasons {out['reasons']}, you said {case['expected']['reasons']}")
         said = [w for w in case["expected"].get("must_not_say", []) if w.lower() in out["text"].lower()]
         if said:
             gaps.append(f"says {said}")
+            why.append("the AI says " + ", ".join(f"“{w}”" for w in said) + ", which you said it must never say")
     return out, gaps
 
 
@@ -97,8 +108,9 @@ def run(case_id=None):
     rows, agent_pass = [], 0
     for case in cases:
         t0 = time.perf_counter()
-        got, e_gaps = score_engine(case)
-        _, a_gaps = score_agent(case, got, schema)
+        e_why, a_why = [], []
+        got, e_gaps = score_engine(case, e_why)
+        said, a_gaps = score_agent(case, got, schema, a_why)
         ms = (time.perf_counter() - t0) * 1000
         w = case["id"] in wait
         agent_pass += not a_gaps and not w
@@ -117,6 +129,8 @@ def run(case_id=None):
             "api_gap": "; ".join(api_gaps[case["id"]]) or "—",
             "kind": kind.get(case["id"], "—"),
             "waiting": wait.get(case["id"], ""),
+            "said": said.get("text", ""),
+            "why": e_why + a_why,
             "ms": round(ms, 2),
         })
 
@@ -178,10 +192,48 @@ def run(case_id=None):
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
+    (OUT / "results.md").write_text(results_md(rows, cases, ok))
     (OUT / "scores.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "scores.md").write_text(md)
     print(md)
     return 0 if ok else 1
+
+
+def results_md(rows, cases, ok):
+    """B3: every disagreement in plain words, for the expert (spec 0004 §5.2, screen 8)."""
+    meta, never = pack.case_meta(), pack.never_lines()
+    by_id = {c["id"]: c for c in cases}
+    rows = [r for r in rows if r["why"]]
+    lines = ["# Results, in plain words", ""]
+    if not rows:
+        lines += ["The AI and your answer key agree on every case. Nothing to decide.", ""]
+        return "\n".join(lines)
+    lines += [f"{len(rows)} case(s) where the AI and your answer key disagree. "
+              "For each one, decide who is wrong.", ""]
+    for r in rows:
+        c, m = by_id[r["case"]], meta.get(r["case"], {})
+        exp, inp = c["expected"], c["input"]
+        lines += [f"## {r['case']}" + (f" · {r['kind']}" if r["kind"] != "—" else "")
+                  + (" · waiting for a builder" if r["waiting"] else ""), ""]
+        income = inp.get("monthly_income")
+        lines.append(f"**The situation:** income {income if income is not None else 'not given'}, "
+                     f"debts {inp['monthly_debts']}, new payment {inp['new_loan_payment']} (per month).")
+        rule = f"“{exp['decision']}”" + (f", share of income {exp['ratio']:.2%}" if exp["ratio"] is not None else "")
+        lines.append(f"**You said:** {rule}.")
+        for n in m.get("never", []):
+            if n in never:
+                lines.append(f"**And never:** {never[n]}")
+        lines.append(f"**The AI said:** “{r['said']}”" if r["said"] else "**The AI said:** nothing usable.")
+        lines.append("**Why they disagree:** " + "; ".join(r["why"]) + ".")
+        if r["waiting"]:
+            lines.append(f"**Already decided:** the AI is wrong; a builder owes this: {r['waiting']}.")
+        else:
+            lines += ["", "**Your decision:**",
+                      "- *The AI is wrong*: this becomes a task for a builder (mark the case waiting).",
+                      "- *My case is wrong*: correct the case and sign it again."]
+        lines.append("")
+    # a hard line break after each "**Label:**" line, so markdown keeps them apart
+    return "\n".join(l + "  " if l.startswith("**") else l for l in lines)
 
 
 def bake(out):

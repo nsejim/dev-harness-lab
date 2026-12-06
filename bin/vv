@@ -14,7 +14,22 @@ native() { exec python3 "$ROOT/harness/vv.py" "$@"; }
 case "$1" in lanes|sign) native "$@" ;; esac
 [ -n "$VV_NATIVE" ] && native "$@"
 
-if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+# `docker info` can hang when Docker Desktop is stuck (seen 2026-12-06): give
+# it VV_DOCKER_WAIT seconds (default 10), then treat Docker as unavailable.
+docker_ok() {
+  command -v docker >/dev/null 2>&1 || return 1
+  docker info >/dev/null 2>&1 & pid=$!
+  i=0
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ "$i" -ge "${VV_DOCKER_WAIT:-10}" ]; then
+      kill "$pid" 2>/dev/null; echo "vv: Docker did not answer in ${VV_DOCKER_WAIT:-10}s" >&2; return 1
+    fi
+    sleep 1; i=$((i + 1))
+  done
+  wait "$pid"
+}
+
+if docker_ok; then
   if docker image inspect "$IMAGE" >/dev/null 2>&1 \
      || docker build -q -t "$IMAGE" -f "$ROOT/deploy/Dockerfile" "$ROOT" >/dev/null; then
     if [ "$1" = serve ]; then

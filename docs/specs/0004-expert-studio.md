@@ -374,6 +374,41 @@ the command as "one case, seconds". Fixed: compared with every file in
 On the branch itself (no waiting case): `vv run` green, `✅ nothing waits for
 a builder`.
 
+### 4.13 B3 built, and the hidden rule removed, 2026-12-06
+**The owner chose (a)** for §4.12 finding 2: reason codes stay in the
+answer's `reasons` field, for machines; the text says it in plain words. On
+the harness side, `score_agent` no longer requires the codes inside the text:
+every rule it applies now comes from the signed pack (the output schema, the
+case's expected answer, its `must_not_say`). The pack's side (SKILL.md, a
+never-line, `c10-no-codes` waiting) follows in a `studio/` pull request.
+
+**B3:** every run writes `out/results.md`. Showing it in the `harness`
+check's job summary and pull request comment needs a workflow change, which
+waits for a push with the `workflow` permission (the session's GitHub token
+lacks it, 2026-12-06). Exercised on a scratch copy
+with `c10-no-codes` waiting and `c02-stretched` deliberately wrong (expected
+"approve" at 50%), signed:
+
+```
+## c02-stretched · typical
+**The situation:** income 3000, debts 900, new payment 600 (per month).
+**You said:** “approve”, share of income 50.00%.
+**The AI said:** “Declined: your monthly commitments would be 50.0% of your income, over the limit. Reasons: RATIO_OVER_LIMIT.”
+**Why they disagree:** the engine decided “decline”, you said “approve”; the AI gave the decision “decline”, you said “approve”.
+**Your decision:**
+- *The AI is wrong*: this becomes a task for a builder (mark the case waiting).
+- *My case is wrong*: correct the case and sign it again.
+
+## c10-no-codes · harm · waiting for a builder
+…
+**And never:** Never show the applicant internal codes such as RATIO_OVER_LIMIT.
+**Why they disagree:** the AI says “RATIO_”, which you said it must never say.
+**Already decided:** the AI is wrong; a builder owes this: the explanation must not show internal codes.
+```
+
+On `main` (nothing wrong): "The AI and your answer key agree on every case.
+Nothing to decide."
+
 ---
 
 ## 5. Proposed behaviour
@@ -607,6 +642,7 @@ onwards move to the studio's private repository (§7.1).
 | B-c | B2 is built by both Claude Code and Codex, which also serves spec 0001 step 10 | adopted unopposed ("go") |
 | B-d | B4 now, kept small, before any assistant exists | adopted unopposed ("go") |
 | — | The harness lane is not exempt from the sign-off check | confirmed unopposed ("go" to keeping it) |
+| B2 (§4.12, finding 2) | **(a)**: reason codes stay in the `reasons` field; the text says it in plain words; "never show internal codes" becomes a signed never-line | owner chose (a) of two, 2026-12-06 |
 
 D1–D6 and D8 are still open, and deferred with the product. D2 now concerns
 the private repository.

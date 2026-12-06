@@ -878,6 +878,34 @@ anyway because it serves the UI at `/` (R12).
 `vv bake` writes the engine's answers, explanations included, as
 `mock/cases.json` and `mock/decisions.json`. Its output passes `vv mocks` (4/4).
 
+### 4.25 Step 9, part 2: the sub-path fixed by Lovable, 2026-12-06
+The owner sent Lovable a prompt naming the three root paths
+(`/mock/cases.json`, `/mock/decisions.json`, `/favicon.ico`). Lovable
+changed `src/routes/__root.tsx`, `src/routes/index.tsx` and added
+`src/test/mock-urls.test.tsx` (its own lane only), and opened UI pull request
+#7, which passed `ui-harness` and was merged by the app.
+
+```
+UI #7 merged                       2026-12-06T07:23:12Z
+lab publish (repository_dispatch)  started 07:23:24Z · completed 07:24:13Z · success
+build.json: ui_sha 776bae0 · ui_build success · dispatched_ui_sha 776bae0
+headless Chromium on https://nsejim.github.io/dev-harness-lab/:
+  case options 10 (9 cases + placeholder) · c02-stretched → DECLINE · 404s: none
+```
+
+**UI merge → live: about 61 s** (merge to the end of the publish run; the
+Pages CDN may add seconds, not measured). An earlier merge on 2026-12-04 took
+about 51 s by the same measure, as noted in the session at the time, not
+re-measured here.
+
+**Found on the way: `bin/vv run` hung when Docker Desktop was stuck.**
+`docker info` never returned (a stuck `docker info` process, 2026-12-06
+08:22), and `bin/vv` waits on it without a limit, so the promised fallback to
+`python3` never came. Fixed: Docker gets `VV_DOCKER_WAIT` seconds (default
+10), then counts as unavailable. Measured with Docker still stuck:
+"vv: Docker did not answer in 10s", then green on `python3`, 10.8 s in all;
+with `VV_DOCKER=1` (CI) the same situation exits 1, as before.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:

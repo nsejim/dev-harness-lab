@@ -88,9 +88,7 @@ is green: `vv run` prints `✅ nothing waits for a builder`.
 
 | Where | What |
 |---|---|
+| `out/results.md` (in the pull request comment once the workflow shows it) | each disagreement in plain words: the situation, what the expert said, what the AI said, why they disagree, and the decision to take |
 | the pull request's `harness` check | green or red, with the reason in plain words |
 | `out/scores.json`, `out/scores.md` | per case: expected, got, the gap; harm and waiting counts; the pack's readiness lines; the loop lines |
 | the published `/vv` page | the same, for `main` |
-
-A results file written for the expert ("you said … · the AI said … · why")
-is planned (spec 0004, B3).
