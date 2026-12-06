@@ -842,8 +842,9 @@ onwards move to the studio's private repository (§7.1).
 | D6 | **Typed name + the git identity** of the signing commit; a real sign-in later | owner chose the recommendation, 2026-12-06 |
 | Repository | **A new private repository** for the toy studio, with its own harness, as agreed on 5 Dec (needs GitHub Pro for required checks on a private repository) | owner chose the recommendation, 2026-12-06 |
 | Principles | §5.11: per-expert packs within signed organisation limits; speed, not sameness | owner stated the idea; the wording was drafted with the assistant and agreed ("we are completely aligned"), 2026-12-06 |
+| D5 | **(b)**: the owner's HR team, on a toy shortlist; protocol in [spec 0005](0005-shortlist-w8.md) | owner chose, 2026-12-06 |
 
-D1, D4, D5 and D8 are still open. D2, D3 and D6 were answered for the toy
+D1, D4 and D8 are still open. D2, D3 and D6 were answered for the toy
 studio on 2026-12-06 (above): building it is W3–W6, after the bench. D2 now concerns
 the private repository.
 

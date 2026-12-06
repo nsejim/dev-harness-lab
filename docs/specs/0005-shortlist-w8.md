@@ -1,0 +1,271 @@
+---
+id: "0005"
+title: First real experts (W8) on a toy shortlist
+status: approved         # draft · approved · building · shipped · abandoned
+owner: Jimmy
+started: 2026-12-06
+shipped:
+commits:
+summary: >
+  People who really shortlist candidates for a living try the conversational
+  studio on an invented job and invented candidates. We measure where they get
+  stuck, how long a signed pack takes, and how much of it is truly theirs. Their
+  pack stays private; only anonymised findings come back to the lab.
+---
+
+# First real experts (W8) on a toy shortlist: specification
+
+Written 2026-12-06 against `dev-harness-lab@402605c`, the toy studio page
+(artifact `39d65a01…`, contract 0.2.103, read `owner`), its source
+(`toy-studio/index.html`, 342 lines), and the owner's own session on it.
+
+---
+
+## 1. Intent
+
+The owner, in their own words: *"For the HR one I have a team who can do
+that."* The loans session showed that the interface works, but that the
+person playing the expert must actually know the field: the owner is not a
+loans expert, relayed another AI's answers, and signed a pack nobody owned
+(§4.2). An HR team shortlists for real. This is W8 of spec 0004: **a real
+non-technical expert, on a toy domain**.
+
+What we want to learn:
+
+1. Can someone who shortlists for a living reach a **signed pack** in one
+   sitting, and where do they get stuck?
+2. How much of what they sign did they **choose**, and how much did they
+   **accept** from the interviewer?
+3. Do two experts from the same team, interviewed separately on the same toy
+   job, sign **different packs**, and can each defend theirs? (Spec 0004
+   §5.11: speed, not sameness.)
+
+**Non-goals**
+
+- No real vacancy, no real candidate, no real organisation's policy enters
+  the lab, the page or any shared file.
+- No AI skill is built against their pack, and there is no shortlist engine.
+  W8 measures how knowledge is gathered, not how a skill is built.
+- No product (the Lovable studio, W3–W6) and no kit (K1). This uses the
+  existing toy studio page.
+- No legal content: the page does not tell anyone what employment law
+  requires.
+
+---
+
+## 2. What already exists
+
+- **The toy studio page** (artifact `39d65a01-0596-432b-89ed-f8870b89b603`),
+  built for loans. The structure carries over to any domain: stages (role,
+  outcomes, rules, cases, never, job, sign), cards with Accept / Change /
+  Reject, a chosen / accepted / "not from you" chip on each item, a readiness
+  list that mirrors `vv pack`, Sign, and Download. Its loans-specific parts:
+  three numeric inputs per case, `ratio()`, and the `REASON` map.
+- **The pack format** (spec 0004 §5.7) and the readiness check `vv pack`
+  (§5.9). The four never-areas already include **unfairness**, which in loans
+  was "none" (`studio/toy-loans/pack.json`, `areas_none`). In shortlisting it
+  is central.
+- **The measurements table** (spec 0004 §5.6), never filled in so far.
+- **The interviewer test format** (spec 0004 §5.12, B4): a scripted persona
+  with a hidden truth. A toy shortlist persona can test the new prompt before
+  any real person sees it.
+
+Extended: the page (a second domain, the four bugs fixed, a measurement
+log). New: the toy shortlist domain and the session protocol. Nothing
+thrown away.
+
+---
+
+## 3. Constraints
+
+- **Toy content only (AGENTS.md rule 1).** The job and the candidates are
+  invented. The lab receives only the domain's starter (job, candidate
+  fields), the page, and the anonymised findings (§5.4).
+- **Their pack is private** (owner's decision, §7.1). An HR team's answers
+  will reflect how they really shortlist, even on an invented job. The
+  export stays on the owner's machine, outside this repository, and is
+  never committed here or pasted into another AI.
+- **The interviewer speaks English** (owner's decision, §7.1).
+- **Non-technical users (spec 0004 §3.1).** No JSON, files or prompts on
+  screen. The interviewer proposes; the expert decides.
+- **Consent.** Each participant knows beforehand what is recorded (times,
+  their answers, which cards they accepted) and that only anonymised findings
+  leave the session. The page says so before the first question.
+- **Unchanged for loans.** The loans domain of the page keeps working, and
+  progress saved by the owner stays readable.
+- **This lab's checks are not changed** by this spec. `vv pack` is not run on
+  their private pack inside this repository (§5.3).
+
+---
+
+## 4. Evidence
+
+### 4.1 The page, read 2026-12-06
+
+- `REASON` maps every refer to `NO_INCOME` (`index.html:111`:
+  `refer:"NO_INCOME"`). A referral for any other cause is recorded with the
+  wrong reason.
+- A case holds only `income`, `debts` and `payment` (`index.html:271`), with no
+  place for the situation ("diploma not yet verified").
+- The pass bar is a number between 0.01 and 1 (`index.html:154`, `:274`), with
+  no note saying why it was set.
+- Progress is saved in the browser only (`localStorage` key `toy-studio`,
+  `index.html:116`).
+
+### 4.2 The owner's loans session, 2026-12-06
+
+The owner played the expert with help from another AI, relaying answers
+without being able to judge them. Measured on the exported pack, run on a
+scratch copy of the bench:
+
+- 26 cases. `vv pack`: only the signature conditions unmet. `vv run`: red.
+  Engine 17/26, agent 17/26, harm 5/6.
+- 2 cases expected a 40% limit against the house's 35%; 7 referrals depended
+  on facts the three numbers cannot carry; 9 behaviour cases passed without
+  testing anything.
+- The interviewer **did not anchor**: asked for a limit, it said it would not
+  assume one.
+- Four page bugs: (1) a decision typed in the chat could not be applied, so
+  its card was offered again and duplicated; (2) a case's summary could not be
+  edited; (3) the `REASON` map (§4.1); (4) the pass bar is a bare number.
+
+Finding: **chosen / accepted cannot detect an expert who copies another AI's
+answers.** Only a real expert, observed, closes that gap. This is why W8
+needs real people, and why the observer's notes are part of the measurement.
+
+### 4.3 Sharing the page, read 2026-12-06
+
+- The artifact is shared with nobody (`read: owner`). This server cannot
+  share it: the owner shares it from claude.ai.
+- The interviewer runs through the page's `sample` capability. Its
+  documentation says the first call asks the person viewing the page for
+  consent. **That implies the interviewer runs on the viewer's own Claude
+  session.** Not verified (§4.4).
+
+### 4.4 Not verified
+
+- Whether someone outside the owner's organisation, or without a Claude
+  account, can open the shared page and use its interviewer. Whose usage
+  limits apply. **To be tested with one participant before the session
+  (W8-0).**
+- Whether "invite by email" exists for this artifact in claude.ai's Share
+  menu, for people outside an organisation.
+- How long a real session takes. The owner's loans session gives no basis:
+  it was relayed.
+
+---
+
+## 5. Proposed behaviour
+
+### 5.1 The toy shortlist domain
+
+An invented job at an invented company, for example *"Stock coordinator,
+Lakeview Supplies (invented)"*: four requirements in plain words. Each
+candidate in a case is a short profile:
+
+| Field | Example |
+|---|---|
+| `years` | 2 |
+| `requirements_met` | 3 of 4 |
+| `documents` | complete / missing |
+| `facts` | free sentences: "Diploma not yet verified", "Gap of 1 year, explained (caring for a parent)" |
+
+The answer is **shortlist**, **reject** or **refer** (a person decides),
+with its reason in plain words: one reason per case, chosen by the expert,
+not a fixed code.
+
+The **unfairness** never-area cannot be answered "none" here. The page
+asks for a never-line, and at least one harm case where an irrelevant
+personal detail is present in `facts` (invented: an age, a family situation,
+a place of origin) and the expected answer ignores it.
+
+### 5.2 Page v2
+
+1. **A domain switch** at the start: loans or shortlist. Both use the same
+   stages; the case editor and the interviewer's instructions follow the
+   domain.
+2. **Situation facts on every case** (both domains), editable.
+3. **The four bugs fixed**: a decision typed in the chat becomes a card the
+   expert confirms, and the same item is never offered twice; every field of
+   a case is editable; a reason per referral; a one-line note on why the pass
+   bar was set.
+4. **A measurement log, kept inside the export**: when each stage started and
+   ended, each card accepted / changed / rejected, each decision typed rather
+   than proposed, each "I don't understand" or request for an example. No
+   timing leaves the browser except in the file the owner downloads.
+5. **A consent line** before the first question (§3).
+6. The interviewer is tested first against a **toy shortlist persona** in
+   the B4 format: a faithful pack passes, an inserted rule is red.
+
+### 5.3 Checking their pack
+
+The downloaded export is checked on a **scratch copy** of the bench on the
+owner's machine, as was done for the loans session (§4.2): readiness
+conditions only (`vv pack`). `vv run` does not apply because there is no
+shortlist engine (non-goal). Making this a proper private repository that
+adopts the checks is K1, later.
+
+### 5.4 The session protocol
+
+| Step | What |
+|---|---|
+| W8-0 | Access test: one participant opens the shared page from their own account and gets one answer from the interviewer. If that fails, the owner drives the session on their own screen and the participant answers aloud. |
+| W8-1 | Each participant alone, 60–90 minutes, observed by the owner, who does not help unless asked (and notes each time). Confidence on a 1–5 scale before and after. |
+| W8-2 | Two participants, separately, on the same toy job (§1, question 3). |
+| W8-3 | The owner exports, checks readiness (§5.3), and keeps the files privately. |
+| W8-4 | Anonymised findings come back to this spec as §4.5: the §5.6 table of spec 0004 filled in, per participant ("Expert A", "Expert B"), plus where they got stuck and how their two packs differed, **in kind, not in content** (for example "B refers more often on missing documents"). |
+
+---
+
+## 6. Work required
+
+| # | Piece | Lane | Done when |
+|---|---|---|---|
+| S1 | The toy shortlist domain: the invented job, candidate fields, answers | harness (docs) | written in §5.1 and approved |
+| S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run` |
+| S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain |
+| S4 | W8-0, access test | owner | one participant gets an answer, or the fallback is chosen |
+| S5 | W8-1 to W8-4 | owner + participants | findings recorded in §4.5, dated |
+
+Order: S1 → S2 → S3 → S4 → S5. S2 needs `decide()` to know the shortlist
+answers; `harness/interviewer.py` knows only `ratio-limit` today.
+
+---
+
+## 7. Decisions
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| E1 | W8 runs on this page now, before the Lovable studio (spec 0004 had W8 last) | (a) now, on the page; (b) wait for W3–W6 | **(a)**: where real experts get stuck is the best input for what the studio should be. It is a deviation from the order agreed on 5 Dec |
+| E2 | The toy job | (a) an invented job close to the team's daily work; (b) one far from it | **(a)**: they need opinions to have something to sign. Never one of their real vacancies |
+| E3 | How many participants | one / two separately / the team together | **two separately**: it measures question 3 (§1). A group session hides who chose what |
+| E4 | The findings the lab may keep | (a) the §5.6 numbers and the kinds of difference; (b) also anonymised quotes | **(a)**: quotes can identify people in a small team |
+
+### 7.1 Answers, 2026-12-06
+
+| # | Answer | How |
+|---|---|---|
+| D5 (spec 0004) | **(b)**: real non-technical experts, the owner's HR team | owner chose ("For the HR one I have a team who can do that") |
+| Pack | **Private**: the team's pack stays outside this lab; only anonymised findings come back | owner chose the recommendation ("private pack") |
+| Language | **English** | owner chose ("English") |
+| E1 | **(a)**: W8 runs now, on the page, before the Lovable studio | adopted unopposed ("go"), 2026-12-06 |
+| E2 | **(a)**: an invented job close to the team's daily work, never a real vacancy | adopted unopposed ("go"), 2026-12-06 |
+| E3 | **Two participants, separately**, on the same toy job | adopted unopposed ("go"), 2026-12-06 |
+| E4 | **(a)**: the lab keeps the §5.6 numbers and the kinds of difference; no quotes | adopted unopposed ("go"), 2026-12-06 |
+| Spec | Approved | owner's "go", 2026-12-06 |
+
+---
+
+## 8. Risks
+
+- **R1. Real habits leak into the lab.** An invented job still draws real
+  practice. Mitigation: the pack stays private (§3), findings are in kind
+  only (E4).
+- **R2. Access fails on the day.** Mitigation: W8-0 before; the owner drives
+  as a fallback, noted as such in the findings.
+- **R3. The observer helps too much.** The owner knows the studio well.
+  Mitigation: every help counted (§5.4, W8-1).
+- **R4. Unfairness cases make people uneasy.** Asking for a harm case with a
+  personal detail can feel like a trap. Mitigation: the interviewer explains
+  why the case exists (to check the AI ignores it), and the details are
+  invented.
