@@ -88,6 +88,33 @@ wrong: the AI, or their own case.
 3. **After those:** domain packs, where an expert picks their field and
    starts from a prepared base.
 
+**Revised 2026-12-06: a consultant's kit first, a product maybe.** The
+owner's words:
+
+> *"What is important is that I possess a tool that enables me to work with
+> subject matter experts in different consultancy missions or projects I work
+> on. In case it can't be a SaaS product itself. Especially that at the end
+> of the day, the signed packs need to be integrated in a production
+> harness."*
+
+What this changes:
+- **The first user is the consultant**, working with each client's experts
+  on a mission, and the kit goes where the mission goes. A SaaS product is
+  possible later; nothing should depend on it.
+- **The real deliverable is a signed pack wired into the client's
+  production harness**: their repository, their CI, their merge rules. The
+  pack format, the sign-off and the checks (`docs/studio-contract.md`,
+  `vv pack`, `vv lanes`, `vv interview`) must install into another
+  repository, not only run here. This is work item K1 (§6).
+- **Each mission's packs live with the client**, in the client's
+  repository: their data and their experts' signatures never come here (this
+  lab stays toy). Git per mission is enough at that scale, so the
+  "packs as data" principle (§5.11, 6) applies only if a multi-tenant
+  product is ever built.
+- **The tools in the competitor scan (§4.5) are mostly things to plug
+  into, not to beat**: a client may already use an eval platform or a
+  decision engine, and the pack has to fit beside it.
+
 **Non-goals here:** domain packs; the real pilots; real data of any kind;
 multiple organisations or teams; the studio writing engine code (AI coding
 tools do that, checked by the harness); replacing the harness's checks with
@@ -202,6 +229,33 @@ Tablets, GoRules and AWS Agent-EvalKit each cover a piece: rating outputs,
 labelling, rule tables, or goal-to-test generation. None guides a
 non-technical expert through defining truth, finding contradictions and
 signing off. This comes from web search results, not hands-on use.
+
+**Widened 2026-12-06: a competitor scan, products as well as open source.**
+Four research strands (eval platforms; AI governance and credit/HR decision
+engines; spec-driven development and expert-knowledge capture; research and
+open source), about 50–60 searches and fetches, mostly vendor pages and
+search excerpts. Report: outside this repository (the owner's
+`studio-pitch/reports/`). Findings, all **absence within this scan, not
+proof**:
+- No product, open-source project or paper found combines a conversational
+  interview of a non-technical expert with signed, versioned tests that gate
+  AI-built changes.
+- Closest: Sierra (business users own simulations that gate releases, in its
+  own runtime, unsigned); Braintrust Loop (conversational criteria with
+  confirmation, merge gating, aimed at engineers); FICO (credit policy
+  documents turned into traceable decision assets, 2026, one institutional
+  policy).
+- Not found anywhere: chosen-vs-accepted provenance; organisation limits
+  plus a pack per expert for domain judgment; an interviewer test that scores
+  *inserted* rules (lost-rule checks have precedent: ReqElicitGym,
+  tau-bench).
+- Common already: production failures turned into test cases; evals in CI.
+- Threat: US bank regulators treat unexplained differences between loan
+  officers as a fair-lending risk; frame per-expert packs as "discretion
+  inside signed limits, with an audit trail" and compare experts on shared
+  cases (D10).
+- Status changes: Humanloop shut down (2025-09-08); Promptfoo announced as
+  acquired by OpenAI (2026-03-09).
 
 ### 4.6 Criteria come from grading, not only up front
 The EvalGen study ([arXiv 2404.12272](https://arxiv.org/abs/2404.12272))
@@ -730,6 +784,12 @@ Order: B5 + B1 (one pull request), then B2 with B3, then B4.
 `main` (§4.14); **B4 done** (§4.15, §5.12). The bench is finished. B3's display in the pull request comment still
 waits on a workflow push.
 
+**After the bench (2026-12-06), for the kit:**
+
+| # | Piece | Lane | Done when |
+|---|---|---|---|
+| K1 | The checks install into another repository: the pack format, `vv sign`, `vv pack`, `vv lanes` and `vv interview` as a kit a mission repository adopts, with its CI gate | harness | a second, empty toy repository adopts the kit and blocks an unsigned answer-key change. GitHub first; other CI systems unverified |
+
 **Order agreed 2026-12-05 (evening):** W2b → owner decisions (D1, D2, D3,
 D6, GitHub Pro) → W3 → the assistant without screens, run against scripted
 experts (W5's interviewer and W7) → W4 screens → W5 submission and W6
@@ -746,7 +806,7 @@ onwards move to the studio's private repository (§7.1).
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| D1 | The studio's name | yours | "Expert studio" is a placeholder |
+| D1 | The studio's name | yours | "Expert studio" is a placeholder. Avoid "Policy Pack" (Credo AI sells "Policy Packs", resold in IBM watsonx.governance) and plain "Studio" (Copilot Studio, Sierra Agent Studio, IBM): scan of 2026-12-06 |
 | D2 | Where the studio is built and runs | (a) **Lovable** with its Cloud backend (edge functions for the assistant and for pull requests; key in its secrets); (b) built by Claude Code, static UI plus a small serverless host (needs a new hosting account, a spec 0002 topic); (c) local only, run on your machine for the toy test | **(a)**: the user is non-technical and needs a link; Lovable is already in the lab. Cost: credits, and the app's private key held by Lovable (§4.7, to verify first). (c) as fallback |
 | D3 | The model behind the assistant, and its budget | Lovable's AI gateway (credits) vs your own provider key | Lovable's gateway for the toy, with a monthly cap you set; revisit for the pilots |
 | D4 | Which skill the toy expert composes first | (a) the **recommender** from 0003 (new, small, engine re-checks it); (b) rewrite the **explainer** with a real model | **(a)**: a real build loop, and the engine re-check makes wrong advice detectable |
@@ -776,6 +836,7 @@ onwards move to the studio's private repository (§7.1).
 | — | The harness lane is not exempt from the sign-off check | confirmed unopposed ("go" to keeping it) |
 | B2 (§4.12, finding 2) | **(a)**: reason codes stay in the `reasons` field; the text says it in plain words; "never show internal codes" becomes a signed never-line | owner chose (a) of two, 2026-12-06 |
 | B2 build | Codex's #33 ships; Claude Code's #32 closed | owner chose, by marking #33 ready, 2026-12-06 |
+| Kit first | The first product is the consultant's own kit, used on missions and wired into each client's production harness; a SaaS product is optional, later (§1, revised) | owner's statement, 2026-12-06 |
 | Principles | §5.11: per-expert packs within signed organisation limits; speed, not sameness | owner stated the idea; the wording was drafted with the assistant and agreed ("we are completely aligned"), 2026-12-06 |
 
 D1–D6 and D8 are still open, and deferred with the product. D2 now concerns
