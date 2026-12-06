@@ -837,9 +837,14 @@ onwards move to the studio's private repository (§7.1).
 | B2 (§4.12, finding 2) | **(a)**: reason codes stay in the `reasons` field; the text says it in plain words; "never show internal codes" becomes a signed never-line | owner chose (a) of two, 2026-12-06 |
 | B2 build | Codex's #33 ships; Claude Code's #32 closed | owner chose, by marking #33 ready, 2026-12-06 |
 | Kit first | The first product is the consultant's own kit, used on missions and wired into each client's production harness; a SaaS product is optional, later (§1, revised) | owner's statement, 2026-12-06 |
+| D2 (toy studio) | **Lovable with its Cloud** builds and runs the toy studio | owner chose, 2026-12-06, against the recommendation (a local-first app); the owner confirmed it is the studio *for the toy project*, so no client data is involved. Missions decide hosting again (kit first) |
+| D3 (toy studio) | **Lovable's AI gateway** for the interviewer | owner chose, 2026-12-06; same scope as D2 |
+| D6 | **Typed name + the git identity** of the signing commit; a real sign-in later | owner chose the recommendation, 2026-12-06 |
+| Repository | **A new private repository** for the toy studio, with its own harness, as agreed on 5 Dec (needs GitHub Pro for required checks on a private repository) | owner chose the recommendation, 2026-12-06 |
 | Principles | §5.11: per-expert packs within signed organisation limits; speed, not sameness | owner stated the idea; the wording was drafted with the assistant and agreed ("we are completely aligned"), 2026-12-06 |
 
-D1–D6 and D8 are still open, and deferred with the product. D2 now concerns
+D1, D4, D5 and D8 are still open. D2, D3 and D6 were answered for the toy
+studio on 2026-12-06 (above): building it is W3–W6, after the bench. D2 now concerns
 the private repository.
 
 ---
