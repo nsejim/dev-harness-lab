@@ -407,6 +407,7 @@ answers; `harness/interviewer.py` knows only `ratio-limit` today.
 | E2 | The toy jobs (revised 2026-12-06: three role sheets, §5.1) | (a) invented jobs close to the team's daily work; (b) far from it | **(a)**: they need opinions to have something to sign. Never one of their real vacancies |
 | E3 | How many participants | one / two separately / the team together | **two separately**: it measures question 3 (§1). A group session hides who chose what |
 | E4 | The findings the lab may keep | (a) the §5.6 numbers and the kinds of difference; (b) also anonymised quotes | **(a)**: quotes can identify people in a small team |
+| E5 | The switch rate (spec 0004 §5.11 item 7): after the transfer check, show each participant what a generic AI answers for some candidates, and record how often they would change their answer | (a) yes, with participants told beforehand; (b) not in this first session | open, raised 2026-12-06. For (a): it measures directly whether their judgement holds against a plausible default. Against: it shows them an AI answer they did not ask for, after signing, and lengthens the session |
 
 ### 7.1 Answers, 2026-12-06
 

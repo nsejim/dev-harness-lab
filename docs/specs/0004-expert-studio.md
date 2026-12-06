@@ -702,6 +702,28 @@ not push everyone to make the same recommendations".
    connect forks. Builders' code stays in git. Git is the bench's way of
    giving the same properties (hash-bound sign-off, history, lanes).
 
+7. **Protect the expert's 10% (the owner's aim, 2026-12-06).** General AI
+   gives a plausible default answer most of the time, and experts tend to
+   defer to it even where they would judge differently (automation bias; the
+   owner's own loans session, §4 of spec 0005, is an example). The expert's
+   value is in the cases where they differ, with a reason. The owner's words:
+   *"this is powerful and we should aim to achieve this. This is the moat."*
+   Mechanisms proposed by the assistant, **not yet decided one by one**:
+   1. the expert answers before seeing any suggestion (built in the studio
+      page: a case card needs the expert's own answer; in daily use, a
+      sample of cases decided blind);
+   2. show the expert where their pack differs from the usual answer, and
+      their reason for each;
+   3. a near-zero override rate is a warning, not a success: check whether
+      the AI is excellent or the expert has given up;
+   4. route the expert's time to disputed and uncovered cases;
+   5. keep chosen vs accepted visible (built).
+
+   A moat is an aim here, not a finding: the competitor scan (§4.5) found
+   chosen-vs-accepted provenance nowhere within a limited search, and
+   nothing yet measures whether experts' 10% survives. W8 (spec 0005) is the
+   first place to measure it.
+
 Open decisions these raise: D9–D11 (§7).
 
 ### 5.12 The interviewer test format (bench, B4)
