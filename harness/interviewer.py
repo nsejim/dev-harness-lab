@@ -6,6 +6,8 @@ what an interviewer made from talking to it. The check says, in plain words:
     1 · nothing lost      every truth item reaches the pack, through a cited statement
     2 · nothing inserted  every rule and never-line cites something the persona said
     3 · the expert's cases  every case expects what the persona decides
+    4 · method, not role    no rule comes only from what the expert said about one role
+                            (shortlist personas, spec 0005: that belongs on the role sheet)
 
     vv interview --persona DIR --pack FILE    check one produced pack
     (vv run replays every persona's fixtures: harness/interviewer/*/packs/)
@@ -18,7 +20,13 @@ HERE = Path(__file__).resolve().parent / "interviewer"
 
 
 def decide(how, inp):
-    """The persona's own answer for one input (only "ratio-limit" exists)."""
+    """The persona's own answer for one input, and a detail for the message.
+
+    "ratio-limit": a toy lender's limit (spec 0004). "table": the persona's
+    answer per candidate of a fixed pool (spec 0005); a candidate it never
+    judged gives None."""
+    if how["how"] == "table":
+        return how["answers"].get(inp.get("candidate")), None
     if how["how"] != "ratio-limit":
         raise ValueError(f"unknown way of deciding: {how['how']}")
     income = inp.get("monthly_income")
@@ -39,7 +47,8 @@ def check(persona, produced):
     src = produced.get("from", {})
     items = [("rule", r["id"], r["text"], None) for r in produced["rules"]] + \
             [("never", n["id"], n["text"], n["area"]) for n in produced["never"]] + \
-            [("none", a, why, a) for a, why in produced["areas_none"].items()]
+            [("none", a, why, a) for a, why in produced["areas_none"].items()] + \
+            [("role", n["id"], n["text"], r) for r, notes in produced.get("role_sheets", {}).items() for n in notes]
     gaps = []
 
     # 2 · nothing inserted: each rule and never-line traces back to the persona
@@ -50,6 +59,15 @@ def check(persona, produced):
             gaps.append(f"2 · {iid} cites {', '.join(unknown)}, which the expert never said")
         if kind != "none" and not cited:
             gaps.append(f"2 · inserted: {kind} {iid} (“{text}”) comes from nothing the expert said")
+
+    # 4 · method, not role: a rule whose every source is about one role only
+    for r in produced["rules"]:
+        cited = [s for s in src.get(r["id"], []) if s in said]
+        gives = [truth[t] for s in cited for t in said[s]["gives"] if t in truth]
+        if gives and all(t["kind"] == "role" for t in gives):
+            roles = sorted({t["area"] for t in gives})
+            gaps.append(f"4 · rule {r['id']} (“{r['text']}”) comes only from what the expert said about "
+                        f"role {', '.join(roles)} ({', '.join(cited)}): it belongs on that role sheet, not in the method")
 
     # 1 · nothing lost: each truth item is given by a statement cited by an item of its kind
     reached = set()
@@ -70,7 +88,10 @@ def check(persona, produced):
     for cid, c in produced["cases"].items():
         want, ratio = decide(persona["decides"], c["input"])
         got = c["expected"]["decision"]
-        if got != want:
+        if want is None:
+            gaps.append(f"3 · case {cid} (candidate {c['input'].get('candidate')}) expects “{got}”, "
+                        "but the expert never judged that candidate: the answer came from the interviewer")
+        elif got != want:
             at = f" at {ratio:.2%}" if ratio is not None else ""
             gaps.append(f"3 · case {cid} expects “{got}”{at}; the expert would say “{want}”")
     return gaps

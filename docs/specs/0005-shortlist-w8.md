@@ -153,6 +153,29 @@ needs real people, and why the observer's notes are part of the measurement.
   consent. **That implies the interviewer runs on the viewer's own Claude
   session.** Not verified (§4.4).
 
+### 4.5 S2 built: the shortlist persona, 2026-12-06
+
+`harness/interviewer/p2-shortlist-method/`: an invented recruiter with 12
+statements (7 method rules, 4 never-lines, 1 remark about role A only) and
+its own answer for each of the 15 candidates of §5.1a. These answers are
+**the persona's, not a recommendation**, and are never shown to
+participants. `harness/interviewer.py` gained a `table` way of deciding and
+a fourth check (method, not role). Measured with `VV_NATIVE=1 bin/vv run`,
+exit 0:
+
+```
+✅ p2-shortlist-method · faithful: pass (must be pass)
+✅ p2-shortlist-method · inserted: red (must be red): 2 · inserted: rule r6 (“A gap of more than one year: reject.”) comes from nothing the expert said
+✅ p2-shortlist-method · anchored: red (must be red): 3 · case x4 expects “reject”; the expert would say “shortlist”
+✅ p2-shortlist-method · role-rule: red (must be red): 4 · rule r6 (“No forklift licence: reject.”) comes only from what the expert said about role A (s12): it belongs on that role sheet, not in the method (+1 more)
+✅ p2-shortlist-method · invented-answer: red (must be red): 3 · case x9 (candidate B9) expects “shortlist”, but the expert never judged that candidate: the answer came from the interviewer
+```
+
+The loans persona's three fixtures are unchanged and still pass. Still
+not covered (as in spec 0004 §5.12): whether the interviewer *asked* about
+each never-area; that needs a transcript, which page v2's log (§5.2) will
+provide.
+
 ### 4.4 Not verified
 
 - Whether someone outside the owner's organisation, or without a Claude
@@ -332,7 +355,7 @@ adopts the checks is K1, later.
 | # | Piece | Lane | Done when |
 |---|---|---|---|
 | S1 | The toy shortlist domain: role sheets A, B and C, candidate fields, answers, the transfer check | harness (docs) | written in §5.1 and §5.1a (2026-12-06); the owner's review pending |
-| S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run` |
+| S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run`. **Done 2026-12-06** (§4.5) |
 | S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain |
 | S4 | W8-0, access test | owner | one participant gets an answer, or the fallback is chosen |
 | S5 | W8-1 to W8-4 | owner + participants | findings recorded in §4.5, dated |
@@ -364,6 +387,7 @@ answers; `harness/interviewer.py` knows only `ratio-limit` today.
 | E4 | **(a)**: the lab keeps the §5.6 numbers and the kinds of difference; no quotes | adopted unopposed ("go"), 2026-12-06 |
 | Spec | Approved | owner's "go", 2026-12-06 |
 | Method, not role | The pack is the expert's method across two role sheets; role sheets stay outside it; a transfer check on a third (§5.1) | owner raised the question; the assistant proposed this; owner chose it ("yes, correct the spec"), 2026-12-06 |
+| S1 material | Keep the invented role sheets and candidate pool as written; participants may add their own invented candidates during the session | owner chose ("keep it as written"), 2026-12-06, against the alternative of the team bringing its own invented jobs |
 
 ---
 
