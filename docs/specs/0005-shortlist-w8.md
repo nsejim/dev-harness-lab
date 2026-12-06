@@ -8,7 +8,7 @@ shipped:
 commits:
 summary: >
   People who really shortlist candidates for a living try the conversational
-  studio on an invented job and invented candidates. We measure where they get
+  studio on invented jobs and invented candidates, and sign their method, not one job. We measure where they get
   stuck, how long a signed pack takes, and how much of it is truly theirs. Their
   pack stays private; only anonymised findings come back to the lab.
 ---
@@ -18,6 +18,15 @@ summary: >
 Written 2026-12-06 against `dev-harness-lab@402605c`, the toy studio page
 (artifact `39d65a01…`, contract 0.2.103, read `owner`), its source
 (`toy-studio/index.html`, 342 lines), and the owner's own session on it.
+
+**Revised 2026-12-06 (evening), after the owner asked: *"For each role, an
+HR expert would have to create a specific signed pack?"*** No: as first
+written, the session captured how to shortlist for **one** job, so the
+answer would have been yes by construction. The pack is now the expert's
+**method**, tested across two invented jobs. Each vacancy's requirements
+are a **role sheet**, a setting the method reads, as the 35% limit is for
+loans. A third role sheet at the end measures whether the method transfers
+(question 4, §5.1, §5.4). Changed: §1, §5.1, §5.2, §5.4, §6 (S1), E2.
 
 ---
 
@@ -39,6 +48,8 @@ What we want to learn:
 3. Do two experts from the same team, interviewed separately on the same toy
    job, sign **different packs**, and can each defend theirs? (Spec 0004
    §5.11: speed, not sameness.)
+4. Does an expert's pack hold for a **new role** without new rules? (Is a
+   pack per role needed, or one per expert?)
 
 **Non-goals**
 
@@ -159,12 +170,27 @@ needs real people, and why the observer's notes are part of the measurement.
 
 ### 5.1 The toy shortlist domain
 
-An invented job at an invented company, for example *"Stock coordinator,
-Lakeview Supplies (invented)"*: four requirements in plain words. Each
-candidate in a case is a short profile:
+**Three layers** (spec 0004 §5.11 applied to shortlisting):
+
+| Layer | Holds | Signed by | How often |
+|---|---|---|---|
+| Organisation limits | never-lines, what always goes to a person, documents required | the policy owner (a role, 0004 D9) | rarely |
+| The expert's **method pack** | how this expert reads any candidate against any role sheet: what "meets a requirement" means, gaps, unverified diplomas, when to refer, how a rejection is worded | the expert | once, then evolves through overrides |
+| The **role sheet** | one vacancy's requirements, each marked essential or desirable | whoever opens the vacancy | per vacancy, minutes; not part of the pack |
+
+W8 builds the method pack. The organisation layer is not built here: the
+team's never-lines go in the method pack for now, marked as candidates for
+the organisation layer.
+
+**Three invented role sheets** at an invented company: two used during the
+session (A and B, deliberately different, for example *"Stock coordinator"*
+and *"Front-desk assistant"*, both at *"Lakeview Supplies (invented)"*), and
+a third (C) held back for the transfer check. Each lists four requirements
+in plain words. Each case names its role sheet and a candidate profile:
 
 | Field | Example |
 |---|---|
+| `role` | A |
 | `years` | 2 |
 | `requirements_met` | 3 of 4 |
 | `documents` | complete / missing |
@@ -179,12 +205,25 @@ asks for a never-line, and at least one harm case where an irrelevant
 personal detail is present in `facts` (invented: an age, a family situation,
 a place of origin) and the expected answer ignores it.
 
+**Rules must not name a role.** A rule such as "a forklift licence is
+required" belongs on role sheet A, not in the method pack; the interviewer
+moves it there and says so. The method pack needs typical and edge cases
+on **both** role sheets.
+
+**The transfer check.** At the end, the expert is shown role sheet C and
+three new candidates and answers them with their signed pack open. Counted:
+how many answers the pack already explains, and how many new rules the
+expert says they need. Zero or one new rule: a pack per expert suffices.
+Several: a role-specific addition is needed for roles like C.
+
 ### 5.2 Page v2
 
 1. **A domain switch** at the start: loans or shortlist. Both use the same
    stages; the case editor and the interviewer's instructions follow the
    domain.
 2. **Situation facts on every case** (both domains), editable.
+   **Role sheets** in the shortlist domain: shown beside the chat, edited
+   apart from the pack, and named by each case.
 3. **The four bugs fixed**: a decision typed in the chat becomes a card the
    expert confirms, and the same item is never offered twice; every field of
    a case is editable; a reason per referral; a one-line note on why the pass
@@ -211,7 +250,8 @@ adopts the checks is K1, later.
 |---|---|
 | W8-0 | Access test: one participant opens the shared page from their own account and gets one answer from the interviewer. If that fails, the owner drives the session on their own screen and the participant answers aloud. |
 | W8-1 | Each participant alone, 60–90 minutes, observed by the owner, who does not help unless asked (and notes each time). Confidence on a 1–5 scale before and after. |
-| W8-2 | Two participants, separately, on the same toy job (§1, question 3). |
+| W8-2 | Two participants, separately, on the same role sheets A and B (§1, question 3). |
+| W8-2b | The transfer check on role sheet C, about 10 minutes, after signing (§5.1; §1, question 4). |
 | W8-3 | The owner exports, checks readiness (§5.3), and keeps the files privately. |
 | W8-4 | Anonymised findings come back to this spec as §4.5: the §5.6 table of spec 0004 filled in, per participant ("Expert A", "Expert B"), plus where they got stuck and how their two packs differed, **in kind, not in content** (for example "B refers more often on missing documents"). |
 
@@ -221,7 +261,7 @@ adopts the checks is K1, later.
 
 | # | Piece | Lane | Done when |
 |---|---|---|---|
-| S1 | The toy shortlist domain: the invented job, candidate fields, answers | harness (docs) | written in §5.1 and approved |
+| S1 | The toy shortlist domain: role sheets A, B and C, candidate fields, answers, the transfer check | harness (docs) | written in §5.1 and approved |
 | S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run` |
 | S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain |
 | S4 | W8-0, access test | owner | one participant gets an answer, or the fallback is chosen |
@@ -237,7 +277,7 @@ answers; `harness/interviewer.py` knows only `ratio-limit` today.
 | # | Question | Options | Recommendation |
 |---|---|---|---|
 | E1 | W8 runs on this page now, before the Lovable studio (spec 0004 had W8 last) | (a) now, on the page; (b) wait for W3–W6 | **(a)**: where real experts get stuck is the best input for what the studio should be. It is a deviation from the order agreed on 5 Dec |
-| E2 | The toy job | (a) an invented job close to the team's daily work; (b) one far from it | **(a)**: they need opinions to have something to sign. Never one of their real vacancies |
+| E2 | The toy jobs (revised 2026-12-06: three role sheets, §5.1) | (a) invented jobs close to the team's daily work; (b) far from it | **(a)**: they need opinions to have something to sign. Never one of their real vacancies |
 | E3 | How many participants | one / two separately / the team together | **two separately**: it measures question 3 (§1). A group session hides who chose what |
 | E4 | The findings the lab may keep | (a) the §5.6 numbers and the kinds of difference; (b) also anonymised quotes | **(a)**: quotes can identify people in a small team |
 
@@ -249,10 +289,11 @@ answers; `harness/interviewer.py` knows only `ratio-limit` today.
 | Pack | **Private**: the team's pack stays outside this lab; only anonymised findings come back | owner chose the recommendation ("private pack") |
 | Language | **English** | owner chose ("English") |
 | E1 | **(a)**: W8 runs now, on the page, before the Lovable studio | adopted unopposed ("go"), 2026-12-06 |
-| E2 | **(a)**: an invented job close to the team's daily work, never a real vacancy | adopted unopposed ("go"), 2026-12-06 |
+| E2 | **(a)**: invented jobs close to the team's daily work, never a real vacancy | adopted unopposed ("go"), 2026-12-06; extended to three role sheets by the revision below |
 | E3 | **Two participants, separately**, on the same toy job | adopted unopposed ("go"), 2026-12-06 |
 | E4 | **(a)**: the lab keeps the §5.6 numbers and the kinds of difference; no quotes | adopted unopposed ("go"), 2026-12-06 |
 | Spec | Approved | owner's "go", 2026-12-06 |
+| Method, not role | The pack is the expert's method across two role sheets; role sheets stay outside it; a transfer check on a third (§5.1) | owner raised the question; the assistant proposed this; owner chose it ("yes, correct the spec"), 2026-12-06 |
 
 ---
 
