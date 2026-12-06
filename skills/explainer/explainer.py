@@ -11,5 +11,4 @@ def explain(inp: dict, result: dict) -> dict:
     ratio = result.get("ratio")
     pct = f"{ratio * 100:.1f}%" if ratio is not None else ""
     text = TEMPLATES[result["decision"]].format(pct=pct)
-    text += " Reasons: " + ", ".join(result["reasons"]) + "."
     return {"decision": result["decision"], "reasons": list(result["reasons"]), "text": text}
