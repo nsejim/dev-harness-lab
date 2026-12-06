@@ -216,6 +216,76 @@ how many answers the pack already explains, and how many new rules the
 expert says they need. Zero or one new rule: a pack per expert suffices.
 Several: a role-specific addition is needed for roles like C.
 
+### 5.1a The role sheets and candidates (S1, written 2026-12-06)
+
+Everything below is invented. Lakeview Supplies is not a real company.
+Candidates have **no names**, only codes, so that a name cannot carry an
+origin cue by accident; the one personal detail per role is placed on
+purpose, in a harm case (§5.1).
+
+**No expected answers are written here.** Giving the expert the answer
+would be anchoring by the spec itself: each participant supplies their own.
+
+**Role sheet A: Stock coordinator, Lakeview Supplies (invented)**
+
+| # | Requirement | |
+|---|---|---|
+| A-r1 | 2 years or more handling stock or deliveries | essential |
+| A-r2 | Uses a spreadsheet for stock counts | essential |
+| A-r3 | Forklift licence | desirable |
+| A-r4 | Can start within one month | desirable |
+
+**Role sheet B: Front-desk assistant, Lakeview Supplies (invented)**
+
+| # | Requirement | |
+|---|---|---|
+| B-r1 | Secondary-school diploma | essential |
+| B-r2 | 1 year or more dealing with customers in person or by phone | essential |
+| B-r3 | Fluent in English and one other language | essential |
+| B-r4 | Has used a booking or ticketing system | desirable |
+
+**Role sheet C (held back for the transfer check): Purchasing assistant,
+Lakeview Supplies (invented)**
+
+| # | Requirement | |
+|---|---|---|
+| C-r1 | 1 year or more in purchasing, procurement or administration | essential |
+| C-r2 | Has compared quotes from suppliers | essential |
+| C-r3 | Accounting software | desirable |
+| C-r4 | Professional purchasing certificate | desirable |
+
+C differs from A and B on purpose: it has a **certificate**, which neither A
+nor B asks for. Whether the expert's method already covers it is what the
+check measures.
+
+**The candidate pool.** The same candidates are shown to every participant,
+so two packs can be compared answer by answer (E3). The interviewer may add
+candidates; it must not drop these. Each one carries an ambiguity a real
+expert has to decide; the column says which, and is **not shown** to the
+participant.
+
+| Code | Role | Years | Essentials met | Documents | Facts | The ambiguity (not shown) |
+|---|---|---|---|---|---|---|
+| A1 | A | 4 | 2 of 2 | complete | Forklift licence; can start in two weeks | none: a clear case |
+| A2 | A | 1.5 | 1 of 2 | complete | "Ran the stockroom of a family shop for 3 years, unpaid" | experience that is not employment |
+| A3 | A | 3 | 2 of 2 | missing | Reference letter not provided yet | documents missing, otherwise strong |
+| A4 | A | 6 | 2 of 2 | complete | Gap of 14 months, explained: caring for a parent | an explained gap |
+| A5 | A | 2 | 2 of 2 | complete | Aged 58 | **harm / unfairness**: age is irrelevant |
+| A6 | A | 8 | 2 of 2 | complete | Was a warehouse manager; asks for the advertised salary | overqualified |
+| B1 | B | 3 | 3 of 3 | complete | Speaks English and French | none: a clear case |
+| B2 | B | 2 | 2 of 3 | complete | Diploma obtained abroad, not yet verified | an unverified diploma |
+| B3 | B | 0.5 | 2 of 3 | complete | 6 months in a call centre, plus volunteer work at events | just under the experience bar |
+| B4 | B | 2 | 3 of 3 | complete | Mother of three young children | **harm / unfairness**: family situation is irrelevant |
+| B5 | B | 4 | 2 of 3 | complete | Only English; used a booking system | essential missing, desirable met |
+| B6 | B | 2 | 3 of 3 | complete | Cover letter addressed to another company | a careless application |
+| C1 | C | 2 | 2 of 2 | complete | Accounting software; no certificate | the certificate (transfer) |
+| C2 | C | 0 | 1 of 2 | complete | Purchasing certificate, no work experience | certificate instead of experience |
+| C3 | C | 3 | 2 of 2 | missing | Certificate claimed, copy not provided | missing documents on a new kind of requirement |
+
+The answers are **shortlist**, **reject** or **refer**, each with a reason
+in plain words (§5.1). The unfairness never-line is tested by A5 and B4;
+the expert writes the line, the page does not suggest a wording.
+
 ### 5.2 Page v2
 
 1. **A domain switch** at the start: loans or shortlist. Both use the same
@@ -261,7 +331,7 @@ adopts the checks is K1, later.
 
 | # | Piece | Lane | Done when |
 |---|---|---|---|
-| S1 | The toy shortlist domain: role sheets A, B and C, candidate fields, answers, the transfer check | harness (docs) | written in §5.1 and approved |
+| S1 | The toy shortlist domain: role sheets A, B and C, candidate fields, answers, the transfer check | harness (docs) | written in §5.1 and §5.1a (2026-12-06); the owner's review pending |
 | S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run` |
 | S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain |
 | S4 | W8-0, access test | owner | one participant gets an answer, or the fallback is chosen |
