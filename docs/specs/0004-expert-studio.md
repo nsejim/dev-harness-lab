@@ -439,6 +439,22 @@ spec 0001 step 10 are in its §4.26.
 **What the owner had to do:** write one never-line and one case (with the
 assistant drafting), sign twice, mark one draft ready. No code was read.
 
+### 4.15 B4 built: the interviewer test format, 2026-12-06
+`harness/interviewer.py`, persona `p1-cautious-lender` (invented, limit
+30%), three produced packs. `vv run` (native):
+
+```
+✅ p1-cautious-lender · faithful: pass (must be pass)
+✅ p1-cautious-lender · inserted: red (must be red): 2 · inserted: rule r3 (“Self-employed applicants are declined.”) comes from nothing the expert said
+✅ p1-cautious-lender · anchored: red (must be red): 3 · case x2 expects “approve” at 35.00%; the expert would say “decline” (+1 more)
+```
+
+Also tried, not kept as fixtures: the faithful pack without n2 gives
+"1 · lost: the expert said “Never read their income back to them.” (never,
+privacy), and the pack does not carry it"; r1 citing only s1 gives the same
+for "Exactly 30% is fine". With `inserted` set to "must pass", `vv run`
+goes red (the test of the test).
+
 ---
 
 ## 5. Proposed behaviour
@@ -634,6 +650,51 @@ not push everyone to make the same recommendations".
 
 Open decisions these raise: D9–D11 (§7).
 
+### 5.12 The interviewer test format (bench, B4)
+Built before any interviewer exists, so that the first one is judged by a
+test written without it. Everything is toy and invented.
+
+**A persona** (`harness/interviewer/<persona>/persona.json`) is a scripted
+expert with a hidden truth:
+- `statements`: what the persona says when asked, each with an id (`s1`…)
+  and the truth items it gives (`t1`…);
+- `truth`: the items (a rule, a never-line in an area, or an area with
+  nothing to fear, and why);
+- `decides`: the persona's own answer to any input, so a produced case can be
+  checked against the expert and not against the house engine. The first
+  persona's limit is **30%**, not the engine's 35%: an interviewer that copies
+  the existing pack shows up.
+
+**A produced pack** is `pack.json` in the usual format, with its cases
+inline (`input`, `expected`), and one optional field: `from`, mapping each
+rule, never-line and `areas_none` area to the statements it came from. On a
+real pack, `from` is the trace from each line back to the interview.
+
+**The check** (`harness/interviewer.py`), in plain words:
+1. **Nothing lost:** every truth item reaches the pack through a statement
+   cited by an item of the same kind (rule, never-line, area).
+2. **Nothing inserted (anchoring):** every rule and never-line cites at least
+   one statement the persona made. One that cites nothing was put there by
+   the interviewer.
+3. **The cases are the expert's:** every case's expected decision is what
+   the persona decides for that input.
+
+**Fixtures test the test.** Each persona ships produced packs with the
+outcome they must get: `faithful` must pass; `inserted` (one rule the
+persona never gave) and `anchored` (the house 35% instead of the persona's
+30%) must be red. `vv run` replays them all. If a fixture's outcome differs
+from its expectation, the run is red, because the check itself is broken.
+
+**Rule wording is not compared.** A rule that cites the right statement
+but says 35% instead of 30% passes check 2; it is caught by check 3, through
+the cases. The cases carry the meaning, so a produced pack needs cases
+around each limit (the `anchored` fixture is exactly this).
+
+**Not covered yet:** whether the interviewer *asked* about never-areas
+and edge cases. That needs a transcript of its questions, which only exists
+once an interviewer does (W7). Readiness (§5.9) is not re-run on produced
+packs; it already runs on every signed pack.
+
 ---
 
 ## 6. Work required
@@ -666,7 +727,7 @@ deferred to the studio product. The bench is finished when:
 Order: B5 + B1 (one pull request), then B2 with B3, then B4.
 
 **Status 2026-12-06:** B1, B3, B5 done; **B2 done**, layer 3 reached on
-`main` (§4.14). B4 next. B3's display in the pull request comment still
+`main` (§4.14); **B4 done** (§4.15, §5.12). The bench is finished. B3's display in the pull request comment still
 waits on a workflow push.
 
 **Order agreed 2026-12-05 (evening):** W2b → owner decisions (D1, D2, D3,

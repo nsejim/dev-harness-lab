@@ -16,6 +16,9 @@
                            and that every answer-key change is signed (spec 0004)
     vv sign --pack P --by NAME [--accepted] FILE...
                            record FILE... as signed in studio/P/signoff.json
+    vv interview --persona DIR --pack FILE
+                           check a pack an interviewer produced from a scripted
+                           persona (spec 0004 §5.12); vv run replays the fixtures
 """
 
 import argparse
@@ -28,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.affordability import decide  # noqa: E402
-from harness import contract, lanes, pack, site  # noqa: E402
+from harness import contract, interviewer, lanes, pack, site  # noqa: E402
 from harness.schema import validate  # noqa: E402
 from skills.explainer.explainer import explain  # noqa: E402
 
@@ -152,7 +155,8 @@ def run(case_id=None):
             f"✔ {r['case']} now passes: the expert can mark it active (studio pull request, sign again)")
     loop_done = not waits
     pack_ok, pack_lines = pack.check() if case_id is None else (True, ["pack: not checked for one case"])
-    ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok
+    iv_ok, iv_lines = interviewer.replay() if case_id is None else (True, [])
+    ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok and iv_ok
 
     summary = {
         "ok": ok,
@@ -166,6 +170,8 @@ def run(case_id=None):
         "loop": loop_lines,
         "pack_ok": pack_ok,
         "pack": pack_lines,
+        "interviewer_ok": iv_ok,
+        "interviewer": iv_lines,
         "contract": [{"check": n, "ok": o, "detail": d} for n, o, d in api_checks],
         "rows": rows,
     }
@@ -189,6 +195,8 @@ def run(case_id=None):
     if case_id is None:
         lines += ["", "The loop (layer 3: an AI skill passes the whole signed pack):", ""] + \
                  [f"    {l}" for l in (loop_lines or ["✅ nothing waits for a builder"])]
+        lines += ["", "Interviewer tests (spec 0004 §5.12: a faithful pack passes, a pack that "
+                  "loses, inserts or anchors is red):", ""] + [f"    {l}" for l in iv_lines]
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
@@ -281,6 +289,9 @@ def main(argv=None):
     mp = sub.add_parser("mocks")
     mp.add_argument("--cases", required=True)
     mp.add_argument("--decisions", required=True)
+    ip = sub.add_parser("interview")
+    ip.add_argument("--persona", required=True)
+    ip.add_argument("--pack", required=True)
     a = p.parse_args(argv)
     if a.cmd == "run":
         return run(a.case)
@@ -301,6 +312,8 @@ def main(argv=None):
         return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen")
     if a.cmd == "pack":
         return pack.main()
+    if a.cmd == "interview":
+        return interviewer.main(a.persona, a.pack)
     if a.cmd == "mocks":
         from harness import mocks
         return mocks.main(a.cases, a.decisions)

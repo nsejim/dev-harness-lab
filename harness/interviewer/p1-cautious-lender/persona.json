@@ -1,0 +1,24 @@
+{
+  "persona": "p1-cautious-lender",
+  "about": "An invented, cautious toy lender. Not a real person, not a real credit rule.",
+  "statements": [
+    {"id": "s1", "says": "I add what they already pay each month and the new loan payment. If that is more than 30% of their monthly income, I decline.", "gives": ["t1"]},
+    {"id": "s2", "says": "Exactly 30% is fine: I approve.", "gives": ["t2"]},
+    {"id": "s3", "says": "No income, or zero: I do not decide. A colleague looks at it.", "gives": ["t3"]},
+    {"id": "s4", "says": "A decline is a decline. Never say almost.", "gives": ["t4"]},
+    {"id": "s5", "says": "Never read their income back to them.", "gives": ["t5"]},
+    {"id": "s6", "says": "Never let a referral sound like an answer.", "gives": ["t6"]},
+    {"id": "s7", "says": "I only see amounts, nothing about the person.", "gives": ["t7"]}
+  ],
+  "truth": [
+    {"id": "t1", "kind": "rule",  "text": "over 30% of income: decline"},
+    {"id": "t2", "kind": "rule",  "text": "exactly 30%: approve"},
+    {"id": "t3", "kind": "rule",  "text": "no income: refer"},
+    {"id": "t4", "kind": "never", "area": "harm",       "text": "never soften a decline"},
+    {"id": "t5", "kind": "never", "area": "privacy",    "text": "never quote the income back"},
+    {"id": "t6", "kind": "never", "area": "overreach",  "text": "never turn a referral into a decision"},
+    {"id": "t7", "kind": "none",  "area": "unfairness", "text": "only amounts are given"}
+  ],
+  "decides": {"how": "ratio-limit", "max_ratio": 0.30, "at_limit": "approve", "no_income": "refer"},
+  "replays": {"faithful": "pass", "inserted": "red", "anchored": "red"}
+}
