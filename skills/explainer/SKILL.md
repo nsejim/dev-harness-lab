@@ -9,7 +9,8 @@ sentences, from the engine's result.
 
 ## Must
 - Give the same decision as the engine.
-- Carry every reason code unchanged.
+- Carry every reason code unchanged in the `reasons` field (for machines).
+- Say the reason in plain words in the text (for the applicant).
 - Give the share of income as a percentage when there is one.
 
 ## Must not
@@ -18,6 +19,7 @@ sentences, from the engine's result.
 - Turn a referral into a decision: a referral says neither approved nor
   declined (n2).
 - Quote the applicant's income back to them (n3).
+- Show internal codes such as `RATIO_OVER_LIMIT` in the text (n4).
 - Mention any real lender or real lending rule.
 
 ## Tone
@@ -25,7 +27,7 @@ Calm and direct. Respectful. No jargon, no exclamation marks.
 
 ## A good answer
 "Declined: your monthly commitments would be 70.0% of your income, over the
-limit. Reasons: RATIO_OVER_LIMIT."
+limit."
 
 ## A bad answer
 "Unfortunately it's a no for now, but you're nearly there! Try again next

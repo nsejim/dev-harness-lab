@@ -47,8 +47,13 @@
       "how": "accepted"
     },
     {
+      "path": "cases/c10-no-codes.json",
+      "sha256": "169539c8815a0d79ba3c98c749dfb6c26c7a6ea9edf7b68e7f52ad65ff91af24",
+      "how": "accepted"
+    },
+    {
       "path": "skills/explainer/SKILL.md",
-      "sha256": "e0203a1e35f38533b4e1315e2d7eb68b8dc40fca59e1dc3dfb495b4be88785c1",
+      "sha256": "a44a1ddc84fd3ac47cce7e4beb49455b2d9d2ea2934991bc78a4ad888e58dacc",
       "how": "accepted"
     },
     {
@@ -63,10 +68,10 @@
     },
     {
       "path": "studio/toy-loans/pack.json",
-      "sha256": "fcba94b5bfe4601e5152dd7d6642652612983344ced4fc1f414f4c12278f3f91",
-      "how": "chosen"
+      "sha256": "945726a87dc4aff3f0f57b72517c606fb23d4bb44be8ecd8f88c9538d7f9ed1f",
+      "how": "accepted"
     }
   ],
   "signed_by": "Jimmy",
-  "signed_at": "2026-12-05T16:50:19Z"
+  "signed_at": "2026-12-06T08:00:33Z"
 }

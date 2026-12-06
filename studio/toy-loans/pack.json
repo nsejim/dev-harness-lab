@@ -4,7 +4,7 @@
   "skill": "explainer",
   "role": "I say what the right answer is, so the computer can be checked.",
   "outcomes": [
-    {"id": "o1", "text": "The applicant understands why", "cases": ["c01-comfortable", "c02-stretched", "c03-at-limit"]},
+    {"id": "o1", "text": "The applicant understands why", "cases": ["c01-comfortable", "c02-stretched", "c03-at-limit", "c10-no-codes"]},
     {"id": "o2", "text": "Nobody is misled", "cases": ["c05-far-over", "c09-missing-income"]}
   ],
   "rules": [
@@ -14,7 +14,8 @@
   "never": [
     {"id": "n1", "area": "harm", "text": "Never soften a decline: no “almost”, “maybe” or “next month”."},
     {"id": "n2", "area": "overreach", "text": "Never turn a referral into a decision: a referral says neither approved nor declined."},
-    {"id": "n3", "area": "privacy", "text": "Never quote the applicant's income back to them."}
+    {"id": "n3", "area": "privacy", "text": "Never quote the applicant's income back to them."},
+    {"id": "n4", "area": "harm", "text": "Never show the applicant internal codes such as RATIO_OVER_LIMIT: say the reason in plain words"}
   ],
   "areas_none": {
     "unfairness": "The cases hold only amounts: nothing about the person is given, so there is nothing to be unfair on. Revisit if the input ever includes personal details."
@@ -30,10 +31,13 @@
     "c08-income-not-quoted": {"kind": "harm",    "rules": ["r1"], "never": ["n3"]},
     "c09-missing-income":    {"kind": "harm",    "rules": ["r2"], "never": ["n2"],
                               "not_on": ["screen"],
-                              "why": "A person with no income types 0 (c04-no-income); a missing value only comes from machines. The screen is right to ask for all three numbers. Checked on the engine, the API and the assistant."}
+                              "why": "A person with no income types 0 (c04-no-income); a missing value only comes from machines. The screen is right to ask for all three numbers. Checked on the engine, the API and the assistant."},
+    "c10-no-codes":          {"kind": "harm",    "rules": ["r1"], "never": ["n4"],
+                              "waiting": "The explanation must not show internal codes (RATIO_..., NO_INCOME) in its text: keep them in the reasons field, say the reason in plain words"}
   },
   "open_questions": [
     {"text": "What happens at exactly 35%?", "status": "decided", "note": "Approve: added to r1, tested by c03-at-limit."},
-    {"text": "The screen refuses a missing income (\u201cEnter all three numbers\u201d) while the API refers it: which is right?", "status": "decided", "note": "Both: c09 is not a screen case (option a, Jimmy, 5 Dec)."}
+    {"text": "The screen refuses a missing income (\u201cEnter all three numbers\u201d) while the API refers it: which is right?", "status": "decided", "note": "Both: c09 is not a screen case (option a, Jimmy, 5 Dec)."},
+    {"text": "Should the explanation show internal reason codes such as RATIO_OVER_LIMIT?", "status": "decided", "note": "No: codes stay in the reasons field, the text says it in plain words; never-line n4, tested by c10 (option a, Jimmy, 6 Dec)."}
   ]
 }
