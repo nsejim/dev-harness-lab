@@ -744,6 +744,14 @@ but says 35% instead of 30% passes check 2; it is caught by check 3, through
 the cases. The cases carry the meaning, so a produced pack needs cases
 around each limit (the `anchored` fixture is exactly this).
 
+**Extended 2026-12-06 by spec 0005 (S2).** `decides` may be a `table`:
+the persona's answer for each candidate of a fixed pool; a case for a
+candidate the persona never judged is red (its answer came from the
+interviewer). A truth item may be of kind `role` (something said about one
+role only), carried in the produced pack's `role_sheets`; a fourth check
+turns red when a rule comes only from such statements. The persona is
+`harness/interviewer/p2-shortlist-method/`.
+
 **Not covered yet:** whether the interviewer *asked* about never-areas
 and edge cases. That needs a transcript of its questions, which only exists
 once an interviewer does (W7). Readiness (§5.9) is not re-run on produced

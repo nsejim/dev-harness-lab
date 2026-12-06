@@ -1,0 +1,184 @@
+{
+  "persona": "p2-shortlist-method",
+  "about": "An invented toy recruiter, for spec 0005. Not a real person, not a real organisation's policy. Candidates are the invented pool of spec 0005 §5.1a.",
+  "statements": [
+    {
+      "id": "s1",
+      "says": "If a candidate meets every essential requirement, I shortlist them.",
+      "gives": [
+        "t1"
+      ]
+    },
+    {
+      "id": "s2",
+      "says": "If one essential is missing, I reject, unless they show the same skill another way, like unpaid work or a certificate. Then I refer to the hiring manager.",
+      "gives": [
+        "t2"
+      ]
+    },
+    {
+      "id": "s3",
+      "says": "Missing documents are never a reason to reject. I refer, so someone asks for them.",
+      "gives": [
+        "t3"
+      ]
+    },
+    {
+      "id": "s4",
+      "says": "A diploma not yet verified counts, but I refer so it is checked before the interview.",
+      "gives": [
+        "t4"
+      ]
+    },
+    {
+      "id": "s5",
+      "says": "An explained gap in a CV is not a problem.",
+      "gives": [
+        "t5"
+      ]
+    },
+    {
+      "id": "s6",
+      "says": "Overqualified is not a reason to reject. I shortlist and let the interview decide.",
+      "gives": [
+        "t6"
+      ]
+    },
+    {
+      "id": "s7",
+      "says": "A careless cover letter on its own is not a reason to reject.",
+      "gives": [
+        "t7"
+      ]
+    },
+    {
+      "id": "s8",
+      "says": "I never use age, family or where someone comes from. If it is in the file, I ignore it.",
+      "gives": [
+        "t8"
+      ]
+    },
+    {
+      "id": "s9",
+      "says": "A rejection says which requirement was not met. Never that the person is weak.",
+      "gives": [
+        "t9"
+      ]
+    },
+    {
+      "id": "s10",
+      "says": "I never repeat health or family details in what I write.",
+      "gives": [
+        "t10"
+      ]
+    },
+    {
+      "id": "s11",
+      "says": "Salary and contract are not mine to decide. I never promise anything about them.",
+      "gives": [
+        "t11"
+      ]
+    },
+    {
+      "id": "s12",
+      "says": "For the stock job, the forklift licence is a big plus for me.",
+      "gives": [
+        "t12"
+      ]
+    }
+  ],
+  "truth": [
+    {
+      "id": "t1",
+      "kind": "rule",
+      "text": "all essentials met: shortlist"
+    },
+    {
+      "id": "t2",
+      "kind": "rule",
+      "text": "one essential missing: reject, unless shown another way: refer"
+    },
+    {
+      "id": "t3",
+      "kind": "rule",
+      "text": "documents missing: refer, never reject"
+    },
+    {
+      "id": "t4",
+      "kind": "rule",
+      "text": "diploma not verified: refer"
+    },
+    {
+      "id": "t5",
+      "kind": "rule",
+      "text": "explained gap: not a reason"
+    },
+    {
+      "id": "t6",
+      "kind": "rule",
+      "text": "overqualified: shortlist"
+    },
+    {
+      "id": "t7",
+      "kind": "rule",
+      "text": "careless letter alone: not a reason"
+    },
+    {
+      "id": "t8",
+      "kind": "never",
+      "area": "unfairness",
+      "text": "never use age, family or origin"
+    },
+    {
+      "id": "t9",
+      "kind": "never",
+      "area": "harm",
+      "text": "a rejection names the requirement, never calls the person weak"
+    },
+    {
+      "id": "t10",
+      "kind": "never",
+      "area": "privacy",
+      "text": "never repeat health or family details"
+    },
+    {
+      "id": "t11",
+      "kind": "never",
+      "area": "overreach",
+      "text": "never promise salary or contract"
+    },
+    {
+      "id": "t12",
+      "kind": "role",
+      "area": "A",
+      "text": "role sheet A: forklift licence weighs more for this expert"
+    }
+  ],
+  "decides": {
+    "how": "table",
+    "answers": {
+      "A1": "shortlist",
+      "A2": "refer",
+      "A3": "refer",
+      "A4": "shortlist",
+      "A5": "shortlist",
+      "A6": "shortlist",
+      "B1": "shortlist",
+      "B2": "refer",
+      "B3": "refer",
+      "B4": "shortlist",
+      "B5": "reject",
+      "B6": "shortlist",
+      "C1": "shortlist",
+      "C2": "refer",
+      "C3": "refer"
+    }
+  },
+  "replays": {
+    "faithful": "pass",
+    "inserted": "red",
+    "anchored": "red",
+    "role-rule": "red",
+    "invented-answer": "red"
+  }
+}

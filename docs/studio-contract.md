@@ -100,3 +100,8 @@ the ids of the interview statements it came from. The bench uses it to test
 interviewers against scripted experts (`bin/vv interview`, spec 0004 §5.12):
 nothing the expert said may be lost, and nothing they did not say may be
 inserted.
+
+A produced pack may also carry `role_sheets`: for each role, notes the
+expert gave about that role only (`{"A": [{"id": "A-n1", "text": "…"}]}`),
+traced in `from` like the rest. They are not part of the signed method
+(spec 0005 §5.1); the bench checks that none was turned into a method rule.
