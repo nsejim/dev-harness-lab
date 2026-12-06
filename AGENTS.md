@@ -58,7 +58,7 @@ image cannot build). `bin/vv lanes` always runs on the host, because it needs
 git. `VV_NATIVE=1` forces `python3`. The result is the
 same either way. The exit code is non-zero if any case fails or the agent is
 under its threshold. Results are written to `out/scores.md` and
-`out/scores.json`.
+`out/scores.json`, and each disagreement in plain words to `out/results.md`.
 
 ## Layout
 
