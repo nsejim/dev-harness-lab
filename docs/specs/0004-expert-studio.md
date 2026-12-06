@@ -409,6 +409,36 @@ with `c10-no-codes` waiting and `c02-stretched` deliberately wrong (expected
 On `main` (nothing wrong): "The AI and your answer key agree on every case.
 Nothing to decide."
 
+### 4.14 B2: the loop once by hand, layer 3 reached, 2026-12-06
+The owner, as expert, added the requirement; two builders built it; the
+owner chose one; the owner signed the case active. Every step was a pull
+request, and each one merged itself on green.
+
+```
+#31 studio/toy-loans-no-codes    n4 + c10-no-codes (waiting), SKILL.md   merged 08:01:23Z
+#32 claude/explainer-no-codes    Claude Code build, draft   +2/-1       closed 08:19:02Z (not chosen)
+#33 codex/explainer-no-codes     Codex build, draft         +0/-1       marked ready by the owner, merged 08:18:40Z
+#34 studio/toy-loans-c10-active  c10 active, pack.json re-signed        merged 12:49:48Z
+```
+
+On `main` after #34 (native run, 0.6 s): pack ready, 10 cases (3 typical,
+3 edge, 4 harm), everything green, **"✅ nothing waits for a builder"**.
+The owner signed `pack.json` as **chosen** (12:48:58Z): the pack now has 1
+of 14 items chosen, 13 accepted, and `vv pack` still warns about it.
+
+**The two builders.** Both read the waiting text and the signed `SKILL.md`,
+stayed in the logic lane, and produced the same behaviour: the line that
+appended `Reasons: <codes>` to the text removed, `reasons` untouched.
+Codex's diff was smaller (one line deleted); Claude Code also left a
+comment tracing the change to n4 and warned that the UI repository's mocks
+would need a rebake (they did: UI #9, merged 08:20:06Z). Codex ran the
+suite in Docker (21.5 s, its own figure); Claude Code's run is recorded in
+#32. Both drafts were checked green before the owner chose. Details for
+spec 0001 step 10 are in its §4.26.
+
+**What the owner had to do:** write one never-line and one case (with the
+assistant drafting), sign twice, mark one draft ready. No code was read.
+
 ---
 
 ## 5. Proposed behaviour
@@ -570,6 +600,40 @@ Considered and not chosen: stacking the builder's pull request on the
 studio branch, or a combined lane. Both weaken the lane check, which is the
 point of the bench.
 
+### 5.11 Product principles (agreed with the owner, 2026-12-06)
+For the studio product, not the bench. Discussed with the owner after B2;
+the owner's words: experts "keep a freedom of signing their own packs within
+the operating limits given that at the end of the day they have to sign and
+defend their decisions", and "the goal is mainly to speed up processing and
+not push everyone to make the same recommendations".
+
+1. **Three zones.** A fixed rule with clean input is code (the ratio): no
+   freedom. A fixed rule with messy input (reading a payslip) is AI checked
+   against known answers: no freedom. Judgment is AI applying the expert's
+   signed pack: freedom within limits. The limits themselves (`max_ratio`)
+   are choices, owned and signed by the organisation.
+2. **Two layers of pack.** The organisation signs the limits (hard limits,
+   never-lines, harm and fairness cases). Each expert signs their own pack
+   inside them. An expert's pack must pass the organisation's; it may be
+   stricter, never looser. Each decision records the expert, their pack
+   version and the organisation's pack version.
+3. **Speed, not sameness.** The studio speeds up each expert's own judgment;
+   it does not make experts agree. Experts may differ and both be right.
+   Defensible means: the reasons written when decided, cases that show them,
+   and whether each item was chosen or accepted.
+4. **Two failure modes, one signal.** Rubber-stamping (a pack mostly
+   *accepted*) and constant refusal (a pack that does not fit the expert).
+   Watch the override rate per expert.
+5. **The override loop.** An override with a short reason becomes a draft
+   case or rule for that expert's pack, which they sign or reject. A
+   standard pack is a starting point to fork, never imposed.
+6. **Packs as data.** In the product, signed versions are immutable records
+   with a content hash, signatures are records, and "derived from" links
+   connect forks. Builders' code stays in git. Git is the bench's way of
+   giving the same properties (hash-bound sign-off, history, lanes).
+
+Open decisions these raise: D9–D11 (§7).
+
 ---
 
 ## 6. Work required
@@ -601,6 +665,10 @@ deferred to the studio product. The bench is finished when:
 
 Order: B5 + B1 (one pull request), then B2 with B3, then B4.
 
+**Status 2026-12-06:** B1, B3, B5 done; **B2 done**, layer 3 reached on
+`main` (§4.14). B4 next. B3's display in the pull request comment still
+waits on a workflow push.
+
 **Order agreed 2026-12-05 (evening):** W2b → owner decisions (D1, D2, D3,
 D6, GitHub Pro) → W3 → the assistant without screens, run against scripted
 experts (W5's interviewer and W7) → W4 screens → W5 submission and W6
@@ -624,6 +692,9 @@ onwards move to the studio's private repository (§7.1).
 | D5 | Who plays the expert in W8 | (a) you; (b) a non-technical person you know, on the toy domain | **(b)**: the measurement exists to find where a non-technical person gets stuck. You can run W4–W7 rehearsals as (a) |
 | D6 | Who signed: identity | (a) a sign-in (Lovable Cloud auth); (b) a typed name | (a): a sign-off is only as good as the identity behind it |
 | D7 | Adopt 0003 D3 now (the answer key leaves the builders' lane) | yes / later | **yes**: the studio is its natural door, and W1 needs it |
+| D9 | Who signs an organisation's pack (§5.11) | a named person / a role | **a role**, so the pack survives people leaving |
+| D10 | Are differences between experts visible to the policy owner | always / on request / never | **always**: freedom without visibility is hard to defend in an audit, and fairness needs it |
+| D11 | May an expert's pack be stricter than the organisation's limits | yes / no | **yes**: only loosening is blocked |
 | D8 | Order against 0002 and 0003 | (a) 0004 first; (b) 0003 W1–W4 first | **(a)**, with 0003 W6 (recommender) built as the studio's first target |
 
 ### 7.1 Answers, 2026-12-05
@@ -643,6 +714,8 @@ onwards move to the studio's private repository (§7.1).
 | B-d | B4 now, kept small, before any assistant exists | adopted unopposed ("go") |
 | — | The harness lane is not exempt from the sign-off check | confirmed unopposed ("go" to keeping it) |
 | B2 (§4.12, finding 2) | **(a)**: reason codes stay in the `reasons` field; the text says it in plain words; "never show internal codes" becomes a signed never-line | owner chose (a) of two, 2026-12-06 |
+| B2 build | Codex's #33 ships; Claude Code's #32 closed | owner chose, by marking #33 ready, 2026-12-06 |
+| Principles | §5.11: per-expert packs within signed organisation limits; speed, not sameness | owner stated the idea; the wording was drafted with the assistant and agreed ("we are completely aligned"), 2026-12-06 |
 
 D1–D6 and D8 are still open, and deferred with the product. D2 now concerns
 the private repository.

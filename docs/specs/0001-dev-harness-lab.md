@@ -906,6 +906,30 @@ re-measured here.
 "vv: Docker did not answer in 10s", then green on `python3`, 10.8 s in all;
 with `VV_DOCKER=1` (CI) the same situation exits 1, as before.
 
+### 4.26 Step 10: the same change by Claude Code and Codex, 2026-12-06
+The task came from the signed pack, not from a prompt written for either
+tool: `c10-no-codes` waiting, with never-line n4 (spec 0004 §4.14).
+
+| | Claude Code (#32) | Codex (#33) |
+|---|---|---|
+| Branch | `claude/explainer-no-codes` | `codex/explainer-no-codes` |
+| Opened | 08:04:05Z, draft | 08:11:12Z, draft |
+| Diff | 1 file, +2/-1 (the line removed, a comment citing n4) | 1 file, +0/-1 |
+| Checks it ran | `bin/vv run`, `bin/vv lanes` | `bin/vv run` in Docker (21.473 s, its figure), `bin/vv lanes`, `git diff --check` |
+| `harness` on the PR | green | green |
+| Extra | warned that the UI mocks would go stale | — |
+| Outcome | closed, not chosen | marked ready by the owner, merged 08:18:40Z |
+
+Both pull requests are authored `nsejim`: the tools pushed with the owner's
+GitHub account, so authorship does not tell the tools apart; the branch
+prefix and the description do. Behaviour was identical; the harness could
+not tell them apart either, which is the point.
+
+**Not verified:** whether Codex read `AGENTS.md` unprompted (the owner's
+prompt to Codex is not recorded here), and Claude Code *on the web*: this
+Claude build ran locally. Step 10 as written ("via Claude web and Codex")
+is therefore done for the local tool only.
+
 ### 4.5 Not verified
 
 These are open questions. Several of them are the lab's own measurements:
@@ -1070,7 +1094,7 @@ the fine-grained token and stores it as a secret.
 | 7 | Lovable UI | Screen works with mock data and with `VITE_API_URL` locally (Docker) |
 | 8 | UI checks | Field rename in Lovable → its pull request blocked. **Done 2026-12-04** (§4.21–4.23): blocked, then green and merged with no click once fixed |
 | 9 | Combine + publish | UI + `/vv` on Pages after a merge in either repo; `demo-v1` frozen |
-| 10 | Second author | Same skill change via Claude web and Codex; results compared |
+| 10 | Second author | Same skill change via Claude web and Codex; results compared. **Done 2026-12-06 with local Claude Code** (§4.26); Claude on the web not repeated |
 
 ---
 
