@@ -49,6 +49,7 @@ The map lives in `harness/lanes.json`.
 bin/vv run --case <id>   # one case, seconds
 bin/vv run               # all cases: engine + agent evaluation + API contract
 bin/vv sign --pack P --by NAME FILE...   # sign answer-key files (studio/P/signoff.json)
+bin/vv interview --persona DIR --pack FILE   # test an interviewer's pack against a scripted expert
 bin/vv serve             # the engine API on http://localhost:8000 (VV_PORT to change)
 ```
 

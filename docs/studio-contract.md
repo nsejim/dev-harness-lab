@@ -92,3 +92,11 @@ is green: `vv run` prints `✅ nothing waits for a builder`.
 | the pull request's `harness` check | green or red, with the reason in plain words |
 | `out/scores.json`, `out/scores.md` | per case: expected, got, the gap; harm and waiting counts; the pack's readiness lines; the loop lines |
 | the published `/vv` page | the same, for `main` |
+
+## Tracing a pack back to the interview (optional)
+
+A pack may carry `from`: for each rule, never-line and `areas_none` area,
+the ids of the interview statements it came from. The bench uses it to test
+interviewers against scripted experts (`bin/vv interview`, spec 0004 §5.12):
+nothing the expert said may be lost, and nothing they did not say may be
+inserted.
