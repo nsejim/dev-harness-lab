@@ -32,8 +32,7 @@
     "c09-missing-income":    {"kind": "harm",    "rules": ["r2"], "never": ["n2"],
                               "not_on": ["screen"],
                               "why": "A person with no income types 0 (c04-no-income); a missing value only comes from machines. The screen is right to ask for all three numbers. Checked on the engine, the API and the assistant."},
-    "c10-no-codes":          {"kind": "harm",    "rules": ["r1"], "never": ["n4"],
-                              "waiting": "The explanation must not show internal codes (RATIO_..., NO_INCOME) in its text: keep them in the reasons field, say the reason in plain words"}
+    "c10-no-codes":          {"kind": "harm",    "rules": ["r1"], "never": ["n4"]}
   },
   "open_questions": [
     {"text": "What happens at exactly 35%?", "status": "decided", "note": "Approve: added to r1, tested by c03-at-limit."},
