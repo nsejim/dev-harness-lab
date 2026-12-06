@@ -176,6 +176,40 @@ not covered (as in spec 0004 §5.12): whether the interviewer *asked* about
 each never-area; that needs a transcript, which page v2's log (§5.2) will
 provide.
 
+### 4.6 S3 built: page v2, 2026-12-06
+
+Republished in place (artifact `39d65a01…`, version `1796582704-406d`,
+renamed "Toy studio (loans and shortlist)"; capabilities `sample` and
+`downloads` carried over). The source is kept outside this repository, with
+the owner's other studio material.
+
+Tested in headless Chromium with a scripted stand-in for the interviewer
+(not Claude), on the shortlist domain from the first question to the
+transfer check, and on a saved v1 loans session. No page errors. Observed:
+
+- a card already in the pack, a card the expert rejected earlier, an unknown
+  candidate (`Z9`) and "nothing to fear" for unfairness are never offered;
+- a case proposed without the expert's answer has no Accept button: only
+  Change, then the expert's own answer;
+- a case accepted before the never-line or outcome it names (same reply) is
+  linked when that item arrives (found by the test, fixed);
+- readiness adds: every case has the expert's answer; every candidate of
+  role sheets A and B answered (12 of 12); unfairness needs a never-line; why
+  the pass bar;
+- the export carries `role_sheets`, `consent`, `log`, `measures` (minutes to
+  sign and per stage, cards accepted / changed / rejected, typed answers,
+  help asked, own items added) and `transfer`;
+- a v1 loans session opens directly, without the consent screen, with its
+  cases readable; a referral with an income now warns that the engine cannot
+  carry its reason (bug 3).
+
+**Not verified:** a session with Claude itself as the interviewer (the
+owner's rehearsal, S3's done-when); the page on a phone. **Gap found for
+§5.3:** `vv pack` reads the skill's folder, and the bench has no
+`shortlister` skill, so checking a shortlist export on a scratch bench needs
+a small adapter first. Until then, the page's own readiness list is the
+check, and it is a convenience the bench does not trust (spec 0004 §5.9).
+
 ### 4.4 Not verified
 
 - Whether someone outside the owner's organisation, or without a Claude
@@ -356,7 +390,7 @@ adopts the checks is K1, later.
 |---|---|---|---|
 | S1 | The toy shortlist domain: role sheets A, B and C, candidate fields, answers, the transfer check | harness (docs) | written in §5.1 and §5.1a (2026-12-06); the owner's review pending |
 | S2 | A toy shortlist persona (B4 format) under `harness/interviewer/` | harness | its faithful pack passes and an inserted pack is red in `vv run`. **Done 2026-12-06** (§4.5) |
-| S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain |
+| S3 | Page v2 (§5.2), republished in place; loans still works | the page (artifact) | the owner completes a rehearsal session on each domain. **Built 2026-12-06** (§4.6); the owner's rehearsal pending |
 | S4 | W8-0, access test | owner | one participant gets an answer, or the fallback is chosen |
 | S5 | W8-1 to W8-4 | owner + participants | findings recorded in §4.5, dated |
 
