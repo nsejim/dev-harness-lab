@@ -5,7 +5,7 @@
     "pack": {"type": "string"},
     "kind": {"type": "string", "enum": ["expert", "organisation"]},
     "within": {"type": "string"},
-    "signer_role": {"type": "string"},
+    "signer_roles": {"type": "array", "items": {"type": "string"}},
     "domain": {"type": "string"},
     "skill": {"type": "string"},
     "role": {"type": "string"},

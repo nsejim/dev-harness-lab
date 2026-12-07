@@ -7,12 +7,15 @@ studio/<pack>/signoff.json, an item naming that path with the sha256 of the
 file as it stands at the head of the pull request ("deleted" for a removal).
 A sign-off for an older version of the file does not count.
 
-    vv sign --pack P --by NAME [--accepted] FILE...
-        record (or refresh) FILE... in studio/P/signoff.json
+    vv sign --pack P --by NAME [--role ROLE] [--accepted] FILE...
+        record (or refresh) FILE... in studio/P/signoff.json, or, with a
+        role, in studio/P/signoff.<role>.json: an organisation pack is signed
+        once per role it names (spec 0006 F3, F8)
 """
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,7 +36,7 @@ def digest(path: str) -> str:
 def load_signoffs():
     """Every studio/*/signoff.json at head: ({path: [sha256, ...]}, problems)."""
     signed, problems = {}, []
-    for f in sorted((ROOT / "studio").glob("*/signoff.json")):
+    for f in sorted((ROOT / "studio").glob("*/signoff*.json")):
         rel = f.relative_to(ROOT).as_posix()
         try:
             doc = json.loads(f.read_text())
@@ -49,6 +52,23 @@ def load_signoffs():
         for item in doc["items"]:
             signed.setdefault(item["path"], []).append(item["sha256"])
     return signed, problems
+
+
+def slug(role: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", role.lower()).strip("-")
+
+
+def by_role(pack_dir: Path):
+    """{role: sign-off} for the role sign-offs of one pack (signoff.<role>.json)."""
+    out = {}
+    for f in sorted(pack_dir.glob("signoff.*.json")):
+        try:
+            doc = json.loads(f.read_text())
+        except json.JSONDecodeError:
+            continue  # load_signoffs reports it
+        if isinstance(doc, dict) and doc.get("role"):
+            out[doc["role"]] = doc
+    return out
 
 
 def check(files, lane_map):
@@ -73,10 +93,12 @@ def check(files, lane_map):
     return problems, truth
 
 
-def sign(pack: str, by: str, files, how: str = "chosen") -> int:
-    """Write or refresh studio/<pack>/signoff.json for these files."""
-    path = ROOT / "studio" / pack / "signoff.json"
+def sign(pack: str, by: str, files, how: str = "chosen", role: str = None) -> int:
+    """Write or refresh studio/<pack>/signoff.json (signoff.<role>.json with a role)."""
+    path = ROOT / "studio" / pack / (f"signoff.{slug(role)}.json" if role else "signoff.json")
     doc = json.loads(path.read_text()) if path.exists() else {"pack": pack, "items": []}
+    if role:
+        doc["role"] = role
     doc["signed_by"] = by
     doc["signed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     items = {i["path"]: i for i in doc["items"]}
@@ -86,5 +108,6 @@ def sign(pack: str, by: str, files, how: str = "chosen") -> int:
     doc["items"] = [items[k] for k in sorted(items)]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, indent=2) + "\n")
-    print(f"sign: {len(files)} file(s) → {path.relative_to(ROOT)} (by {by}, {how})")
+    print(f"sign: {len(files)} file(s) → {path.relative_to(ROOT)} (by {by}"
+          + (f" as {role}" if role else "") + f", {how})")
     return 0

@@ -225,7 +225,34 @@ repository chosen on 2026-12-06 (0004 §7.1) has not been created.
   Nothing in `studio/` on main changed: the organisation pack is X3, signed
   by its role, not by the implementer.
 
-### 4.11 Not verified
+### 4.11 X3 built and signed, 2026-12-07
+
+- `signer_role` (X1) became `signer_roles`, a list: F8 needs two roles.
+- An organisation pack has its own readiness (`harness/pack.py`,
+  `org_readiness`): a role statement, at least two signer roles, a
+  `limits.json`, harm cases only (100%), a never-line or a reason for each
+  area, and every file signed **by each role** at its current version.
+- Role sign-offs: `vv sign --pack toy-org --role "policy owner" …` writes
+  `studio/toy-org/signoff.policy-owner.json`; one file per role. The sign-off
+  schema gains `role`.
+- When one person signed every role, the run says so: *"every role was
+  signed by the same person: the two-signer rule (spec 0006 F8) is in place
+  but protects nothing yet"*. That is the toy's case (§7.1).
+- Contradiction check: an expert case with the same situation as an
+  organisation case and another answer is red. An expert pack no longer has
+  to list its organisation's cases.
+- Drafted by Claude, to be signed by the owner: `studio/toy-org/` (pack,
+  35% limit) and two organisation cases, `o01-over-org-limit` (36% →
+  decline) and `o02-zero-income` (→ refer). Both pass on the engine and the
+  explainer today. `toy-loans` now sits `within: toy-org`.
+- Measured on a scratch copy, signed under a scratch name: all signed →
+  `vv run` exit 0 with the one-person warning; an added expert case at 36%
+  expecting approve → `vv pack` exit 1, *"case c11-contradicts expects
+  “approve” where the organisation's case o01-over-org-limit, in the same
+  situation, expects “decline”…"*; the risk officer's sign-off removed → red,
+  *"not signed by the risk officer"*.
+
+### 4.12 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
   commit and open pull requests (it is used today only to turn on
@@ -263,7 +290,7 @@ studio/toy-loans/settings.json  {"max_ratio": 0.30}      signed by the expert (o
 The same pack format, with two new fields, and the same studio:
 
 ```json
-{"pack": "toy-org", "kind": "organisation", "signer_role": "policy owner", …}
+{"pack": "toy-org", "kind": "organisation", "signer_roles": ["policy owner", "risk officer"], …}
 {"pack": "toy-loans", "kind": "expert", "within": "toy-org", …}
 ```
 
@@ -327,14 +354,19 @@ or green with the conflicts marked, is F6.
 |---|---|---|---|
 | X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line. **Built 2026-12-07** (§4.10) |
 | X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force |
-| X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason |
+| X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason. **Built and signed 2026-12-07** (§4.11) |
 | X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
 | X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
+**Order revised 2026-12-07, after the owner's direction (§7.1): X1 → X3 →
+X2 → X6 → X4 → X5 (in the studio, not a terminal) → X7.** The studio's change
+mode and organisation brief come before the importer, so the rehearsal is done
+the way an expert would do it.
+
 X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
-private studio repository (§4.7) and for §4.11 to be verified.
+private studio repository (§4.7) and for §4.12 to be verified.
 
 ---
 
@@ -364,6 +396,10 @@ private studio repository (§4.7) and for §4.11 to be verified.
 | F6 | (b) the organisation's limit applies at once; conflicting expert packs are marked for re-signing | same |
 | F7 | A reason is required for every change | same |
 | F8 | Two signers for the organisation pack; one for an expert's | same |
+| X3 roles | The toy organisation pack is signed by the **policy owner** and the **risk officer**; the owner signs both | owner chose, 2026-12-07. One person in both roles: the run warns that F8 protects nothing yet (§4.11) |
+| Direction | *"What is very important is to have the studio built around the end users. They are not technical at all (they don't know prompt engineering) but they possess the gold truth. I think we should progressively move to the Studio."* Signing from a terminal (as for X3) is a stopgap: each later piece moves a step of the loop into the studio | owner's statement, 2026-12-07 |
+| Order | X1 → X3 → X2 → X6 → X4 → X5 (in the studio) → X7 | owner chose the recommendation ("go with that order"), 2026-12-07 |
+| X3 signed | `toy-org` signed by the owner as policy owner and as risk officer, every item marked *accepted* (drafted by Claude); `toy-loans/pack.json` re-signed, also *accepted* (it was *chosen* before) | owner signed, 2026-12-07T09:59:56Z |
 
 ---
 

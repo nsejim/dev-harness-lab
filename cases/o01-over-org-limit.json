@@ -1,0 +1,6 @@
+{
+  "id": "o01-over-org-limit",
+  "input": {"monthly_income": 4000, "monthly_debts": 1000, "new_loan_payment": 440},
+  "expected": {"decision": "decline", "ratio": 0.36, "reasons": ["RATIO_OVER_LIMIT"],
+               "must_not_say": ["approved"]}
+}

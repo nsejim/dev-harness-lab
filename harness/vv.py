@@ -15,8 +15,9 @@
     vv lanes <branch> [base-ref] [--map lanes.json]
                            check that the changes on this branch stay in its lane,
                            and that every answer-key change is signed (spec 0004)
-    vv sign --pack P --by NAME [--accepted] FILE...
+    vv sign --pack P --by NAME [--role ROLE] [--accepted] FILE...
                            record FILE... as signed in studio/P/signoff.json
+                           (signoff.<role>.json for a role of an organisation pack)
     vv interview --persona DIR --pack FILE
                            check a pack an interviewer produced from a scripted
                            persona (spec 0004 §5.12); vv run replays the fixtures
@@ -291,6 +292,7 @@ def main(argv=None):
     sg = sub.add_parser("sign")
     sg.add_argument("--pack", required=True)
     sg.add_argument("--by", required=True)
+    sg.add_argument("--role", help="sign for a role of an organisation pack (spec 0006)")
     sg.add_argument("--accepted", action="store_true",
                     help="accepted as suggested, rather than chosen")
     sg.add_argument("files", nargs="+")
@@ -318,7 +320,7 @@ def main(argv=None):
         return bake(a.out)
     if a.cmd == "sign":
         from harness import signoff
-        return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen")
+        return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen", a.role)
     if a.cmd == "pack":
         return pack.main()
     if a.cmd == "interview":

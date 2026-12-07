@@ -3,6 +3,7 @@
   "required": ["pack", "signed_by", "signed_at", "items"],
   "properties": {
     "pack": {"type": "string"},
+    "role": {"type": "string"},
     "signed_by": {"type": "string"},
     "signed_at": {"type": "string"},
     "items": {

@@ -1,0 +1,28 @@
+{
+  "pack": "toy-org",
+  "items": [
+    {
+      "path": "cases/o01-over-org-limit.json",
+      "sha256": "44b13f27b23da2e1bf5a7a8ca336fed703423c1913c9e82b4ff3a5d376792f40",
+      "how": "accepted"
+    },
+    {
+      "path": "cases/o02-zero-income.json",
+      "sha256": "1dea29b0729951c62af4b89757b2dacd26bb670921c41816550e7ec95a99beef",
+      "how": "accepted"
+    },
+    {
+      "path": "studio/toy-org/limits.json",
+      "sha256": "421c9103875525dbb0002191e91cd26a23edcd11310640ed64b2ea7e847d54fc",
+      "how": "accepted"
+    },
+    {
+      "path": "studio/toy-org/pack.json",
+      "sha256": "245178fdf627783e0b3ddbc4d71fd5dc901b6112cdd521248e6fe3cee35947f1",
+      "how": "accepted"
+    }
+  ],
+  "role": "risk officer",
+  "signed_by": "Jimmy",
+  "signed_at": "2026-12-07T09:59:56Z"
+}

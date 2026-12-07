@@ -42,6 +42,13 @@ of a pack: builders write it.
 
 ### Signing
 
+An **organisation pack** (`"kind": "organisation"` in `pack.json`, spec 0006
+§5.2) holds the organisation's limits (`limits.json`), its never-lines and
+its own cases (harm only, 100%). It names at least two `signer_roles` and is
+signed once per role: `bin/vv sign --pack <org> --by <name> --role "<role>"
+<file>...` writes `studio/<org>/signoff.<role>.json`. An expert pack names its
+organisation (`"within"`); its cases may not contradict the organisation's.
+
 `bin/vv sign --pack <pack> --by <name> [--accepted] <file>...` records the
 sha256 of each file as it stands. Change a file after signing and the check
 is red until it is signed again. Mark `--accepted` what the expert accepted
