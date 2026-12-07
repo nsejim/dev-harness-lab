@@ -305,7 +305,28 @@ door (X7).
 - Not verified: a real interviewer (Claude through `sample`) in this mode,
   and a real expert using it.
 
-### 4.14 Not verified
+### 4.14 X4 built, 2026-12-07
+
+- `bin/vv import FILE [--submitted-by NAME]` (`harness/importer.py`), run on
+  the host because it needs git. It writes each file of a studio change and
+  signs it under the expert's name from the studio, *chosen* or *accepted*
+  per file, with the reason and who submitted it (F5, F7).
+- Found while testing: `signed_by` was one field for a whole sign-off file,
+  so a new signature relabelled every earlier item. **Each item now records
+  `by`, `at` and, from an import, `reason`**; items signed before keep their
+  first signer (filled from the file's old `signed_by`).
+- Measured on a clone of the repository, with the change exported by the
+  X6 browser test (30%, signed by "Toy Expert"): refused, in plain words,
+  when unsigned, when a file is outside the studio lane, and when
+  `studio/toy-loans/pack.json` moved after the baked version `7c7dfa4`;
+  accepted otherwise → 6 files written, `vv run` exit 0 (engine 14/14, agent
+  14/14, harm 6/6, API 20/20; *"own settings within toy-org: max_ratio
+  30%"*); sign-off items: Jimmy 11 accepted (kept), Toy Expert 4 chosen and
+  2 accepted.
+- So the 30% change is one studio pull request with no builder, as §5.4
+  said. Nothing was pushed: the owner's own run is X5.
+
+### 4.15 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
   commit and open pull requests (it is used today only to turn on
@@ -409,7 +430,7 @@ or green with the conflicts marked, is F6.
 | X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line. **Built 2026-12-07** (§4.10) |
 | X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force. **Built 2026-12-07** (§4.12, PR #48) |
 | X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason. **Built and signed 2026-12-07** (§4.11) |
-| X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
+| X4 | `bin/vv import` | harness | a signed change from the studio becomes files and signatures in one command. **Built 2026-12-07** (§4.14; done-when revised: the importer takes the change mode's export, the format X6 defined) |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
 | X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it. **Built 2026-12-07** (§4.13; the pack is baked in, not read live); the owner's own run is X5 |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
@@ -420,7 +441,7 @@ mode and organisation brief come before the importer, so the rehearsal is done
 the way an expert would do it.
 
 X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
-private studio repository (§4.7) and for §4.14 to be verified.
+private studio repository (§4.7) and for §4.15 to be verified.
 
 ---
 

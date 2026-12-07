@@ -5,6 +5,9 @@
     "pack": {"type": "string"},
     "role": {"type": "string"},
     "signed_by": {"type": "string"},
+    "reason": {"type": "string"},
+    "submitted_by": {"type": "string"},
+    "signed_in_studio_at": {"type": "string"},
     "signed_at": {"type": "string"},
     "items": {
       "type": "array",
@@ -14,7 +17,10 @@
         "properties": {
           "path": {"type": "string"},
           "sha256": {"type": "string"},
-          "how": {"type": "string", "enum": ["chosen", "accepted"]}
+          "how": {"type": "string", "enum": ["chosen", "accepted"]},
+          "by": {"type": "string"},
+          "at": {"type": "string"},
+          "reason": {"type": "string"}
         }
       }
     }
