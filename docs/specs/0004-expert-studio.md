@@ -682,6 +682,9 @@ not push everyone to make the same recommendations".
    against known answers: no freedom. Judgment is AI applying the expert's
    signed pack: freedom within limits. The limits themselves (`max_ratio`)
    are choices, owned and signed by the organisation.
+   *Found 2026-12-07: not true in the repository yet. `max_ratio` sits in
+   `engine/rules.json`, in the builders' lane, unsigned; see
+   [spec 0006](0006-experts-sign.md) §4.3–§4.4.*
 2. **Two layers of pack.** The organisation signs the limits (hard limits,
    never-lines, harm and fairness cases). Each expert signs their own pack
    inside them. An expert's pack must pass the organisation's; it may be
@@ -873,8 +876,10 @@ onwards move to the studio's private repository (§7.1).
 | Repository | **A new private repository** for the toy studio, with its own harness, as agreed on 5 Dec (needs GitHub Pro for required checks on a private repository) | owner chose the recommendation, 2026-12-06 |
 | Principles | §5.11: per-expert packs within signed organisation limits; speed, not sameness | owner stated the idea; the wording was drafted with the assistant and agreed ("we are completely aligned"), 2026-12-06 |
 | D5 | **(b)**: the owner's HR team, on a toy shortlist; protocol in [spec 0005](0005-shortlist-w8.md) | owner chose, 2026-12-06 |
+| D9 | **A role**, recorded with its holder at signing time | answered in [spec 0006](0006-experts-sign.md) F3: owner adopted the recommendation, 2026-12-07 |
+| D11 | **Yes**: an expert may be stricter than the organisation, never looser | answered in spec 0006 F2: owner adopted the recommendation, 2026-12-07 |
 
-D1, D4 and D8 are still open. D2, D3 and D6 were answered for the toy
+D1, D4, D8 and D10 are still open (D9 and D11 answered through spec 0006, 2026-12-07). D2, D3 and D6 were answered for the toy
 studio on 2026-12-06 (above): building it is W3–W6, after the bench. D2 now concerns
 the private repository.
 
