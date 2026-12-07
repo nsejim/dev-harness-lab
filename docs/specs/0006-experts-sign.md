@@ -493,6 +493,45 @@ The run names every expert pack whose setting or cases now conflict, as a task
 for that expert to re-sign. Whether that pull request is red until they do,
 or green with the conflicts marked, is F6.
 
+### 5.6 Acceptance before production (X8, from F9 (e))
+
+Added 2026-12-07 after the owner adopted F9 (e). The lab has only one stage
+(0001 §1), so X8 builds a toy version of three:
+
+- **dev**: a pull request. The checks run there, as today.
+- **acceptance**: `main`. A green merge lands here, as today.
+- **production**: the version named in a signed **promotion record**,
+  `studio/<pack>/production.json`. It holds `version` (a commit on `main`),
+  the settings in force at that version, who promoted it and when, the impact
+  shown to them, the direction (tightens or loosens) and, for a loosening, the
+  second signer. It is an answer-key file (`truth`) in the `studio/` lane.
+  The engine serves the production settings when `VV_STAGE=production`, and
+  `/health` names the stage. Rolling back means promoting the earlier version
+  again.
+
+**Impact.** `harness/acceptance/traffic.json` holds invented "recent traffic":
+1,000 toy applicants, generated from a fixed seed, with ratios spread around
+the limits and a few with no income. `vv impact` replays it twice: with the
+production settings and with acceptance's (the working tree). It reports how
+many decisions flip in each direction, with five examples of each. `vv run`
+prints it, and the results page shows it. The studio page computes the same
+thing from the traffic baked into it, so the expert sees it before signing a
+change and again before promoting it.
+
+**Direction.** The run decides, not the expert. A change loosens if it does
+any of the things listed in F9. Promoting a loosening without a second
+signer, recorded as a role, is red.
+
+**Promotion in the studio.** The page gets a *promote* screen: what
+acceptance holds against production, the impact, then a signature. It exports
+a `"kind": "promotion"` bundle that `vv import` writes as `production.json`
+and signs. That is one more pull request, so an expert's change reaches
+production after two signatures and two green runs.
+
+Not in X8: harm cases run on the traffic. Never-lines are tested per case
+today; checking them on 1,000 explanations needs a generic version of each
+never-line, which does not exist yet.
+
 ---
 
 ## 6. Work required
@@ -505,10 +544,11 @@ or green with the conflicts marked, is F6.
 | X4 | `bin/vv import` | harness | a signed change from the studio becomes files and signatures in one command. **Built 2026-12-07** (§4.14; done-when revised: the importer takes the change mode's export, the format X6 defined) |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured. **Done 2026-12-07** (§4.17): on the one-question page (§4.16), not the X6 page; it became 31%; #52, 87 s from signature to merge |
 | X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it. **Built 2026-12-07** (§4.13; the pack is baked in, not read live); the owner's own run is X5 |
+| X8 | Acceptance before production (§5.6, F9 (e)): X8a traffic and `vv impact`; X8b `production.json`, its check, the engine's production stage (a builder); X8c direction and the second signer; X8d the impact and promote screens in the studio page, and `vv import` for promotions; X8e the owner promotes the 31% | harness, logic, studio, the page | the owner sees the impact of 31% on the toy traffic in the studio, promotes it, and `/health` in the production stage reports 0.31; a loosening promoted without a second signer is red |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
 **Order revised 2026-12-07, after the owner's direction (§7.1): X1 → X3 →
-X2 → X6 → X4 → X5 (in the studio, not a terminal) → X7.** The studio's change
+X2 → X6 → X4 → X5 (in the studio, not a terminal) → X7.** **Revised again 2026-12-07: X8 before X7** (§7.1). The studio's change
 mode and organisation brief come before the importer, so the rehearsal is done
 the way an expert would do it.
 
@@ -550,6 +590,16 @@ private studio repository (§4.7) and for §4.15 to be verified.
 | X3 signed | `toy-org` signed by the owner as policy owner and as risk officer, every item marked *accepted* (drafted by Claude); `toy-loans/pack.json` re-signed, also *accepted* (it was *chosen* before) | owner signed, 2026-12-07T09:59:56Z |
 | UI style | B, one question per screen, the same for every domain pack (§4.16) | owner chose, 2026-12-07: "we want a generic UI style for any domain packs right? I like the B" |
 | X5 | Rehearsed: limit 31%, reason "the market is bad. I want to be more careful", signed in the studio; c03, c11, c12 *chosen*, `pack.json` *accepted* | owner signed in the studio, 2026-12-07 11:10:50Z; merged as #52 |
+| F9 | (e): every expert change goes through acceptance first; the expert sees its impact and signs again to promote it; a loosening also needs a second signer | owner, 2026-12-07: "F9 adopted" (the recommendation, after the owner proposed acceptance) |
+| Order | X8 before X7 | owner, 2026-12-07: "go with X8 before X7" |
+
+### 7.2 Decisions for X8
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| G1 | What "production" is in the lab | (a) a signed promotion record, `studio/<pack>/production.json`, read by the engine when `VV_STAGE=production`; (b) a `production` branch, fast-forwarded on promotion; (c) a record only, with nothing serving it | **(a)**: one signed file, rolled back by promoting again, using the same lane, sign-off and import as everything else; (b) brings branch rules the lab does not have |
+| G2 | Where production starts | (a) at `b772be2`, the last version before X5 (35%), so the rehearsal promotes the 31%; (b) at today's `main` (31%), with nothing to promote | **(a)**: X8e then rehearses a real promotion |
+| G3 | Who the second signer is in the toy | the policy owner role / a named peer expert | **the policy owner role**, signed by the owner. The run warns, as for F8, that one person holding both signatures protects nothing yet |
 
 ---
 
