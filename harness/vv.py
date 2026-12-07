@@ -18,6 +18,9 @@
     vv sign --pack P --by NAME [--role ROLE] [--accepted] FILE...
                            record FILE... as signed in studio/P/signoff.json
                            (signoff.<role>.json for a role of an organisation pack)
+    vv import FILE [--submitted-by NAME]
+                           write and sign a change the expert signed in the studio
+                           (spec 0006 X4); pushing the branch stays a person's act
     vv interview --persona DIR --pack FILE
                            check a pack an interviewer produced from a scripted
                            persona (spec 0004 §5.12); vv run replays the fixtures
@@ -300,6 +303,9 @@ def main(argv=None):
     mp = sub.add_parser("mocks")
     mp.add_argument("--cases", required=True)
     mp.add_argument("--decisions", required=True)
+    im = sub.add_parser("import")
+    im.add_argument("file")
+    im.add_argument("--submitted-by", help="who submits it (default: git user.name)")
     ip = sub.add_parser("interview")
     ip.add_argument("--persona", required=True)
     ip.add_argument("--pack", required=True)
@@ -323,6 +329,9 @@ def main(argv=None):
         return signoff.sign(a.pack, a.by, a.files, "accepted" if a.accepted else "chosen", a.role)
     if a.cmd == "pack":
         return pack.main()
+    if a.cmd == "import":
+        from harness import importer
+        return importer.main(a.file, a.submitted_by)
     if a.cmd == "interview":
         return interviewer.main(a.persona, a.pack)
     if a.cmd == "mocks":

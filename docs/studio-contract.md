@@ -27,6 +27,17 @@ Anything else in the pull request turns the `harness` check red (lane check,
 [`harness/lanes.json`](../harness/lanes.json)). The skill's code is never part
 of a pack: builders write it.
 
+### A change, from the studio's change mode
+
+The studio can also send a **change** to a signed pack (spec 0006 X6): the
+files as they should be after the change, each marked *chosen* or *accepted*,
+the expert's reason and their signature. `bin/vv import FILE` writes them and
+signs each in `studio/<pack>/signoff.json` under the expert's name, with the
+reason and who submitted it (default: `git config user.name`). It refuses a
+change the expert did not sign, one without a reason, a file outside the
+`studio/` lane, and a change made on a pack that has moved since the studio
+page was baked. Each signed item records who signed it, when, and why.
+
 ### In `pack.json`, per case
 
 ```json

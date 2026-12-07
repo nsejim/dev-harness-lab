@@ -96,18 +96,26 @@ def check(files, lane_map):
     return problems, truth
 
 
-def sign(pack: str, by: str, files, how: str = "chosen", role: str = None) -> int:
+def sign(pack: str, by: str, files, how: str = "chosen", role: str = None, extra: dict = None) -> int:
     """Write or refresh studio/<pack>/signoff.json (signoff.<role>.json with a role)."""
     path = ROOT / "studio" / pack / (f"signoff.{slug(role)}.json" if role else "signoff.json")
     doc = json.loads(path.read_text()) if path.exists() else {"pack": pack, "items": []}
     if role:
         doc["role"] = role
+    for i in doc["items"]:  # items signed before per-item records: keep their signer, not the new one
+        if "by" not in i and doc.get("signed_by"):
+            i["by"], i["at"] = doc["signed_by"], doc.get("signed_at", "")
+    for k in ("reason", "submitted_by", "signed_in_studio_at"):  # a terminal signature is the signer's own
+        doc.pop(k, None)
+    doc.update(extra or {})  # vv import: the expert's reason, who submitted (spec 0006 F5, F7)
     doc["signed_by"] = by
     doc["signed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     items = {i["path"]: i for i in doc["items"]}
     for f in files:
         rel = Path(f).resolve().relative_to(ROOT).as_posix() if Path(f).is_absolute() else f
-        items[rel] = {"path": rel, "sha256": digest(rel), "how": how}
+        items[rel] = {"path": rel, "sha256": digest(rel), "how": how, "by": by, "at": doc["signed_at"]}
+        if extra and extra.get("reason"):
+            items[rel]["reason"] = extra["reason"]  # each item keeps who signed it, when and why
     doc["items"] = [items[k] for k in sorted(items)]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, indent=2) + "\n")
