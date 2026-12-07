@@ -1,0 +1,366 @@
+---
+id: "0006"
+title: Experts sign by themselves, and the organisation pack
+status: approved         # draft · approved · building · shipped · abandoned
+owner: Jimmy
+started: 2026-12-07
+shipped:
+commits:
+summary: >
+  When the market turns and an expert changes their judgement, they change it
+  in the studio, give a reason and sign, and that one signed change is checked
+  and goes live without anyone editing files for them. Above every expert sits
+  the organisation's own signed pack of limits, written in the same studio,
+  which no expert may loosen.
+---
+
+# Experts sign by themselves, and the organisation pack: specification
+
+Written 2026-12-07 against `dev-harness-lab@119f8f8` (main), the toy studio
+page (artifact `39d65a01…`, version `1796582704-406d`), and the owner's
+question of the same day.
+
+Toy content only (AGENTS.md rule 1). Every organisation, limit and person
+here is invented.
+
+---
+
+## 1. Intent
+
+The owner asked, on 2026-12-07:
+
+> *"If the toy loan expert changes the judgement today because the market is
+> bad, is the CI/CD run automatically? I want to know if domain experts have a
+> way to dynamically sign their packs. Also I think we forgot to define how
+> organisation packs are defined, but I guess it is the same studio."*
+
+Today the answer is no (§4). This spec makes it yes, in two parts.
+
+**A. An expert changes their own signed pack by themselves.** The studio opens
+the pack they signed, they change what they now judge differently, say why,
+and sign. That signed change becomes one proposed change to the answer key;
+the harness checks it; green goes live. Nobody edits files on their behalf,
+and no builder is needed when the change is a setting the code already reads.
+
+**B. The organisation pack.** The organisation's limits (hard limits,
+never-lines, harm and fairness cases) are a signed pack too, written in the
+same studio with a different opening brief, signed by a role. Every expert's
+pack must pass it. An expert may be stricter, never looser (spec 0004 §5.11).
+
+The worked example throughout: **the toy expert tightens the limit from 35%
+to 30% because the market is bad.**
+
+### Non-goals
+
+- No real credit rules, real organisations or real people.
+- Not the studio product (spec 0004 W3–W6 builds it). This spec defines what
+  any studio must be able to do for a change, and the bench pieces that make
+  it checkable. Where it touches W3–W6, it says so.
+- Not per-expert routing in production (which expert's pack serves which
+  application). The toy has one expert pack; §5.5 says what changes with two.
+- Not the override loop or the differences view (spec 0004 §5.11, items 5 and
+  D10). They come after this.
+
+---
+
+## 2. What already exists
+
+| Piece | State | Where |
+|---|---|---|
+| Harness on every pull request (lanes, sign-off, readiness, scores, contract, harm) | built, automatic | `.github/workflows/harness.yml` |
+| Auto-merge when green, publish after merge | built, automatic | `automerge.yml`, `publish.yml` |
+| Waiting cases (a new expectation, signed, not yet blocking) | built | spec 0004 §5.10 |
+| `vv sign` (typed name, sha256 per file, chosen or accepted) | built | `harness/signoff.py` |
+| The studio page: interview, pack, readiness, export as a JSON file | built (toy) | artifact `39d65a01…`, spec 0005 §4.6 |
+| A way from the studio's export to a pull request | **missing**: done by hand | §4.2 |
+| The studio opening a pack already signed | **missing**: it starts empty | §4.6 |
+| The private studio repository, with its door to this lab (0004 W3, W5, W6) | decided 2026-12-06, **not created** | §4.7 |
+| The organisation pack | principle agreed (0004 §5.11 item 2), D9–D11 open, **no file, no check** | §4.8 |
+| `max_ratio` as a signed limit | **missing**: it sits in the builders' lane, unsigned | §4.3 |
+
+What this spec extends: the sign-off, the lanes and the pack format. What it
+finishes: the import the owner and Claude have done by hand three times. What
+it corrects: where `max_ratio` lives (§4.4).
+
+---
+
+## 3. Constraints
+
+- **Lanes stay the point of the bench.** Builders never write the answer key;
+  the studio never writes code. A new signed file joins the `studio/` lane and
+  the `truth` list; it does not open a hole in either.
+- **One road in.** An expert's change reaches `main` only as a pull request on
+  a `studio/` branch, through the same harness. No side door for "urgent"
+  changes: speed comes from making the road short, not from skipping it.
+- **The sign-off rule holds as written:** any changed answer-key file needs a
+  sign-off naming its sha256 at the head of the pull request.
+- **Decided before, kept here:** D2 (the toy studio is built in Lovable with
+  its Cloud), D6 (typed name plus the git identity of the signing commit; a
+  real sign-in later), the private studio repository (0004 §7.1). This spec
+  does not reopen them; §7 says where they now pinch.
+- **What must not break:** `bin/vv run` stays green on main; the published
+  site, the UI repository's contract and the interviewer test keep passing;
+  every existing case keeps its answer under the existing 35%.
+- **Toy repository is public.** Anything an expert signs here is public; real
+  packs never come here (spec 0005 keeps the HR team's pack private).
+
+---
+
+## 4. Evidence
+
+All measured 2026-12-07 on `origin/main` = `119f8f8`.
+
+### 4.1 The harness side is automatic
+
+- `harness.yml` runs on `pull_request` and `push` to `main`;
+  `automerge.yml` turns on auto-merge (squash) on `opened`, with a token from
+  the lab's GitHub App; `publish.yml` re-scores and republishes on every push
+  to `main` and on `ui-merged` from the UI repository.
+- Measured on the last studio loop (`gh pr view`): #31
+  (`studio/toy-loans-no-codes`) opened 08:00:59Z, merged 08:01:23Z (24 s);
+  #33 (`codex/explainer-no-codes`) opened 08:11:12Z, merged 08:18:40Z;
+  #34 (`studio/toy-loans-c10-active`) opened 12:49:23Z, merged 12:49:48Z
+  (25 s). All on 2026-12-06.
+
+### 4.2 The studio side is manual
+
+- All three pull requests above were opened with the owner's GitHub account
+  (`author: nsejim`) from a terminal session: files edited, `bin/vv sign`
+  run, branch pushed. No expert-facing step produced them.
+- The studio page's only output is a downloaded file
+  (`shortlist-studio-pack-PRIVATE.json` for the shortlist; spec 0005 §4.6).
+  The owner's loans export was checked on a scratch copy of the bench
+  (spec 0005 §4.2), never submitted.
+
+### 4.3 The 35% is in the builders' lane, and unsigned
+
+- `engine/rules.json` = `{"max_ratio": 0.35, "note": "Invented threshold…"}`.
+- Read by `engine/affordability.py:6` and `:15`; exposed by
+  `engine/api.py:74` (`GET /health`).
+- `harness/lanes.json`: `engine/` belongs to the logic lane (`claude/`,
+  `codex/`); `truth` = `cases/*.json`, `skills/*/SKILL.md`,
+  `skills/*/threshold`, `skills/*/output.schema.json`,
+  `studio/*/pack.json`. **`engine/rules.json` is not in it.**
+- So the limit can change without any signature. Only indirectly protected:
+  a builder who moved it would turn the cases at the limit red (§4.5).
+
+### 4.4 This contradicts spec 0004
+
+Spec 0004 §5.11 item 1: *"The limits themselves (`max_ratio`) are choices,
+owned and signed by the organisation."* The repository does not do that
+(§4.3). Recorded here rather than worked around (CLAUDE.md).
+
+### 4.5 What a move to 30% would change
+
+Ratio of each case with an income, against 35% and 30% (script over
+`cases/*.json`, 2026-12-07):
+
+| Case | Ratio | Expected today | At 30% |
+|---|---|---|---|
+| c01-comfortable | 0.225 | approve | same |
+| c02-stretched | 0.5 | decline | same |
+| c03-at-limit | 0.35 | approve | **decline** |
+| c05-far-over | 0.7 | decline | same |
+| c07-just-over | 0.351 | decline | same, but no longer tests the limit |
+| c08-income-not-quoted | 0.3077 | approve | **decline** |
+| c10-no-codes | 0.225 | approve | same |
+
+Two expected answers flip, and the two cases that pin the boundary (c03 at
+it, c07 just over) would pin the old one. A 30% change needs new boundary
+cases at 0.30 and just over, which the studio can propose and the expert
+signs.
+
+**Today's road for that change** (traced from §4.1–§4.3): a person edits
+rule r1 and the two cases, signs, pushes a `studio/` branch (red unless the
+cases are marked waiting); a builder changes `engine/rules.json` in a second
+pull request; the expert re-signs the cases as active in a third. Three pull
+requests, two by hand, one builder, for one number.
+
+### 4.6 The studio cannot open a signed pack
+
+The page keeps progress in the viewer's `localStorage` (`toy-studio`,
+`toy-studio-shortlist`) and starts empty for a new viewer (spec 0005 §4.1,
+§4.6). There is no import of `studio/<pack>/pack.json`.
+
+### 4.7 No studio repository yet
+
+`gh repo list nsejim` (2026-12-07): `dev-harness-lab` and
+`dev-harness-lab-ui` (both public); no studio repository. The private
+repository chosen on 2026-12-06 (0004 §7.1) has not been created.
+
+### 4.8 No organisation pack
+
+- `git ls-tree origin/main studio/` → `studio/toy-loans` only.
+- `harness/pack.schema.json` has no field saying what kind of pack it is,
+  nor which pack it sits inside.
+- Spec 0004 §7: D9 (who signs, recommended *a role*), D10 (differences
+  visible to the policy owner, recommended *always*) and D11 (stricter
+  allowed, recommended *yes*) are listed with no answer.
+
+### 4.9 Identity
+
+- `harness/signoff.schema.json`: `signed_by` is a free string.
+- D6, chosen 2026-12-06: typed name plus the git identity of the signing
+  commit. Once a door opens pull requests for the expert, the commit's git
+  identity becomes the door's, not the expert's (§7, F5).
+
+### 4.10 Not verified
+
+- Whether the lab's GitHub App has the permissions to create branches,
+  commit and open pull requests (it is used today only to turn on
+  auto-merge). Its settings were not read.
+- Whether a pull request opened by the App starts `harness.yml` (merges by the
+  App start `publish.yml`, spec 0001 §4.10; opening was not tested).
+- Whether Lovable Cloud can hold the App's private key and call GitHub from an
+  edge function (0004 §4.7 says "to verify first"; still not verified).
+- Whether screen tests in the UI repository run in CI.
+- How a real expert, rather than the owner, uses a change mode.
+
+---
+
+## 5. Proposed behaviour
+
+### 5.1 Settings become signed files
+
+Two new answer-key files, both in the `studio/` lane and in `truth`:
+
+```
+studio/toy-org/limits.json      {"max_ratio": 0.35}      signed by the policy owner
+studio/toy-loans/settings.json  {"max_ratio": 0.30}      signed by the expert (optional)
+```
+
+- The engine reads the expert's setting if there is one, else the
+  organisation's limit. It never uses a value above the organisation's limit.
+- `engine/rules.json` goes. Builders own the code that reads a number; the
+  signers own the number.
+- New check, **within limits**: an expert setting above the organisation's
+  limit is red, in plain words: *"toy-loans sets 40%; the organisation's
+  limit is 35%. An expert may be stricter, never looser."*
+
+### 5.2 The organisation pack
+
+The same pack format, with two new fields, and the same studio:
+
+```json
+{"pack": "toy-org", "kind": "organisation", "signer_role": "policy owner", …}
+{"pack": "toy-loans", "kind": "expert", "within": "toy-org", …}
+```
+
+- **Written in the same studio, from a different opening brief.** The
+  interviewer asks a policy owner what no one in the organisation may do,
+  which cases must never go wrong (harm, unfairness), and which limits are
+  hard. It does not ask how they judge a single case: that is the experts'
+  pack.
+- **Contents:** limits (`limits.json`), never-lines, and organisation cases
+  (harm and fairness). No skill job of its own.
+- **Signed by a role** (D9): the sign-off records the role and the person
+  holding it at the time.
+- **Checks:** every organisation case runs against the engine and every skill
+  that declares `within: toy-org`, at 100%, like harm cases. An expert case
+  that contradicts an organisation case (same input, looser answer) is red.
+
+### 5.3 The change mode in the studio
+
+1. The studio opens the expert's **signed** pack, read from `main` (public
+   for the toy), not an empty page.
+2. The expert says what changed, in their words: *"The market is bad: I want
+   30%, not 35%."* The interviewer asks why, and keeps the reason.
+3. The studio shows the consequence before signing, from the cases: *"At 30%,
+   2 of your cases change answer (c03, c08) and 2 no longer test your limit
+   (c03, c07). Here are 2 new boundary cases: check the answers."* The expert
+   answers before seeing any suggestion (spec 0004 §5.11 item 7).
+4. Readiness as today, plus the within-limits check (§5.1), shown in the page.
+5. The expert signs. The sign-off records the reason for the change.
+
+### 5.4 From signature to pull request
+
+- **First, a bench importer**, which any door will need:
+  `bin/vv import --pack toy-loans --by NAME export.json` writes the files from
+  a studio export (pack, cases, settings), signs them with each item's chosen
+  or accepted mark, and prints what changed. Run by the consultant; pushing
+  the branch stays a person's act.
+- **Then, the door** (0004 W5, D2): the studio's server side runs the same
+  import and opens the `studio/` pull request through the App. The studio
+  then shows the result as it arrives (0004 W6): green and live, red with the
+  reason in plain words, or waiting for a builder.
+
+**The worked example, after this spec:** one pull request, opened by the
+studio, containing `settings.json` (30%), the rule's new text, c03 and c08
+with new answers, two new boundary cases, and the sign-off with the reason.
+No builder: the engine already reads the setting. Green, merged, published;
+on 2026-12-06 that part took about 25 s (§4.1).
+
+### 5.5 When the organisation tightens
+
+If the policy owner lowers the limit below an expert's setting, the
+organisation's limit applies at once (the engine never uses a looser value).
+The run names every expert pack whose setting or cases now conflict, as a task
+for that expert to re-sign. Whether that pull request is red until they do,
+or green with the conflicts marked, is F6.
+
+---
+
+## 6. Work required
+
+| # | Piece | Lane | Done when |
+|---|---|---|---|
+| X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line |
+| X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force |
+| X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason |
+| X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
+| X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
+| X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it |
+| X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
+
+X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
+private studio repository (§4.7) and for §4.10 to be verified.
+
+---
+
+## 7. Decisions needed
+
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| F1 | Where `max_ratio` lives | (a) organisation limit + optional expert setting, both signed, `studio/` lane, engine reads them; (b) keep `engine/rules.json` but add it to `truth` (signed, still the builders' file); (c) leave it | **(a)**: it is the only option where the people who answer for the number own it, and it makes a change of judgement a one-pull-request change |
+| F2 | 0004 D11: may an expert be stricter than the organisation | yes / no | **yes**, only loosening is blocked; the worked example needs it |
+| F3 | 0004 D9: who signs the organisation pack, and how it is recorded | a named person / a role (recorded with the person holding it) | **a role**, recorded with its holder at signing time |
+| F4 | The first road from studio to pull request | (a) `vv import`, run by the consultant, now; (b) the hosted door first (0004 W5); (c) both at once | **(a) then (b)**: the importer is needed by any door, and it can be tested this week without hosting or keys |
+| F5 | Identity once a door commits for the expert (D6 pinches) | (a) sign-in at the door, its verified identity recorded in the sign-off; (b) typed name plus the consultant's git identity, recorded as *submitted by* | **(b) while the consultant runs `vv import`**, said plainly in the sign-off; **(a) before any expert signs alone through the door** |
+| F6 | The organisation tightens below an expert's setting | (a) the organisation's pull request is red until each expert re-signs; (b) green, the organisation's limit applies at once, conflicting expert packs are marked for re-signing | **(b)**: a tighter limit must not wait for every expert, and the engine already applies the lower value |
+| F7 | Is a reason required for every change | required / optional | **required**: a change without a reason cannot be defended later (0004 §5.11 item 3) |
+| F8 | Does a change to the organisation pack need two signers | yes / no | **yes for the organisation pack, no for an expert's**: one person should not move every expert's limit alone, and green merges in about 25 s |
+
+### 7.1 Decisions taken
+
+| # | Answer | How |
+|---|---|---|
+| Spec | Approved | owner, 2026-12-07: "go, all recommendations adopted" |
+| F1 | (a) a signed organisation limit plus an optional signed expert setting, in the `studio/` lane; the engine reads them | owner adopted the recommendation, 2026-12-07, together with F2–F8 in one answer, not one by one |
+| F2 | Yes: an expert may be stricter, never looser (answers 0004 D11) | same |
+| F3 | A role, recorded with its holder at signing time (answers 0004 D9) | same |
+| F4 | `vv import` first, then the hosted door | same |
+| F5 | (b) typed name plus *submitted by* the consultant while `vv import` is the road; (a) a sign-in before any expert signs alone | same |
+| F6 | (b) the organisation's limit applies at once; conflicting expert packs are marked for re-signing | same |
+| F7 | A reason is required for every change | same |
+| F8 | Two signers for the organisation pack; one for an expert's | same |
+
+---
+
+## 8. Risks
+
+- **R1. Fast means unreviewed.** A signed, green change is live in under a
+  minute (§4.1). That is the design for an expert's own pack; F8 is the brake
+  for the organisation's.
+- **R2. A setting hides a rule.** Not every change of judgement is a number.
+  A new rule the code cannot apply still needs a builder: it goes in as
+  waiting cases, as today. The studio must say which kind of change it is.
+- **R3. Identity is weak until F5 (a).** A typed name proves nothing; the
+  consultant's git identity proves only who submitted. Real experts signing
+  alone need a sign-in.
+- **R4. Keys at the door.** The App's private key in Lovable's secrets is
+  0004 R5; it is not acceptable for real experts without spec 0002's baseline.
+- **R5. Public toy repository.** Every signed pack here is public. Real packs
+  go to private repositories only.
+- **R6. The contradiction check is too blunt.** Same input, looser answer is
+  easy for numbers and hard for judgement domains (shortlists). The toy
+  proves the mechanism; spec 0005 findings may change the check.
