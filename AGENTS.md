@@ -69,7 +69,7 @@ under its threshold. Results are written to `out/scores.md` and
 | Folder | What |
 |---|---|
 | `cases/<id>.json` | `{id, input, expected: {decision, ratio, reasons}}`, shared by engine, agent and UI checks |
-| `engine/` | `affordability.py` (the engine), `rules.json` (the threshold), `api.py` (HTTP API) and `openapi.json` (its contract) |
+| `engine/` | `affordability.py` (the engine), `api.py` (HTTP API) and `openapi.json` (its contract) |
 | `skills/<name>/` | one folder per agent skill: `SKILL.md`, `allowed-tools`, `output.schema.json`, `threshold`, code |
 | `harness/` | `vv.py`, scorers, lane check |
 | `deploy/` | Docker image |
@@ -80,8 +80,9 @@ under its threshold. Results are written to `out/scores.md` and
 `ratio = (monthly_debts + new_loan_payment) / monthly_income`, rounded to 4
 places. `monthly_income` missing or ≤ 0 → `refer` (`NO_INCOME`).
 `ratio ≤ max_ratio` → `approve` (`RATIO_WITHIN_LIMIT`), otherwise `decline`
-(`RATIO_OVER_LIMIT`). `max_ratio` is in `engine/rules.json`, and it is
-invented.
+(`RATIO_OVER_LIMIT`). `max_ratio` is signed, not coded: the organisation's
+limit is in `studio/toy-org/limits.json`, and the expert may set a stricter
+one in `studio/toy-loans/settings.json` (spec 0006). Both are invented.
 
 Changing a case's `expected` is not allowed in the logic lane: it goes
 through the `studio/` lane with a sign-off. If you think a case is wrong, say
