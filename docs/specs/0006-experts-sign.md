@@ -326,6 +326,74 @@ door (X7).
 - So the 30% change is one studio pull request with no builder, as §5.4
   said. Nothing was pushed: the owner's own run is X5.
 
+### 4.16 The studio page, one question at a time, 2026-12-07
+
+From four mockups of the studio (design canvas `7dc67aac…`: A, an interview
+beside the pack; B, one question per screen; C, a document to sign; D, draw
+your line), the owner chose B as the one style for every domain pack (§7.1).
+
+Built as a new page (artifact `2f5b840f…`), separate from the X6 page, which
+outside guests can open and which is unchanged:
+
+- The screens are generated from the baked signed pack and the organisation's
+  limits: *what changes* (limit, never-line or both) → *why* → *give a number*
+  → one *judge an example* screen per case the new limit flips, plus new cases
+  exactly on the line and just over it (skipped when a signed case already
+  sits there) → for a never-line: area, the line in the expert's words (ideas
+  only on request), the example where it could slip, words it must never use
+  → *review and sign*.
+- The answer comes before any suggestion. "Not sure: use what my new limit
+  says" fills the answer and marks it *accepted*. An answer that contradicts
+  the expert's own new limit stops the page: *which is right?* The expert
+  keeps the limit or goes back to change it.
+- What knows the domain is one entry in the page (`DOMAINS.explainer`: the
+  fields, the answer buttons, what the rule decides, the limit, the new
+  cases). Only toy loans has one: there is no signed shortlist pack in this
+  lab, and the HR team's stays private. **Generic in its screens, proved on
+  one domain only.**
+- No interviewer: the questions come from the pack. "It depends: let me
+  explain" becomes a note in the change (`other_changes_noted`).
+- It exports the change bundle of §4.14 unchanged; `vv import` needed no
+  change. A new never-line is exported with a harm case signed as *waiting*.
+- Checked on a scratch clone of `b772be2`: an export at 30% with a never-line,
+  imported, `vv run` green (engine 13/13, agent 13/13, harm 6/6, API 20/20,
+  1 waiting). The never-line's case already passed, so the run offered to make
+  it active.
+- Not covered: organisation packs (signed once per role) cannot be changed
+  through it.
+
+### 4.17 X5 rehearsed by the owner, 2026-12-07
+
+The owner played the expert on the §4.16 page (baked from `b772be2`), not on
+the X6 page named in §6. The change file came back; Claude ran `vv import`,
+opened [#52](https://github.com/nsejim/dev-harness-lab/pull/52), and it merged
+itself.
+
+| UTC | Step |
+|---|---|
+| 11:10:50 | signed in the studio, as Jimmy |
+| 11:11:22 | file received by Claude |
+| — | `vv import` 0.4 s: 5 files written and signed (4 *chosen*, `pack.json` *accepted*: rule r1's wording rewritten by the page) |
+| — | `vv run` green in 10.8 s, 10 s of it waiting for Docker, which did not answer (ran on the host's python3): engine 14/14, agent 14/14, harm 6/6, API 20/20 |
+| 11:11:44 | pushed `studio/toy-loans-31` |
+| 11:12:17 | `harness` passed (11 s); merged |
+
+**87 seconds from the studio signature to main**, with a person relaying the
+file. The signed limit is now 31% (`studio/toy-loans/settings.json`).
+
+What the page's log shows: the owner set 30%, then answered *approve* for c08
+(30.8%), against the new limit. Asked which was right, they went back and set
+**31%**. At 31% the rule approves c08, so c08 is not in the change. Their
+note "It is not 31% yet" travelled with it. This is the expert keeping their
+judgement and moving the rule to fit it, which spec 0004 §5.11 asks the
+studio to protect.
+
+Two faults found in the file and fixed in the page the same day (artifact
+version `1796641986-463c`, re-baked from `7ebbc62` so the next change is not
+refused as stale): the log did not record the limit chosen, and the export
+kept an answer for c08, which the change no longer touched. Re-checked on a
+scratch clone of `7ebbc62` (an export at 28%, `vv run` green).
+
 ### 4.15 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
@@ -336,7 +404,11 @@ door (X7).
 - Whether Lovable Cloud can hold the App's private key and call GitHub from an
   edge function (0004 §4.7 says "to verify first"; still not verified).
 - Whether screen tests in the UI repository run in CI.
-- How a real expert, rather than the owner, uses a change mode.
+- How a real expert, rather than the owner, uses a change mode. The owner's
+  rehearsal (§4.17) is evidence that the road works, not that it is usable.
+- The page's Download button on claude.ai: the tests used a stand-in; the
+  owner's own run did produce the file (§4.17).
+- The B page on a phone, beyond a screenshot at 390 px.
 
 ---
 
@@ -431,7 +503,7 @@ or green with the conflicts marked, is F6.
 | X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force. **Built 2026-12-07** (§4.12, PR #48) |
 | X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason. **Built and signed 2026-12-07** (§4.11) |
 | X4 | `bin/vv import` | harness | a signed change from the studio becomes files and signatures in one command. **Built 2026-12-07** (§4.14; done-when revised: the importer takes the change mode's export, the format X6 defined) |
-| X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
+| X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured. **Done 2026-12-07** (§4.17): on the one-question page (§4.16), not the X6 page; it became 31%; #52, 87 s from signature to merge |
 | X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it. **Built 2026-12-07** (§4.13; the pack is baked in, not read live); the owner's own run is X5 |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
@@ -475,6 +547,8 @@ private studio repository (§4.7) and for §4.15 to be verified.
 | Direction | *"What is very important is to have the studio built around the end users. They are not technical at all (they don't know prompt engineering) but they possess the gold truth. I think we should progressively move to the Studio."* Signing from a terminal (as for X3) is a stopgap: each later piece moves a step of the loop into the studio | owner's statement, 2026-12-07 |
 | Order | X1 → X3 → X2 → X6 → X4 → X5 (in the studio) → X7 | owner chose the recommendation ("go with that order"), 2026-12-07 |
 | X3 signed | `toy-org` signed by the owner as policy owner and as risk officer, every item marked *accepted* (drafted by Claude); `toy-loans/pack.json` re-signed, also *accepted* (it was *chosen* before) | owner signed, 2026-12-07T09:59:56Z |
+| UI style | B, one question per screen, the same for every domain pack (§4.16) | owner chose, 2026-12-07: "we want a generic UI style for any domain packs right? I like the B" |
+| X5 | Rehearsed: limit 31%, reason "the market is bad. I want to be more careful", signed in the studio; c03, c11, c12 *chosen*, `pack.json` *accepted* | owner signed in the studio, 2026-12-07 11:10:50Z; merged as #52 |
 
 ---
 
