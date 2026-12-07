@@ -529,6 +529,7 @@ private studio repository (§4.7) and for §4.15 to be verified.
 | F6 | The organisation tightens below an expert's setting | (a) the organisation's pull request is red until each expert re-signs; (b) green, the organisation's limit applies at once, conflicting expert packs are marked for re-signing | **(b)**: a tighter limit must not wait for every expert, and the engine already applies the lower value |
 | F7 | Is a reason required for every change | required / optional | **required**: a change without a reason cannot be defended later (0004 §5.11 item 3) |
 | F8 | Does a change to the organisation pack need two signers | yes / no | **yes for the organisation pack, no for an expert's**: one person should not move every expert's limit alone, and green merges in about 25 s |
+| F9 | Which signed expert changes may go live without a second person (added 2026-12-07 after the X5 rehearsal: 87 s from signature to main, §4.17) | (a) every signed, green change goes straight through, as today; (b) **by direction**: a change that only tightens goes straight through; one that loosens or removes protection needs a second signer; (c) as (b), plus a waiting period before a loosening merges; (d) every expert change needs a second signer | **(b)**, with the run deciding the direction, not the expert. *Loosens* means: raising an own setting (still within the organisation's limit), removing or rewording a never-line, removing a case, removing a harm case's `must_not_say` words, changing a harm case's expected answer, or marking an active case *waiting*. The second signer is the policy owner or a named peer, recorded as a role (as F3). (c) only if no second signer can be found in time; (d) makes the safe changes as slow as the risky ones, so experts route around it. Prerequisite: F5 (a), since a second typed name proves no more than the first |
 
 ### 7.1 Decisions taken
 
@@ -556,7 +557,8 @@ private studio repository (§4.7) and for §4.15 to be verified.
 
 - **R1. Fast means unreviewed.** A signed, green change is live in under a
   minute (§4.1). That is the design for an expert's own pack; F8 is the brake
-  for the organisation's.
+  for the organisation's. F9 (open) proposes a brake for an expert's
+  changes that loosen: measured at 87 s from signature to main (§4.17).
 - **R2. A setting hides a rule.** Not every change of judgement is a number.
   A new rule the code cannot apply still needs a builder: it goes in as
   waiting cases, as today. The studio must say which kind of change it is.
