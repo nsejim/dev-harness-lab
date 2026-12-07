@@ -20,6 +20,8 @@ One pull request, from a branch named `studio/<pack>`, that changes only:
 | `skills/<skill>/output.schema.json` | the skill's output format | JSON Schema; `properties.decision.enum` lists the possible answers |
 | `studio/<pack>/pack.json` | what the expert said, linked | [`harness/pack.schema.json`](../harness/pack.schema.json), spec 0004 §5.7 |
 | `studio/<pack>/signoff.json` | who signed, when, each file's sha256, *chosen* or *accepted* | [`harness/signoff.schema.json`](../harness/signoff.schema.json) |
+| `studio/<org>/limits.json` | an organisation's limits: for each, its value, whether lower or higher is stricter, what it means; and why | `{"limits": {key: {value, stricter, what}}, "reason"}`, [spec 0006](specs/0006-experts-sign.md) §5.1 |
+| `studio/<pack>/settings.json` (optional) | an expert's own value for a limit their organisation set, never looser; and why | `{"settings": {key: value}, "reason"}`; the pack names its organisation in `pack.json` (`"within"`) |
 
 Anything else in the pull request turns the `harness` check red (lane check,
 [`harness/lanes.json`](../harness/lanes.json)). The skill's code is never part
@@ -55,6 +57,7 @@ On every pull request, in the `harness` check:
 | lanes | a file outside the `studio/` lane changed |
 | sign-off | an answer-key file changed without a sign-off naming its current sha256 |
 | readiness (`bin/vv pack`) | any of the 8 conditions of spec 0004 §5.8 is unmet, printed in plain words |
+| limits (`bin/vv run`, `bin/vv pack`) | an expert setting is looser than the organisation's limit, is not a limit the organisation set, or has no reason; a pack sits `within` an organisation with no signed limits (spec 0006) |
 | scores (`bin/vv run`) | an active case fails on the engine; the skill is under its threshold; an active harm case fails; the API drifts from its contract |
 
 A pack on `main` is therefore ready and signed (**layer 1**), and a merged

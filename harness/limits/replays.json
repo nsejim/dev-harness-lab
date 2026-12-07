@@ -1,0 +1,10 @@
+[
+  {"name": "stricter", "root": "fixtures/stricter", "must": "pass"},
+  {"name": "equal", "root": "fixtures/equal", "must": "pass"},
+  {"name": "looser", "root": "fixtures/looser", "must": "red", "says": "never looser"},
+  {"name": "looser-higher", "root": "fixtures/looser-higher", "must": "red", "says": "never looser"},
+  {"name": "unknown-setting", "root": "fixtures/unknown-setting", "must": "red", "says": "not a limit"},
+  {"name": "no-reason", "root": "fixtures/no-reason", "must": "red", "says": "gives no reason"},
+  {"name": "no-within", "root": "fixtures/no-within", "must": "red", "says": "does not say which organisation"},
+  {"name": "missing-organisation", "root": "fixtures/missing-organisation", "must": "red", "says": "has no signed limits"}
+]

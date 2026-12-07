@@ -7,5 +7,5 @@
      "except": ["skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json"]},
     {"name": "harness", "branches": ["harness/"], "paths": ["*"]}
   ],
-  "truth": ["cases/*.json", "skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json", "studio/*/pack.json"]
+  "truth": ["cases/*.json", "skills/*/SKILL.md", "skills/*/threshold", "skills/*/output.schema.json", "studio/*/pack.json", "studio/*/limits.json", "studio/*/settings.json"]
 }
