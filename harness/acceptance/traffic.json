@@ -1,0 +1,6006 @@
+{
+ "note": "Invented toy applicants for the lab's acceptance stage (spec 0006 \u00a75.6). Not real data.",
+ "seed": 6,
+ "rows": [
+  {
+   "id": "t0000",
+   "monthly_income": 8800,
+   "monthly_debts": 1040,
+   "new_loan_payment": 1877
+  },
+  {
+   "id": "t0001",
+   "monthly_income": 1500,
+   "monthly_debts": 420,
+   "new_loan_payment": 119
+  },
+  {
+   "id": "t0002",
+   "monthly_income": 6250,
+   "monthly_debts": 460,
+   "new_loan_payment": 472
+  },
+  {
+   "id": "t0003",
+   "monthly_income": 4000,
+   "monthly_debts": 655,
+   "new_loan_payment": 599
+  },
+  {
+   "id": "t0004",
+   "monthly_income": 2700,
+   "monthly_debts": 645,
+   "new_loan_payment": 300
+  },
+  {
+   "id": "t0005",
+   "monthly_income": 4850,
+   "monthly_debts": 450,
+   "new_loan_payment": 1327
+  },
+  {
+   "id": "t0006",
+   "monthly_income": 6900,
+   "monthly_debts": 945,
+   "new_loan_payment": 443
+  },
+  {
+   "id": "t0007",
+   "monthly_income": 4700,
+   "monthly_debts": 300,
+   "new_loan_payment": 647
+  },
+  {
+   "id": "t0008",
+   "monthly_income": 5200,
+   "monthly_debts": 660,
+   "new_loan_payment": 229
+  },
+  {
+   "id": "t0009",
+   "monthly_income": 6100,
+   "monthly_debts": 860,
+   "new_loan_payment": 1867
+  },
+  {
+   "id": "t0010",
+   "monthly_income": 8850,
+   "monthly_debts": 2385,
+   "new_loan_payment": 1105
+  },
+  {
+   "id": "t0011",
+   "monthly_income": 1850,
+   "monthly_debts": 225,
+   "new_loan_payment": 264
+  },
+  {
+   "id": "t0012",
+   "monthly_income": 6050,
+   "monthly_debts": 880,
+   "new_loan_payment": 326
+  },
+  {
+   "id": "t0013",
+   "monthly_income": 8200,
+   "monthly_debts": 1080,
+   "new_loan_payment": 1920
+  },
+  {
+   "id": "t0014",
+   "monthly_income": 4000,
+   "monthly_debts": 575,
+   "new_loan_payment": 451
+  },
+  {
+   "id": "t0015",
+   "monthly_income": 0,
+   "monthly_debts": 250,
+   "new_loan_payment": 100
+  },
+  {
+   "id": "t0016",
+   "monthly_income": 5750,
+   "monthly_debts": 1265,
+   "new_loan_payment": 952
+  },
+  {
+   "id": "t0017",
+   "monthly_income": 6250,
+   "monthly_debts": 530,
+   "new_loan_payment": 1388
+  },
+  {
+   "id": "t0018",
+   "monthly_income": 7750,
+   "monthly_debts": 1585,
+   "new_loan_payment": 862
+  },
+  {
+   "id": "t0019",
+   "monthly_income": 6550,
+   "monthly_debts": 1435,
+   "new_loan_payment": 663
+  },
+  {
+   "id": "t0020",
+   "monthly_income": 2600,
+   "monthly_debts": 735,
+   "new_loan_payment": 266
+  },
+  {
+   "id": "t0021",
+   "monthly_income": 7200,
+   "monthly_debts": 540,
+   "new_loan_payment": 1652
+  },
+  {
+   "id": "t0022",
+   "monthly_income": 6950,
+   "monthly_debts": 1230,
+   "new_loan_payment": 1529
+  },
+  {
+   "id": "t0023",
+   "monthly_income": 2550,
+   "monthly_debts": 465,
+   "new_loan_payment": 525
+  },
+  {
+   "id": "t0024",
+   "monthly_income": 0,
+   "monthly_debts": 175,
+   "new_loan_payment": 300
+  },
+  {
+   "id": "t0025",
+   "monthly_income": 9000,
+   "monthly_debts": 1100,
+   "new_loan_payment": 1093
+  },
+  {
+   "id": "t0026",
+   "monthly_income": 5700,
+   "monthly_debts": 680,
+   "new_loan_payment": 844
+  },
+  {
+   "id": "t0027",
+   "monthly_income": 6850,
+   "monthly_debts": 900,
+   "new_loan_payment": 961
+  },
+  {
+   "id": "t0028",
+   "monthly_income": 7600,
+   "monthly_debts": 1525,
+   "new_loan_payment": 1534
+  },
+  {
+   "id": "t0029",
+   "monthly_income": 7450,
+   "monthly_debts": 2225,
+   "new_loan_payment": 618
+  },
+  {
+   "id": "t0030",
+   "monthly_income": 6300,
+   "monthly_debts": 1005,
+   "new_loan_payment": 702
+  },
+  {
+   "id": "t0031",
+   "monthly_income": 7700,
+   "monthly_debts": 1245,
+   "new_loan_payment": 541
+  },
+  {
+   "id": "t0032",
+   "monthly_income": 0,
+   "monthly_debts": 700,
+   "new_loan_payment": 125
+  },
+  {
+   "id": "t0033",
+   "monthly_income": 3800,
+   "monthly_debts": 430,
+   "new_loan_payment": 1173
+  },
+  {
+   "id": "t0034",
+   "monthly_income": 6200,
+   "monthly_debts": 2240,
+   "new_loan_payment": 904
+  },
+  {
+   "id": "t0035",
+   "monthly_income": 2250,
+   "monthly_debts": 185,
+   "new_loan_payment": 333
+  },
+  {
+   "id": "t0036",
+   "monthly_income": 1650,
+   "monthly_debts": 485,
+   "new_loan_payment": 217
+  },
+  {
+   "id": "t0037",
+   "monthly_income": 7750,
+   "monthly_debts": 850,
+   "new_loan_payment": 1163
+  },
+  {
+   "id": "t0038",
+   "monthly_income": 3350,
+   "monthly_debts": 345,
+   "new_loan_payment": 538
+  },
+  {
+   "id": "t0039",
+   "monthly_income": 1950,
+   "monthly_debts": 105,
+   "new_loan_payment": 292
+  },
+  {
+   "id": "t0040",
+   "monthly_income": 7600,
+   "monthly_debts": 2115,
+   "new_loan_payment": 1544
+  },
+  {
+   "id": "t0041",
+   "monthly_income": 8550,
+   "monthly_debts": 955,
+   "new_loan_payment": 2866
+  },
+  {
+   "id": "t0042",
+   "monthly_income": 4850,
+   "monthly_debts": 1090,
+   "new_loan_payment": 1227
+  },
+  {
+   "id": "t0043",
+   "monthly_income": 1750,
+   "monthly_debts": 300,
+   "new_loan_payment": 90
+  },
+  {
+   "id": "t0044",
+   "monthly_income": 7100,
+   "monthly_debts": 1215,
+   "new_loan_payment": 1056
+  },
+  {
+   "id": "t0045",
+   "monthly_income": 7600,
+   "monthly_debts": 950,
+   "new_loan_payment": 446
+  },
+  {
+   "id": "t0046",
+   "monthly_income": 6150,
+   "monthly_debts": 780,
+   "new_loan_payment": 2345
+  },
+  {
+   "id": "t0047",
+   "monthly_income": 5000,
+   "monthly_debts": 1220,
+   "new_loan_payment": 1436
+  },
+  {
+   "id": "t0048",
+   "monthly_income": 6250,
+   "monthly_debts": 850,
+   "new_loan_payment": 382
+  },
+  {
+   "id": "t0049",
+   "monthly_income": 4550,
+   "monthly_debts": 220,
+   "new_loan_payment": 508
+  },
+  {
+   "id": "t0050",
+   "monthly_income": 6200,
+   "monthly_debts": 2070,
+   "new_loan_payment": 1141
+  },
+  {
+   "id": "t0051",
+   "monthly_income": 4150,
+   "monthly_debts": 300,
+   "new_loan_payment": 922
+  },
+  {
+   "id": "t0052",
+   "monthly_income": 2950,
+   "monthly_debts": 425,
+   "new_loan_payment": 230
+  },
+  {
+   "id": "t0053",
+   "monthly_income": 2450,
+   "monthly_debts": 570,
+   "new_loan_payment": 156
+  },
+  {
+   "id": "t0054",
+   "monthly_income": 3850,
+   "monthly_debts": 325,
+   "new_loan_payment": 555
+  },
+  {
+   "id": "t0055",
+   "monthly_income": 3400,
+   "monthly_debts": 1050,
+   "new_loan_payment": 497
+  },
+  {
+   "id": "t0056",
+   "monthly_income": 4300,
+   "monthly_debts": 475,
+   "new_loan_payment": 1246
+  },
+  {
+   "id": "t0057",
+   "monthly_income": 3550,
+   "monthly_debts": 1085,
+   "new_loan_payment": 937
+  },
+  {
+   "id": "t0058",
+   "monthly_income": 1550,
+   "monthly_debts": 170,
+   "new_loan_payment": 379
+  },
+  {
+   "id": "t0059",
+   "monthly_income": 5650,
+   "monthly_debts": 400,
+   "new_loan_payment": 1535
+  },
+  {
+   "id": "t0060",
+   "monthly_income": 8250,
+   "monthly_debts": 1990,
+   "new_loan_payment": 1166
+  },
+  {
+   "id": "t0061",
+   "monthly_income": 8450,
+   "monthly_debts": 1535,
+   "new_loan_payment": 1020
+  },
+  {
+   "id": "t0062",
+   "monthly_income": 3400,
+   "monthly_debts": 545,
+   "new_loan_payment": 716
+  },
+  {
+   "id": "t0063",
+   "monthly_income": 0,
+   "monthly_debts": 750,
+   "new_loan_payment": 125
+  },
+  {
+   "id": "t0064",
+   "monthly_income": 2950,
+   "monthly_debts": 620,
+   "new_loan_payment": 402
+  },
+  {
+   "id": "t0065",
+   "monthly_income": 1900,
+   "monthly_debts": 215,
+   "new_loan_payment": 274
+  },
+  {
+   "id": "t0066",
+   "monthly_income": 8700,
+   "monthly_debts": 1150,
+   "new_loan_payment": 3350
+  },
+  {
+   "id": "t0067",
+   "monthly_income": 2450,
+   "monthly_debts": 340,
+   "new_loan_payment": 792
+  },
+  {
+   "id": "t0068",
+   "monthly_income": 7100,
+   "monthly_debts": 1185,
+   "new_loan_payment": 314
+  },
+  {
+   "id": "t0069",
+   "monthly_income": 2100,
+   "monthly_debts": 235,
+   "new_loan_payment": 96
+  },
+  {
+   "id": "t0070",
+   "monthly_income": 6900,
+   "monthly_debts": 895,
+   "new_loan_payment": 1021
+  },
+  {
+   "id": "t0071",
+   "monthly_income": 4050,
+   "monthly_debts": 800,
+   "new_loan_payment": 739
+  },
+  {
+   "id": "t0072",
+   "monthly_income": 4200,
+   "monthly_debts": 300,
+   "new_loan_payment": 280
+  },
+  {
+   "id": "t0073",
+   "monthly_income": 5700,
+   "monthly_debts": 640,
+   "new_loan_payment": 509
+  },
+  {
+   "id": "t0074",
+   "monthly_income": 1900,
+   "monthly_debts": 250,
+   "new_loan_payment": 495
+  },
+  {
+   "id": "t0075",
+   "monthly_income": 1850,
+   "monthly_debts": 295,
+   "new_loan_payment": 431
+  },
+  {
+   "id": "t0076",
+   "monthly_income": 2150,
+   "monthly_debts": 135,
+   "new_loan_payment": 204
+  },
+  {
+   "id": "t0077",
+   "monthly_income": 0,
+   "monthly_debts": 400,
+   "new_loan_payment": 150
+  },
+  {
+   "id": "t0078",
+   "monthly_income": 4950,
+   "monthly_debts": 570,
+   "new_loan_payment": 508
+  },
+  {
+   "id": "t0079",
+   "monthly_income": 4600,
+   "monthly_debts": 780,
+   "new_loan_payment": 625
+  },
+  {
+   "id": "t0080",
+   "monthly_income": 8700,
+   "monthly_debts": 2940,
+   "new_loan_payment": 940
+  },
+  {
+   "id": "t0081",
+   "monthly_income": 4700,
+   "monthly_debts": 705,
+   "new_loan_payment": 1527
+  },
+  {
+   "id": "t0082",
+   "monthly_income": 7200,
+   "monthly_debts": 455,
+   "new_loan_payment": 1267
+  },
+  {
+   "id": "t0083",
+   "monthly_income": 1500,
+   "monthly_debts": 180,
+   "new_loan_payment": 142
+  },
+  {
+   "id": "t0084",
+   "monthly_income": 7550,
+   "monthly_debts": 2320,
+   "new_loan_payment": 1190
+  },
+  {
+   "id": "t0085",
+   "monthly_income": 8400,
+   "monthly_debts": 1940,
+   "new_loan_payment": 813
+  },
+  {
+   "id": "t0086",
+   "monthly_income": 6450,
+   "monthly_debts": 2300,
+   "new_loan_payment": 884
+  },
+  {
+   "id": "t0087",
+   "monthly_income": 1600,
+   "monthly_debts": 120,
+   "new_loan_payment": 306
+  },
+  {
+   "id": "t0088",
+   "monthly_income": 6200,
+   "monthly_debts": 805,
+   "new_loan_payment": 1600
+  },
+  {
+   "id": "t0089",
+   "monthly_income": 5400,
+   "monthly_debts": 965,
+   "new_loan_payment": 718
+  },
+  {
+   "id": "t0090",
+   "monthly_income": 4450,
+   "monthly_debts": 380,
+   "new_loan_payment": 506
+  },
+  {
+   "id": "t0091",
+   "monthly_income": 3100,
+   "monthly_debts": 440,
+   "new_loan_payment": 1078
+  },
+  {
+   "id": "t0092",
+   "monthly_income": 2100,
+   "monthly_debts": 440,
+   "new_loan_payment": 448
+  },
+  {
+   "id": "t0093",
+   "monthly_income": 6150,
+   "monthly_debts": 1120,
+   "new_loan_payment": 664
+  },
+  {
+   "id": "t0094",
+   "monthly_income": 6450,
+   "monthly_debts": 1655,
+   "new_loan_payment": 786
+  },
+  {
+   "id": "t0095",
+   "monthly_income": 2350,
+   "monthly_debts": 215,
+   "new_loan_payment": 178
+  },
+  {
+   "id": "t0096",
+   "monthly_income": 3450,
+   "monthly_debts": 780,
+   "new_loan_payment": 383
+  },
+  {
+   "id": "t0097",
+   "monthly_income": 2600,
+   "monthly_debts": 760,
+   "new_loan_payment": 402
+  },
+  {
+   "id": "t0098",
+   "monthly_income": 4250,
+   "monthly_debts": 630,
+   "new_loan_payment": 356
+  },
+  {
+   "id": "t0099",
+   "monthly_income": 4600,
+   "monthly_debts": 645,
+   "new_loan_payment": 469
+  },
+  {
+   "id": "t0100",
+   "monthly_income": 7600,
+   "monthly_debts": 655,
+   "new_loan_payment": 1811
+  },
+  {
+   "id": "t0101",
+   "monthly_income": 3200,
+   "monthly_debts": 755,
+   "new_loan_payment": 635
+  },
+  {
+   "id": "t0102",
+   "monthly_income": 3350,
+   "monthly_debts": 930,
+   "new_loan_payment": 313
+  },
+  {
+   "id": "t0103",
+   "monthly_income": 5000,
+   "monthly_debts": 540,
+   "new_loan_payment": 370
+  },
+  {
+   "id": "t0104",
+   "monthly_income": 7600,
+   "monthly_debts": 585,
+   "new_loan_payment": 1877
+  },
+  {
+   "id": "t0105",
+   "monthly_income": 5000,
+   "monthly_debts": 780,
+   "new_loan_payment": 248
+  },
+  {
+   "id": "t0106",
+   "monthly_income": 5800,
+   "monthly_debts": 1100,
+   "new_loan_payment": 1500
+  },
+  {
+   "id": "t0107",
+   "monthly_income": 3350,
+   "monthly_debts": 905,
+   "new_loan_payment": 493
+  },
+  {
+   "id": "t0108",
+   "monthly_income": 1700,
+   "monthly_debts": 235,
+   "new_loan_payment": 573
+  },
+  {
+   "id": "t0109",
+   "monthly_income": 7200,
+   "monthly_debts": 2630,
+   "new_loan_payment": 808
+  },
+  {
+   "id": "t0110",
+   "monthly_income": 3100,
+   "monthly_debts": 250,
+   "new_loan_payment": 774
+  },
+  {
+   "id": "t0111",
+   "monthly_income": 3000,
+   "monthly_debts": 390,
+   "new_loan_payment": 353
+  },
+  {
+   "id": "t0112",
+   "monthly_income": 3650,
+   "monthly_debts": 515,
+   "new_loan_payment": 462
+  },
+  {
+   "id": "t0113",
+   "monthly_income": 5900,
+   "monthly_debts": 840,
+   "new_loan_payment": 1468
+  },
+  {
+   "id": "t0114",
+   "monthly_income": 8600,
+   "monthly_debts": 785,
+   "new_loan_payment": 2667
+  },
+  {
+   "id": "t0115",
+   "monthly_income": 4650,
+   "monthly_debts": 345,
+   "new_loan_payment": 1375
+  },
+  {
+   "id": "t0116",
+   "monthly_income": 7800,
+   "monthly_debts": 1475,
+   "new_loan_payment": 611
+  },
+  {
+   "id": "t0117",
+   "monthly_income": 0,
+   "monthly_debts": 325,
+   "new_loan_payment": 550
+  },
+  {
+   "id": "t0118",
+   "monthly_income": 5350,
+   "monthly_debts": 535,
+   "new_loan_payment": 936
+  },
+  {
+   "id": "t0119",
+   "monthly_income": 5350,
+   "monthly_debts": 835,
+   "new_loan_payment": 1688
+  },
+  {
+   "id": "t0120",
+   "monthly_income": 3650,
+   "monthly_debts": 530,
+   "new_loan_payment": 198
+  },
+  {
+   "id": "t0121",
+   "monthly_income": 6050,
+   "monthly_debts": 870,
+   "new_loan_payment": 922
+  },
+  {
+   "id": "t0122",
+   "monthly_income": 4300,
+   "monthly_debts": 1175,
+   "new_loan_payment": 871
+  },
+  {
+   "id": "t0123",
+   "monthly_income": 3050,
+   "monthly_debts": 275,
+   "new_loan_payment": 330
+  },
+  {
+   "id": "t0124",
+   "monthly_income": 8950,
+   "monthly_debts": 1035,
+   "new_loan_payment": 1200
+  },
+  {
+   "id": "t0125",
+   "monthly_income": 4300,
+   "monthly_debts": 1130,
+   "new_loan_payment": 1182
+  },
+  {
+   "id": "t0126",
+   "monthly_income": 7900,
+   "monthly_debts": 755,
+   "new_loan_payment": 1351
+  },
+  {
+   "id": "t0127",
+   "monthly_income": 6100,
+   "monthly_debts": 815,
+   "new_loan_payment": 1116
+  },
+  {
+   "id": "t0128",
+   "monthly_income": 8450,
+   "monthly_debts": 2425,
+   "new_loan_payment": 755
+  },
+  {
+   "id": "t0129",
+   "monthly_income": 2250,
+   "monthly_debts": 385,
+   "new_loan_payment": 261
+  },
+  {
+   "id": "t0130",
+   "monthly_income": 7950,
+   "monthly_debts": 720,
+   "new_loan_payment": 2328
+  },
+  {
+   "id": "t0131",
+   "monthly_income": 7000,
+   "monthly_debts": 600,
+   "new_loan_payment": 1076
+  },
+  {
+   "id": "t0132",
+   "monthly_income": 1500,
+   "monthly_debts": 245,
+   "new_loan_payment": 355
+  },
+  {
+   "id": "t0133",
+   "monthly_income": 6650,
+   "monthly_debts": 1915,
+   "new_loan_payment": 1120
+  },
+  {
+   "id": "t0134",
+   "monthly_income": 2950,
+   "monthly_debts": 625,
+   "new_loan_payment": 361
+  },
+  {
+   "id": "t0135",
+   "monthly_income": 5450,
+   "monthly_debts": 175,
+   "new_loan_payment": 592
+  },
+  {
+   "id": "t0136",
+   "monthly_income": 8050,
+   "monthly_debts": 815,
+   "new_loan_payment": 1637
+  },
+  {
+   "id": "t0137",
+   "monthly_income": 5250,
+   "monthly_debts": 1795,
+   "new_loan_payment": 630
+  },
+  {
+   "id": "t0138",
+   "monthly_income": 2850,
+   "monthly_debts": 800,
+   "new_loan_payment": 699
+  },
+  {
+   "id": "t0139",
+   "monthly_income": 1850,
+   "monthly_debts": 150,
+   "new_loan_payment": 465
+  },
+  {
+   "id": "t0140",
+   "monthly_income": 5000,
+   "monthly_debts": 695,
+   "new_loan_payment": 1685
+  },
+  {
+   "id": "t0141",
+   "monthly_income": 1800,
+   "monthly_debts": 480,
+   "new_loan_payment": 171
+  },
+  {
+   "id": "t0142",
+   "monthly_income": 7550,
+   "monthly_debts": 985,
+   "new_loan_payment": 1523
+  },
+  {
+   "id": "t0143",
+   "monthly_income": 7300,
+   "monthly_debts": 470,
+   "new_loan_payment": 1280
+  },
+  {
+   "id": "t0144",
+   "monthly_income": 3250,
+   "monthly_debts": 560,
+   "new_loan_payment": 609
+  },
+  {
+   "id": "t0145",
+   "monthly_income": 5000,
+   "monthly_debts": 570,
+   "new_loan_payment": 1241
+  },
+  {
+   "id": "t0146",
+   "monthly_income": 4350,
+   "monthly_debts": 595,
+   "new_loan_payment": 760
+  },
+  {
+   "id": "t0147",
+   "monthly_income": 8850,
+   "monthly_debts": 960,
+   "new_loan_payment": 3403
+  },
+  {
+   "id": "t0148",
+   "monthly_income": 5500,
+   "monthly_debts": 650,
+   "new_loan_payment": 1193
+  },
+  {
+   "id": "t0149",
+   "monthly_income": 7050,
+   "monthly_debts": 1325,
+   "new_loan_payment": 784
+  },
+  {
+   "id": "t0150",
+   "monthly_income": 6250,
+   "monthly_debts": 655,
+   "new_loan_payment": 466
+  },
+  {
+   "id": "t0151",
+   "monthly_income": 3800,
+   "monthly_debts": 660,
+   "new_loan_payment": 709
+  },
+  {
+   "id": "t0152",
+   "monthly_income": 2800,
+   "monthly_debts": 420,
+   "new_loan_payment": 578
+  },
+  {
+   "id": "t0153",
+   "monthly_income": 6950,
+   "monthly_debts": 900,
+   "new_loan_payment": 1374
+  },
+  {
+   "id": "t0154",
+   "monthly_income": 7300,
+   "monthly_debts": 1730,
+   "new_loan_payment": 691
+  },
+  {
+   "id": "t0155",
+   "monthly_income": 2850,
+   "monthly_debts": 550,
+   "new_loan_payment": 392
+  },
+  {
+   "id": "t0156",
+   "monthly_income": 1800,
+   "monthly_debts": 495,
+   "new_loan_payment": 482
+  },
+  {
+   "id": "t0157",
+   "monthly_income": 5950,
+   "monthly_debts": 425,
+   "new_loan_payment": 961
+  },
+  {
+   "id": "t0158",
+   "monthly_income": 8300,
+   "monthly_debts": 800,
+   "new_loan_payment": 2183
+  },
+  {
+   "id": "t0159",
+   "monthly_income": 5900,
+   "monthly_debts": 985,
+   "new_loan_payment": 549
+  },
+  {
+   "id": "t0160",
+   "monthly_income": 4700,
+   "monthly_debts": 1345,
+   "new_loan_payment": 375
+  },
+  {
+   "id": "t0161",
+   "monthly_income": 4850,
+   "monthly_debts": 930,
+   "new_loan_payment": 555
+  },
+  {
+   "id": "t0162",
+   "monthly_income": 1500,
+   "monthly_debts": 145,
+   "new_loan_payment": 327
+  },
+  {
+   "id": "t0163",
+   "monthly_income": 6000,
+   "monthly_debts": 670,
+   "new_loan_payment": 1411
+  },
+  {
+   "id": "t0164",
+   "monthly_income": 2050,
+   "monthly_debts": 175,
+   "new_loan_payment": 499
+  },
+  {
+   "id": "t0165",
+   "monthly_income": 6800,
+   "monthly_debts": 1655,
+   "new_loan_payment": 1776
+  },
+  {
+   "id": "t0166",
+   "monthly_income": 4100,
+   "monthly_debts": 305,
+   "new_loan_payment": 621
+  },
+  {
+   "id": "t0167",
+   "monthly_income": 4350,
+   "monthly_debts": 395,
+   "new_loan_payment": 789
+  },
+  {
+   "id": "t0168",
+   "monthly_income": 7550,
+   "monthly_debts": 1490,
+   "new_loan_payment": 789
+  },
+  {
+   "id": "t0169",
+   "monthly_income": 5050,
+   "monthly_debts": 1535,
+   "new_loan_payment": 537
+  },
+  {
+   "id": "t0170",
+   "monthly_income": 2200,
+   "monthly_debts": 430,
+   "new_loan_payment": 117
+  },
+  {
+   "id": "t0171",
+   "monthly_income": 8250,
+   "monthly_debts": 645,
+   "new_loan_payment": 771
+  },
+  {
+   "id": "t0172",
+   "monthly_income": 1800,
+   "monthly_debts": 535,
+   "new_loan_payment": 385
+  },
+  {
+   "id": "t0173",
+   "monthly_income": 2500,
+   "monthly_debts": 615,
+   "new_loan_payment": 298
+  },
+  {
+   "id": "t0174",
+   "monthly_income": 7950,
+   "monthly_debts": 880,
+   "new_loan_payment": 744
+  },
+  {
+   "id": "t0175",
+   "monthly_income": 7650,
+   "monthly_debts": 1125,
+   "new_loan_payment": 2493
+  },
+  {
+   "id": "t0176",
+   "monthly_income": 4150,
+   "monthly_debts": 360,
+   "new_loan_payment": 1386
+  },
+  {
+   "id": "t0177",
+   "monthly_income": 5650,
+   "monthly_debts": 580,
+   "new_loan_payment": 1419
+  },
+  {
+   "id": "t0178",
+   "monthly_income": 1550,
+   "monthly_debts": 165,
+   "new_loan_payment": 157
+  },
+  {
+   "id": "t0179",
+   "monthly_income": 4250,
+   "monthly_debts": 920,
+   "new_loan_payment": 802
+  },
+  {
+   "id": "t0180",
+   "monthly_income": 8450,
+   "monthly_debts": 1530,
+   "new_loan_payment": 1537
+  },
+  {
+   "id": "t0181",
+   "monthly_income": 7000,
+   "monthly_debts": 1325,
+   "new_loan_payment": 1207
+  },
+  {
+   "id": "t0182",
+   "monthly_income": 3650,
+   "monthly_debts": 450,
+   "new_loan_payment": 958
+  },
+  {
+   "id": "t0183",
+   "monthly_income": 5100,
+   "monthly_debts": 1195,
+   "new_loan_payment": 815
+  },
+  {
+   "id": "t0184",
+   "monthly_income": 7100,
+   "monthly_debts": 1280,
+   "new_loan_payment": 715
+  },
+  {
+   "id": "t0185",
+   "monthly_income": 6100,
+   "monthly_debts": 900,
+   "new_loan_payment": 1414
+  },
+  {
+   "id": "t0186",
+   "monthly_income": 6050,
+   "monthly_debts": 805,
+   "new_loan_payment": 1001
+  },
+  {
+   "id": "t0187",
+   "monthly_income": 5150,
+   "monthly_debts": 1110,
+   "new_loan_payment": 769
+  },
+  {
+   "id": "t0188",
+   "monthly_income": 4750,
+   "monthly_debts": 870,
+   "new_loan_payment": 870
+  },
+  {
+   "id": "t0189",
+   "monthly_income": 0,
+   "monthly_debts": 100,
+   "new_loan_payment": 275
+  },
+  {
+   "id": "t0190",
+   "monthly_income": 8300,
+   "monthly_debts": 2365,
+   "new_loan_payment": 661
+  },
+  {
+   "id": "t0191",
+   "monthly_income": 8450,
+   "monthly_debts": 3160,
+   "new_loan_payment": 1342
+  },
+  {
+   "id": "t0192",
+   "monthly_income": 2000,
+   "monthly_debts": 170,
+   "new_loan_payment": 264
+  },
+  {
+   "id": "t0193",
+   "monthly_income": 5200,
+   "monthly_debts": 340,
+   "new_loan_payment": 282
+  },
+  {
+   "id": "t0194",
+   "monthly_income": 3150,
+   "monthly_debts": 585,
+   "new_loan_payment": 322
+  },
+  {
+   "id": "t0195",
+   "monthly_income": 8250,
+   "monthly_debts": 2575,
+   "new_loan_payment": 2134
+  },
+  {
+   "id": "t0196",
+   "monthly_income": 1500,
+   "monthly_debts": 180,
+   "new_loan_payment": 376
+  },
+  {
+   "id": "t0197",
+   "monthly_income": 2350,
+   "monthly_debts": 645,
+   "new_loan_payment": 486
+  },
+  {
+   "id": "t0198",
+   "monthly_income": 5500,
+   "monthly_debts": 1495,
+   "new_loan_payment": 1240
+  },
+  {
+   "id": "t0199",
+   "monthly_income": 6700,
+   "monthly_debts": 1650,
+   "new_loan_payment": 714
+  },
+  {
+   "id": "t0200",
+   "monthly_income": 2250,
+   "monthly_debts": 630,
+   "new_loan_payment": 162
+  },
+  {
+   "id": "t0201",
+   "monthly_income": 4500,
+   "monthly_debts": 360,
+   "new_loan_payment": 834
+  },
+  {
+   "id": "t0202",
+   "monthly_income": 3750,
+   "monthly_debts": 600,
+   "new_loan_payment": 514
+  },
+  {
+   "id": "t0203",
+   "monthly_income": 4350,
+   "monthly_debts": 645,
+   "new_loan_payment": 302
+  },
+  {
+   "id": "t0204",
+   "monthly_income": 7250,
+   "monthly_debts": 750,
+   "new_loan_payment": 656
+  },
+  {
+   "id": "t0205",
+   "monthly_income": 6050,
+   "monthly_debts": 960,
+   "new_loan_payment": 923
+  },
+  {
+   "id": "t0206",
+   "monthly_income": 4550,
+   "monthly_debts": 745,
+   "new_loan_payment": 897
+  },
+  {
+   "id": "t0207",
+   "monthly_income": 7200,
+   "monthly_debts": 1415,
+   "new_loan_payment": 1119
+  },
+  {
+   "id": "t0208",
+   "monthly_income": 4650,
+   "monthly_debts": 1355,
+   "new_loan_payment": 534
+  },
+  {
+   "id": "t0209",
+   "monthly_income": 6900,
+   "monthly_debts": 1210,
+   "new_loan_payment": 911
+  },
+  {
+   "id": "t0210",
+   "monthly_income": 7250,
+   "monthly_debts": 1630,
+   "new_loan_payment": 1031
+  },
+  {
+   "id": "t0211",
+   "monthly_income": 2750,
+   "monthly_debts": 175,
+   "new_loan_payment": 387
+  },
+  {
+   "id": "t0212",
+   "monthly_income": 7850,
+   "monthly_debts": 2130,
+   "new_loan_payment": 1055
+  },
+  {
+   "id": "t0213",
+   "monthly_income": 1550,
+   "monthly_debts": 85,
+   "new_loan_payment": 292
+  },
+  {
+   "id": "t0214",
+   "monthly_income": 0,
+   "monthly_debts": 700,
+   "new_loan_payment": 650
+  },
+  {
+   "id": "t0215",
+   "monthly_income": 3000,
+   "monthly_debts": 145,
+   "new_loan_payment": 552
+  },
+  {
+   "id": "t0216",
+   "monthly_income": 6000,
+   "monthly_debts": 580,
+   "new_loan_payment": 779
+  },
+  {
+   "id": "t0217",
+   "monthly_income": 8650,
+   "monthly_debts": 2370,
+   "new_loan_payment": 1702
+  },
+  {
+   "id": "t0218",
+   "monthly_income": 2950,
+   "monthly_debts": 525,
+   "new_loan_payment": 575
+  },
+  {
+   "id": "t0219",
+   "monthly_income": 2100,
+   "monthly_debts": 430,
+   "new_loan_payment": 313
+  },
+  {
+   "id": "t0220",
+   "monthly_income": 8350,
+   "monthly_debts": 990,
+   "new_loan_payment": 1965
+  },
+  {
+   "id": "t0221",
+   "monthly_income": 5700,
+   "monthly_debts": 1480,
+   "new_loan_payment": 586
+  },
+  {
+   "id": "t0222",
+   "monthly_income": 5000,
+   "monthly_debts": 730,
+   "new_loan_payment": 1144
+  },
+  {
+   "id": "t0223",
+   "monthly_income": 5950,
+   "monthly_debts": 1545,
+   "new_loan_payment": 592
+  },
+  {
+   "id": "t0224",
+   "monthly_income": 4900,
+   "monthly_debts": 1015,
+   "new_loan_payment": 436
+  },
+  {
+   "id": "t0225",
+   "monthly_income": 2000,
+   "monthly_debts": 290,
+   "new_loan_payment": 698
+  },
+  {
+   "id": "t0226",
+   "monthly_income": 1650,
+   "monthly_debts": 220,
+   "new_loan_payment": 265
+  },
+  {
+   "id": "t0227",
+   "monthly_income": 3100,
+   "monthly_debts": 625,
+   "new_loan_payment": 1083
+  },
+  {
+   "id": "t0228",
+   "monthly_income": 4200,
+   "monthly_debts": 285,
+   "new_loan_payment": 586
+  },
+  {
+   "id": "t0229",
+   "monthly_income": 1600,
+   "monthly_debts": 310,
+   "new_loan_payment": 152
+  },
+  {
+   "id": "t0230",
+   "monthly_income": 2400,
+   "monthly_debts": 515,
+   "new_loan_payment": 454
+  },
+  {
+   "id": "t0231",
+   "monthly_income": 3500,
+   "monthly_debts": 1340,
+   "new_loan_payment": 459
+  },
+  {
+   "id": "t0232",
+   "monthly_income": 7050,
+   "monthly_debts": 1070,
+   "new_loan_payment": 1418
+  },
+  {
+   "id": "t0233",
+   "monthly_income": 5300,
+   "monthly_debts": 1015,
+   "new_loan_payment": 720
+  },
+  {
+   "id": "t0234",
+   "monthly_income": 1500,
+   "monthly_debts": 120,
+   "new_loan_payment": 302
+  },
+  {
+   "id": "t0235",
+   "monthly_income": 4200,
+   "monthly_debts": 185,
+   "new_loan_payment": 735
+  },
+  {
+   "id": "t0236",
+   "monthly_income": 6250,
+   "monthly_debts": 1325,
+   "new_loan_payment": 1176
+  },
+  {
+   "id": "t0237",
+   "monthly_income": 5900,
+   "monthly_debts": 1725,
+   "new_loan_payment": 892
+  },
+  {
+   "id": "t0238",
+   "monthly_income": 2900,
+   "monthly_debts": 605,
+   "new_loan_payment": 665
+  },
+  {
+   "id": "t0239",
+   "monthly_income": 6950,
+   "monthly_debts": 1250,
+   "new_loan_payment": 833
+  },
+  {
+   "id": "t0240",
+   "monthly_income": 1650,
+   "monthly_debts": 120,
+   "new_loan_payment": 325
+  },
+  {
+   "id": "t0241",
+   "monthly_income": 1750,
+   "monthly_debts": 50,
+   "new_loan_payment": 195
+  },
+  {
+   "id": "t0242",
+   "monthly_income": 2450,
+   "monthly_debts": 250,
+   "new_loan_payment": 827
+  },
+  {
+   "id": "t0243",
+   "monthly_income": 5000,
+   "monthly_debts": 465,
+   "new_loan_payment": 939
+  },
+  {
+   "id": "t0244",
+   "monthly_income": 5700,
+   "monthly_debts": 460,
+   "new_loan_payment": 1098
+  },
+  {
+   "id": "t0245",
+   "monthly_income": 2150,
+   "monthly_debts": 280,
+   "new_loan_payment": 815
+  },
+  {
+   "id": "t0246",
+   "monthly_income": 7450,
+   "monthly_debts": 1325,
+   "new_loan_payment": 1214
+  },
+  {
+   "id": "t0247",
+   "monthly_income": 6400,
+   "monthly_debts": 535,
+   "new_loan_payment": 1651
+  },
+  {
+   "id": "t0248",
+   "monthly_income": 5000,
+   "monthly_debts": 920,
+   "new_loan_payment": 357
+  },
+  {
+   "id": "t0249",
+   "monthly_income": 1800,
+   "monthly_debts": 420,
+   "new_loan_payment": 251
+  },
+  {
+   "id": "t0250",
+   "monthly_income": 7300,
+   "monthly_debts": 1090,
+   "new_loan_payment": 456
+  },
+  {
+   "id": "t0251",
+   "monthly_income": 3600,
+   "monthly_debts": 220,
+   "new_loan_payment": 664
+  },
+  {
+   "id": "t0252",
+   "monthly_income": 7650,
+   "monthly_debts": 1200,
+   "new_loan_payment": 823
+  },
+  {
+   "id": "t0253",
+   "monthly_income": 1650,
+   "monthly_debts": 285,
+   "new_loan_payment": 249
+  },
+  {
+   "id": "t0254",
+   "monthly_income": 1900,
+   "monthly_debts": 545,
+   "new_loan_payment": 185
+  },
+  {
+   "id": "t0255",
+   "monthly_income": 0,
+   "monthly_debts": 500,
+   "new_loan_payment": 525
+  },
+  {
+   "id": "t0256",
+   "monthly_income": 7500,
+   "monthly_debts": 900,
+   "new_loan_payment": 1090
+  },
+  {
+   "id": "t0257",
+   "monthly_income": 0,
+   "monthly_debts": 225,
+   "new_loan_payment": 100
+  },
+  {
+   "id": "t0258",
+   "monthly_income": 7450,
+   "monthly_debts": 405,
+   "new_loan_payment": 1191
+  },
+  {
+   "id": "t0259",
+   "monthly_income": 3600,
+   "monthly_debts": 285,
+   "new_loan_payment": 611
+  },
+  {
+   "id": "t0260",
+   "monthly_income": 4650,
+   "monthly_debts": 640,
+   "new_loan_payment": 297
+  },
+  {
+   "id": "t0261",
+   "monthly_income": 8800,
+   "monthly_debts": 2870,
+   "new_loan_payment": 1239
+  },
+  {
+   "id": "t0262",
+   "monthly_income": 6050,
+   "monthly_debts": 610,
+   "new_loan_payment": 657
+  },
+  {
+   "id": "t0263",
+   "monthly_income": 5750,
+   "monthly_debts": 465,
+   "new_loan_payment": 1034
+  },
+  {
+   "id": "t0264",
+   "monthly_income": 2900,
+   "monthly_debts": 870,
+   "new_loan_payment": 302
+  },
+  {
+   "id": "t0265",
+   "monthly_income": 4750,
+   "monthly_debts": 1770,
+   "new_loan_payment": 633
+  },
+  {
+   "id": "t0266",
+   "monthly_income": 4400,
+   "monthly_debts": 805,
+   "new_loan_payment": 1225
+  },
+  {
+   "id": "t0267",
+   "monthly_income": 2750,
+   "monthly_debts": 245,
+   "new_loan_payment": 215
+  },
+  {
+   "id": "t0268",
+   "monthly_income": 2500,
+   "monthly_debts": 220,
+   "new_loan_payment": 319
+  },
+  {
+   "id": "t0269",
+   "monthly_income": 2800,
+   "monthly_debts": 245,
+   "new_loan_payment": 790
+  },
+  {
+   "id": "t0270",
+   "monthly_income": 8350,
+   "monthly_debts": 1835,
+   "new_loan_payment": 1331
+  },
+  {
+   "id": "t0271",
+   "monthly_income": 3500,
+   "monthly_debts": 355,
+   "new_loan_payment": 117
+  },
+  {
+   "id": "t0272",
+   "monthly_income": 3250,
+   "monthly_debts": 425,
+   "new_loan_payment": 495
+  },
+  {
+   "id": "t0273",
+   "monthly_income": 8500,
+   "monthly_debts": 1870,
+   "new_loan_payment": 777
+  },
+  {
+   "id": "t0274",
+   "monthly_income": 2450,
+   "monthly_debts": 295,
+   "new_loan_payment": 349
+  },
+  {
+   "id": "t0275",
+   "monthly_income": 6250,
+   "monthly_debts": 1570,
+   "new_loan_payment": 882
+  },
+  {
+   "id": "t0276",
+   "monthly_income": 5000,
+   "monthly_debts": 460,
+   "new_loan_payment": 611
+  },
+  {
+   "id": "t0277",
+   "monthly_income": 5250,
+   "monthly_debts": 1160,
+   "new_loan_payment": 1448
+  },
+  {
+   "id": "t0278",
+   "monthly_income": 3700,
+   "monthly_debts": 410,
+   "new_loan_payment": 1562
+  },
+  {
+   "id": "t0279",
+   "monthly_income": 5150,
+   "monthly_debts": 1120,
+   "new_loan_payment": 852
+  },
+  {
+   "id": "t0280",
+   "monthly_income": 4050,
+   "monthly_debts": 95,
+   "new_loan_payment": 341
+  },
+  {
+   "id": "t0281",
+   "monthly_income": 6900,
+   "monthly_debts": 965,
+   "new_loan_payment": 838
+  },
+  {
+   "id": "t0282",
+   "monthly_income": 7700,
+   "monthly_debts": 1460,
+   "new_loan_payment": 477
+  },
+  {
+   "id": "t0283",
+   "monthly_income": 1800,
+   "monthly_debts": 355,
+   "new_loan_payment": 253
+  },
+  {
+   "id": "t0284",
+   "monthly_income": 7350,
+   "monthly_debts": 820,
+   "new_loan_payment": 829
+  },
+  {
+   "id": "t0285",
+   "monthly_income": 6200,
+   "monthly_debts": 1270,
+   "new_loan_payment": 340
+  },
+  {
+   "id": "t0286",
+   "monthly_income": 7500,
+   "monthly_debts": 1090,
+   "new_loan_payment": 2338
+  },
+  {
+   "id": "t0287",
+   "monthly_income": 2050,
+   "monthly_debts": 450,
+   "new_loan_payment": 135
+  },
+  {
+   "id": "t0288",
+   "monthly_income": 4100,
+   "monthly_debts": 710,
+   "new_loan_payment": 1155
+  },
+  {
+   "id": "t0289",
+   "monthly_income": 2700,
+   "monthly_debts": 510,
+   "new_loan_payment": 517
+  },
+  {
+   "id": "t0290",
+   "monthly_income": 4900,
+   "monthly_debts": 1210,
+   "new_loan_payment": 1222
+  },
+  {
+   "id": "t0291",
+   "monthly_income": 2050,
+   "monthly_debts": 230,
+   "new_loan_payment": 178
+  },
+  {
+   "id": "t0292",
+   "monthly_income": 2100,
+   "monthly_debts": 380,
+   "new_loan_payment": 284
+  },
+  {
+   "id": "t0293",
+   "monthly_income": 4800,
+   "monthly_debts": 630,
+   "new_loan_payment": 1311
+  },
+  {
+   "id": "t0294",
+   "monthly_income": 7400,
+   "monthly_debts": 980,
+   "new_loan_payment": 949
+  },
+  {
+   "id": "t0295",
+   "monthly_income": 8600,
+   "monthly_debts": 1680,
+   "new_loan_payment": 1460
+  },
+  {
+   "id": "t0296",
+   "monthly_income": 6000,
+   "monthly_debts": 535,
+   "new_loan_payment": 1126
+  },
+  {
+   "id": "t0297",
+   "monthly_income": 7650,
+   "monthly_debts": 1170,
+   "new_loan_payment": 991
+  },
+  {
+   "id": "t0298",
+   "monthly_income": 8500,
+   "monthly_debts": 2170,
+   "new_loan_payment": 588
+  },
+  {
+   "id": "t0299",
+   "monthly_income": 4650,
+   "monthly_debts": 370,
+   "new_loan_payment": 427
+  },
+  {
+   "id": "t0300",
+   "monthly_income": 5800,
+   "monthly_debts": 2250,
+   "new_loan_payment": 926
+  },
+  {
+   "id": "t0301",
+   "monthly_income": 5100,
+   "monthly_debts": 450,
+   "new_loan_payment": 1332
+  },
+  {
+   "id": "t0302",
+   "monthly_income": 2400,
+   "monthly_debts": 560,
+   "new_loan_payment": 734
+  },
+  {
+   "id": "t0303",
+   "monthly_income": 7650,
+   "monthly_debts": 2070,
+   "new_loan_payment": 1072
+  },
+  {
+   "id": "t0304",
+   "monthly_income": 5100,
+   "monthly_debts": 1165,
+   "new_loan_payment": 799
+  },
+  {
+   "id": "t0305",
+   "monthly_income": 6850,
+   "monthly_debts": 655,
+   "new_loan_payment": 556
+  },
+  {
+   "id": "t0306",
+   "monthly_income": 7150,
+   "monthly_debts": 1720,
+   "new_loan_payment": 682
+  },
+  {
+   "id": "t0307",
+   "monthly_income": 5550,
+   "monthly_debts": 665,
+   "new_loan_payment": 865
+  },
+  {
+   "id": "t0308",
+   "monthly_income": 1650,
+   "monthly_debts": 135,
+   "new_loan_payment": 265
+  },
+  {
+   "id": "t0309",
+   "monthly_income": 1750,
+   "monthly_debts": 450,
+   "new_loan_payment": 494
+  },
+  {
+   "id": "t0310",
+   "monthly_income": 3950,
+   "monthly_debts": 310,
+   "new_loan_payment": 557
+  },
+  {
+   "id": "t0311",
+   "monthly_income": 1600,
+   "monthly_debts": 120,
+   "new_loan_payment": 245
+  },
+  {
+   "id": "t0312",
+   "monthly_income": 4450,
+   "monthly_debts": 655,
+   "new_loan_payment": 1567
+  },
+  {
+   "id": "t0313",
+   "monthly_income": 2950,
+   "monthly_debts": 545,
+   "new_loan_payment": 710
+  },
+  {
+   "id": "t0314",
+   "monthly_income": 8700,
+   "monthly_debts": 1520,
+   "new_loan_payment": 595
+  },
+  {
+   "id": "t0315",
+   "monthly_income": 2200,
+   "monthly_debts": 780,
+   "new_loan_payment": 376
+  },
+  {
+   "id": "t0316",
+   "monthly_income": 2600,
+   "monthly_debts": 245,
+   "new_loan_payment": 403
+  },
+  {
+   "id": "t0317",
+   "monthly_income": 4850,
+   "monthly_debts": 1380,
+   "new_loan_payment": 1253
+  },
+  {
+   "id": "t0318",
+   "monthly_income": 6250,
+   "monthly_debts": 880,
+   "new_loan_payment": 881
+  },
+  {
+   "id": "t0319",
+   "monthly_income": 3950,
+   "monthly_debts": 480,
+   "new_loan_payment": 375
+  },
+  {
+   "id": "t0320",
+   "monthly_income": 5400,
+   "monthly_debts": 995,
+   "new_loan_payment": 1281
+  },
+  {
+   "id": "t0321",
+   "monthly_income": 3800,
+   "monthly_debts": 890,
+   "new_loan_payment": 1038
+  },
+  {
+   "id": "t0322",
+   "monthly_income": 1700,
+   "monthly_debts": 390,
+   "new_loan_payment": 275
+  },
+  {
+   "id": "t0323",
+   "monthly_income": 7300,
+   "monthly_debts": 615,
+   "new_loan_payment": 1586
+  },
+  {
+   "id": "t0324",
+   "monthly_income": 8100,
+   "monthly_debts": 1050,
+   "new_loan_payment": 1560
+  },
+  {
+   "id": "t0325",
+   "monthly_income": 3650,
+   "monthly_debts": 875,
+   "new_loan_payment": 695
+  },
+  {
+   "id": "t0326",
+   "monthly_income": 7450,
+   "monthly_debts": 735,
+   "new_loan_payment": 1427
+  },
+  {
+   "id": "t0327",
+   "monthly_income": 6900,
+   "monthly_debts": 1780,
+   "new_loan_payment": 659
+  },
+  {
+   "id": "t0328",
+   "monthly_income": 6850,
+   "monthly_debts": 1400,
+   "new_loan_payment": 428
+  },
+  {
+   "id": "t0329",
+   "monthly_income": 5800,
+   "monthly_debts": 1485,
+   "new_loan_payment": 718
+  },
+  {
+   "id": "t0330",
+   "monthly_income": 6400,
+   "monthly_debts": 1665,
+   "new_loan_payment": 1229
+  },
+  {
+   "id": "t0331",
+   "monthly_income": 2950,
+   "monthly_debts": 655,
+   "new_loan_payment": 697
+  },
+  {
+   "id": "t0332",
+   "monthly_income": 4250,
+   "monthly_debts": 220,
+   "new_loan_payment": 355
+  },
+  {
+   "id": "t0333",
+   "monthly_income": 4900,
+   "monthly_debts": 935,
+   "new_loan_payment": 1409
+  },
+  {
+   "id": "t0334",
+   "monthly_income": 8700,
+   "monthly_debts": 1220,
+   "new_loan_payment": 1975
+  },
+  {
+   "id": "t0335",
+   "monthly_income": 5950,
+   "monthly_debts": 425,
+   "new_loan_payment": 695
+  },
+  {
+   "id": "t0336",
+   "monthly_income": 7700,
+   "monthly_debts": 570,
+   "new_loan_payment": 1168
+  },
+  {
+   "id": "t0337",
+   "monthly_income": 6750,
+   "monthly_debts": 385,
+   "new_loan_payment": 1261
+  },
+  {
+   "id": "t0338",
+   "monthly_income": 0,
+   "monthly_debts": 300,
+   "new_loan_payment": 325
+  },
+  {
+   "id": "t0339",
+   "monthly_income": 7400,
+   "monthly_debts": 855,
+   "new_loan_payment": 2692
+  },
+  {
+   "id": "t0340",
+   "monthly_income": 2300,
+   "monthly_debts": 250,
+   "new_loan_payment": 501
+  },
+  {
+   "id": "t0341",
+   "monthly_income": 0,
+   "monthly_debts": 625,
+   "new_loan_payment": 275
+  },
+  {
+   "id": "t0342",
+   "monthly_income": 4150,
+   "monthly_debts": 535,
+   "new_loan_payment": 1250
+  },
+  {
+   "id": "t0343",
+   "monthly_income": 5450,
+   "monthly_debts": 1280,
+   "new_loan_payment": 825
+  },
+  {
+   "id": "t0344",
+   "monthly_income": 4150,
+   "monthly_debts": 515,
+   "new_loan_payment": 477
+  },
+  {
+   "id": "t0345",
+   "monthly_income": 3950,
+   "monthly_debts": 1110,
+   "new_loan_payment": 486
+  },
+  {
+   "id": "t0346",
+   "monthly_income": 3650,
+   "monthly_debts": 135,
+   "new_loan_payment": 366
+  },
+  {
+   "id": "t0347",
+   "monthly_income": 2100,
+   "monthly_debts": 295,
+   "new_loan_payment": 923
+  },
+  {
+   "id": "t0348",
+   "monthly_income": 7450,
+   "monthly_debts": 965,
+   "new_loan_payment": 720
+  },
+  {
+   "id": "t0349",
+   "monthly_income": 3600,
+   "monthly_debts": 330,
+   "new_loan_payment": 839
+  },
+  {
+   "id": "t0350",
+   "monthly_income": 2450,
+   "monthly_debts": 375,
+   "new_loan_payment": 576
+  },
+  {
+   "id": "t0351",
+   "monthly_income": 5250,
+   "monthly_debts": 475,
+   "new_loan_payment": 570
+  },
+  {
+   "id": "t0352",
+   "monthly_income": 7700,
+   "monthly_debts": 830,
+   "new_loan_payment": 1630
+  },
+  {
+   "id": "t0353",
+   "monthly_income": 4550,
+   "monthly_debts": 530,
+   "new_loan_payment": 447
+  },
+  {
+   "id": "t0354",
+   "monthly_income": 7000,
+   "monthly_debts": 1185,
+   "new_loan_payment": 965
+  },
+  {
+   "id": "t0355",
+   "monthly_income": 4200,
+   "monthly_debts": 535,
+   "new_loan_payment": 1869
+  },
+  {
+   "id": "t0356",
+   "monthly_income": 2650,
+   "monthly_debts": 335,
+   "new_loan_payment": 517
+  },
+  {
+   "id": "t0357",
+   "monthly_income": 2350,
+   "monthly_debts": 265,
+   "new_loan_payment": 256
+  },
+  {
+   "id": "t0358",
+   "monthly_income": 8950,
+   "monthly_debts": 2640,
+   "new_loan_payment": 741
+  },
+  {
+   "id": "t0359",
+   "monthly_income": 5300,
+   "monthly_debts": 315,
+   "new_loan_payment": 294
+  },
+  {
+   "id": "t0360",
+   "monthly_income": 5700,
+   "monthly_debts": 690,
+   "new_loan_payment": 450
+  },
+  {
+   "id": "t0361",
+   "monthly_income": 3550,
+   "monthly_debts": 1135,
+   "new_loan_payment": 292
+  },
+  {
+   "id": "t0362",
+   "monthly_income": 2100,
+   "monthly_debts": 330,
+   "new_loan_payment": 226
+  },
+  {
+   "id": "t0363",
+   "monthly_income": 1500,
+   "monthly_debts": 365,
+   "new_loan_payment": 337
+  },
+  {
+   "id": "t0364",
+   "monthly_income": 2450,
+   "monthly_debts": 275,
+   "new_loan_payment": 108
+  },
+  {
+   "id": "t0365",
+   "monthly_income": 3050,
+   "monthly_debts": 465,
+   "new_loan_payment": 776
+  },
+  {
+   "id": "t0366",
+   "monthly_income": 6050,
+   "monthly_debts": 1000,
+   "new_loan_payment": 1440
+  },
+  {
+   "id": "t0367",
+   "monthly_income": 5850,
+   "monthly_debts": 625,
+   "new_loan_payment": 282
+  },
+  {
+   "id": "t0368",
+   "monthly_income": 4600,
+   "monthly_debts": 805,
+   "new_loan_payment": 461
+  },
+  {
+   "id": "t0369",
+   "monthly_income": 8250,
+   "monthly_debts": 1605,
+   "new_loan_payment": 1644
+  },
+  {
+   "id": "t0370",
+   "monthly_income": 4900,
+   "monthly_debts": 970,
+   "new_loan_payment": 489
+  },
+  {
+   "id": "t0371",
+   "monthly_income": 4700,
+   "monthly_debts": 895,
+   "new_loan_payment": 314
+  },
+  {
+   "id": "t0372",
+   "monthly_income": 5450,
+   "monthly_debts": 2105,
+   "new_loan_payment": 917
+  },
+  {
+   "id": "t0373",
+   "monthly_income": 2300,
+   "monthly_debts": 615,
+   "new_loan_payment": 187
+  },
+  {
+   "id": "t0374",
+   "monthly_income": 1750,
+   "monthly_debts": 150,
+   "new_loan_payment": 362
+  },
+  {
+   "id": "t0375",
+   "monthly_income": 8400,
+   "monthly_debts": 2100,
+   "new_loan_payment": 1190
+  },
+  {
+   "id": "t0376",
+   "monthly_income": 3350,
+   "monthly_debts": 835,
+   "new_loan_payment": 259
+  },
+  {
+   "id": "t0377",
+   "monthly_income": 8050,
+   "monthly_debts": 1260,
+   "new_loan_payment": 1230
+  },
+  {
+   "id": "t0378",
+   "monthly_income": 1650,
+   "monthly_debts": 260,
+   "new_loan_payment": 296
+  },
+  {
+   "id": "t0379",
+   "monthly_income": 5650,
+   "monthly_debts": 820,
+   "new_loan_payment": 2346
+  },
+  {
+   "id": "t0380",
+   "monthly_income": 4650,
+   "monthly_debts": 1225,
+   "new_loan_payment": 645
+  },
+  {
+   "id": "t0381",
+   "monthly_income": 5200,
+   "monthly_debts": 300,
+   "new_loan_payment": 900
+  },
+  {
+   "id": "t0382",
+   "monthly_income": 8700,
+   "monthly_debts": 1335,
+   "new_loan_payment": 535
+  },
+  {
+   "id": "t0383",
+   "monthly_income": 6200,
+   "monthly_debts": 1185,
+   "new_loan_payment": 699
+  },
+  {
+   "id": "t0384",
+   "monthly_income": 0,
+   "monthly_debts": 650,
+   "new_loan_payment": 275
+  },
+  {
+   "id": "t0385",
+   "monthly_income": 8300,
+   "monthly_debts": 1595,
+   "new_loan_payment": 2091
+  },
+  {
+   "id": "t0386",
+   "monthly_income": 6100,
+   "monthly_debts": 2245,
+   "new_loan_payment": 761
+  },
+  {
+   "id": "t0387",
+   "monthly_income": 1650,
+   "monthly_debts": 110,
+   "new_loan_payment": 316
+  },
+  {
+   "id": "t0388",
+   "monthly_income": 6450,
+   "monthly_debts": 500,
+   "new_loan_payment": 1912
+  },
+  {
+   "id": "t0389",
+   "monthly_income": 3900,
+   "monthly_debts": 590,
+   "new_loan_payment": 210
+  },
+  {
+   "id": "t0390",
+   "monthly_income": 8500,
+   "monthly_debts": 2480,
+   "new_loan_payment": 826
+  },
+  {
+   "id": "t0391",
+   "monthly_income": 2050,
+   "monthly_debts": 275,
+   "new_loan_payment": 364
+  },
+  {
+   "id": "t0392",
+   "monthly_income": 3500,
+   "monthly_debts": 600,
+   "new_loan_payment": 277
+  },
+  {
+   "id": "t0393",
+   "monthly_income": 6500,
+   "monthly_debts": 745,
+   "new_loan_payment": 2178
+  },
+  {
+   "id": "t0394",
+   "monthly_income": 5750,
+   "monthly_debts": 330,
+   "new_loan_payment": 1088
+  },
+  {
+   "id": "t0395",
+   "monthly_income": 8000,
+   "monthly_debts": 1100,
+   "new_loan_payment": 670
+  },
+  {
+   "id": "t0396",
+   "monthly_income": 6950,
+   "monthly_debts": 985,
+   "new_loan_payment": 2108
+  },
+  {
+   "id": "t0397",
+   "monthly_income": 7350,
+   "monthly_debts": 645,
+   "new_loan_payment": 1495
+  },
+  {
+   "id": "t0398",
+   "monthly_income": 8550,
+   "monthly_debts": 1640,
+   "new_loan_payment": 1342
+  },
+  {
+   "id": "t0399",
+   "monthly_income": 5750,
+   "monthly_debts": 915,
+   "new_loan_payment": 921
+  },
+  {
+   "id": "t0400",
+   "monthly_income": 7750,
+   "monthly_debts": 900,
+   "new_loan_payment": 1643
+  },
+  {
+   "id": "t0401",
+   "monthly_income": 8900,
+   "monthly_debts": 395,
+   "new_loan_payment": 1092
+  },
+  {
+   "id": "t0402",
+   "monthly_income": 5050,
+   "monthly_debts": 370,
+   "new_loan_payment": 1058
+  },
+  {
+   "id": "t0403",
+   "monthly_income": 5250,
+   "monthly_debts": 620,
+   "new_loan_payment": 873
+  },
+  {
+   "id": "t0404",
+   "monthly_income": 8650,
+   "monthly_debts": 2625,
+   "new_loan_payment": 1639
+  },
+  {
+   "id": "t0405",
+   "monthly_income": 4500,
+   "monthly_debts": 1320,
+   "new_loan_payment": 379
+  },
+  {
+   "id": "t0406",
+   "monthly_income": 2650,
+   "monthly_debts": 420,
+   "new_loan_payment": 362
+  },
+  {
+   "id": "t0407",
+   "monthly_income": 6200,
+   "monthly_debts": 800,
+   "new_loan_payment": 1011
+  },
+  {
+   "id": "t0408",
+   "monthly_income": 5700,
+   "monthly_debts": 770,
+   "new_loan_payment": 879
+  },
+  {
+   "id": "t0409",
+   "monthly_income": 3100,
+   "monthly_debts": 225,
+   "new_loan_payment": 505
+  },
+  {
+   "id": "t0410",
+   "monthly_income": 8200,
+   "monthly_debts": 715,
+   "new_loan_payment": 2093
+  },
+  {
+   "id": "t0411",
+   "monthly_income": 6900,
+   "monthly_debts": 1255,
+   "new_loan_payment": 740
+  },
+  {
+   "id": "t0412",
+   "monthly_income": 4900,
+   "monthly_debts": 950,
+   "new_loan_payment": 827
+  },
+  {
+   "id": "t0413",
+   "monthly_income": 5750,
+   "monthly_debts": 610,
+   "new_loan_payment": 1356
+  },
+  {
+   "id": "t0414",
+   "monthly_income": 7850,
+   "monthly_debts": 750,
+   "new_loan_payment": 2238
+  },
+  {
+   "id": "t0415",
+   "monthly_income": 5400,
+   "monthly_debts": 590,
+   "new_loan_payment": 784
+  },
+  {
+   "id": "t0416",
+   "monthly_income": 3250,
+   "monthly_debts": 550,
+   "new_loan_payment": 965
+  },
+  {
+   "id": "t0417",
+   "monthly_income": 6300,
+   "monthly_debts": 1140,
+   "new_loan_payment": 1519
+  },
+  {
+   "id": "t0418",
+   "monthly_income": 8450,
+   "monthly_debts": 1490,
+   "new_loan_payment": 518
+  },
+  {
+   "id": "t0419",
+   "monthly_income": 5450,
+   "monthly_debts": 325,
+   "new_loan_payment": 1275
+  },
+  {
+   "id": "t0420",
+   "monthly_income": 2500,
+   "monthly_debts": 285,
+   "new_loan_payment": 457
+  },
+  {
+   "id": "t0421",
+   "monthly_income": 7500,
+   "monthly_debts": 2040,
+   "new_loan_payment": 2013
+  },
+  {
+   "id": "t0422",
+   "monthly_income": 4400,
+   "monthly_debts": 355,
+   "new_loan_payment": 662
+  },
+  {
+   "id": "t0423",
+   "monthly_income": 4700,
+   "monthly_debts": 325,
+   "new_loan_payment": 454
+  },
+  {
+   "id": "t0424",
+   "monthly_income": 7050,
+   "monthly_debts": 385,
+   "new_loan_payment": 1238
+  },
+  {
+   "id": "t0425",
+   "monthly_income": 1650,
+   "monthly_debts": 425,
+   "new_loan_payment": 205
+  },
+  {
+   "id": "t0426",
+   "monthly_income": 2200,
+   "monthly_debts": 215,
+   "new_loan_payment": 583
+  },
+  {
+   "id": "t0427",
+   "monthly_income": 1700,
+   "monthly_debts": 140,
+   "new_loan_payment": 299
+  },
+  {
+   "id": "t0428",
+   "monthly_income": 2000,
+   "monthly_debts": 270,
+   "new_loan_payment": 214
+  },
+  {
+   "id": "t0429",
+   "monthly_income": 7700,
+   "monthly_debts": 1730,
+   "new_loan_payment": 742
+  },
+  {
+   "id": "t0430",
+   "monthly_income": 7900,
+   "monthly_debts": 840,
+   "new_loan_payment": 2081
+  },
+  {
+   "id": "t0431",
+   "monthly_income": 8100,
+   "monthly_debts": 1115,
+   "new_loan_payment": 1413
+  },
+  {
+   "id": "t0432",
+   "monthly_income": 5700,
+   "monthly_debts": 1100,
+   "new_loan_payment": 345
+  },
+  {
+   "id": "t0433",
+   "monthly_income": 2550,
+   "monthly_debts": 325,
+   "new_loan_payment": 348
+  },
+  {
+   "id": "t0434",
+   "monthly_income": 5500,
+   "monthly_debts": 870,
+   "new_loan_payment": 1306
+  },
+  {
+   "id": "t0435",
+   "monthly_income": 5600,
+   "monthly_debts": 790,
+   "new_loan_payment": 553
+  },
+  {
+   "id": "t0436",
+   "monthly_income": 7400,
+   "monthly_debts": 1800,
+   "new_loan_payment": 1292
+  },
+  {
+   "id": "t0437",
+   "monthly_income": 2100,
+   "monthly_debts": 365,
+   "new_loan_payment": 331
+  },
+  {
+   "id": "t0438",
+   "monthly_income": 3000,
+   "monthly_debts": 215,
+   "new_loan_payment": 411
+  },
+  {
+   "id": "t0439",
+   "monthly_income": 1800,
+   "monthly_debts": 585,
+   "new_loan_payment": 179
+  },
+  {
+   "id": "t0440",
+   "monthly_income": 4850,
+   "monthly_debts": 600,
+   "new_loan_payment": 1603
+  },
+  {
+   "id": "t0441",
+   "monthly_income": 4150,
+   "monthly_debts": 895,
+   "new_loan_payment": 501
+  },
+  {
+   "id": "t0442",
+   "monthly_income": 3200,
+   "monthly_debts": 730,
+   "new_loan_payment": 255
+  },
+  {
+   "id": "t0443",
+   "monthly_income": 1600,
+   "monthly_debts": 145,
+   "new_loan_payment": 246
+  },
+  {
+   "id": "t0444",
+   "monthly_income": 2600,
+   "monthly_debts": 95,
+   "new_loan_payment": 330
+  },
+  {
+   "id": "t0445",
+   "monthly_income": 5500,
+   "monthly_debts": 490,
+   "new_loan_payment": 711
+  },
+  {
+   "id": "t0446",
+   "monthly_income": 5300,
+   "monthly_debts": 640,
+   "new_loan_payment": 746
+  },
+  {
+   "id": "t0447",
+   "monthly_income": 8950,
+   "monthly_debts": 1170,
+   "new_loan_payment": 410
+  },
+  {
+   "id": "t0448",
+   "monthly_income": 8100,
+   "monthly_debts": 2365,
+   "new_loan_payment": 760
+  },
+  {
+   "id": "t0449",
+   "monthly_income": 6500,
+   "monthly_debts": 1105,
+   "new_loan_payment": 951
+  },
+  {
+   "id": "t0450",
+   "monthly_income": 6150,
+   "monthly_debts": 1260,
+   "new_loan_payment": 1312
+  },
+  {
+   "id": "t0451",
+   "monthly_income": 3000,
+   "monthly_debts": 215,
+   "new_loan_payment": 420
+  },
+  {
+   "id": "t0452",
+   "monthly_income": 5600,
+   "monthly_debts": 260,
+   "new_loan_payment": 927
+  },
+  {
+   "id": "t0453",
+   "monthly_income": 4750,
+   "monthly_debts": 1335,
+   "new_loan_payment": 1047
+  },
+  {
+   "id": "t0454",
+   "monthly_income": 5850,
+   "monthly_debts": 755,
+   "new_loan_payment": 1473
+  },
+  {
+   "id": "t0455",
+   "monthly_income": 7950,
+   "monthly_debts": 625,
+   "new_loan_payment": 2389
+  },
+  {
+   "id": "t0456",
+   "monthly_income": 3150,
+   "monthly_debts": 415,
+   "new_loan_payment": 105
+  },
+  {
+   "id": "t0457",
+   "monthly_income": 5050,
+   "monthly_debts": 285,
+   "new_loan_payment": 935
+  },
+  {
+   "id": "t0458",
+   "monthly_income": 7750,
+   "monthly_debts": 1420,
+   "new_loan_payment": 1629
+  },
+  {
+   "id": "t0459",
+   "monthly_income": 2950,
+   "monthly_debts": 840,
+   "new_loan_payment": 242
+  },
+  {
+   "id": "t0460",
+   "monthly_income": 6200,
+   "monthly_debts": 965,
+   "new_loan_payment": 728
+  },
+  {
+   "id": "t0461",
+   "monthly_income": 5550,
+   "monthly_debts": 1035,
+   "new_loan_payment": 1954
+  },
+  {
+   "id": "t0462",
+   "monthly_income": 2400,
+   "monthly_debts": 170,
+   "new_loan_payment": 492
+  },
+  {
+   "id": "t0463",
+   "monthly_income": 5600,
+   "monthly_debts": 770,
+   "new_loan_payment": 2002
+  },
+  {
+   "id": "t0464",
+   "monthly_income": 6900,
+   "monthly_debts": 675,
+   "new_loan_payment": 1165
+  },
+  {
+   "id": "t0465",
+   "monthly_income": 5350,
+   "monthly_debts": 670,
+   "new_loan_payment": 1018
+  },
+  {
+   "id": "t0466",
+   "monthly_income": 6300,
+   "monthly_debts": 1200,
+   "new_loan_payment": 354
+  },
+  {
+   "id": "t0467",
+   "monthly_income": 2600,
+   "monthly_debts": 395,
+   "new_loan_payment": 717
+  },
+  {
+   "id": "t0468",
+   "monthly_income": 2600,
+   "monthly_debts": 395,
+   "new_loan_payment": 201
+  },
+  {
+   "id": "t0469",
+   "monthly_income": 2950,
+   "monthly_debts": 1115,
+   "new_loan_payment": 570
+  },
+  {
+   "id": "t0470",
+   "monthly_income": 4500,
+   "monthly_debts": 925,
+   "new_loan_payment": 353
+  },
+  {
+   "id": "t0471",
+   "monthly_income": 6700,
+   "monthly_debts": 1895,
+   "new_loan_payment": 1276
+  },
+  {
+   "id": "t0472",
+   "monthly_income": 6150,
+   "monthly_debts": 575,
+   "new_loan_payment": 2266
+  },
+  {
+   "id": "t0473",
+   "monthly_income": 2150,
+   "monthly_debts": 215,
+   "new_loan_payment": 201
+  },
+  {
+   "id": "t0474",
+   "monthly_income": 4350,
+   "monthly_debts": 530,
+   "new_loan_payment": 984
+  },
+  {
+   "id": "t0475",
+   "monthly_income": 6500,
+   "monthly_debts": 1020,
+   "new_loan_payment": 1471
+  },
+  {
+   "id": "t0476",
+   "monthly_income": 6750,
+   "monthly_debts": 1685,
+   "new_loan_payment": 1010
+  },
+  {
+   "id": "t0477",
+   "monthly_income": 5350,
+   "monthly_debts": 180,
+   "new_loan_payment": 504
+  },
+  {
+   "id": "t0478",
+   "monthly_income": 4050,
+   "monthly_debts": 790,
+   "new_loan_payment": 1212
+  },
+  {
+   "id": "t0479",
+   "monthly_income": 7700,
+   "monthly_debts": 1045,
+   "new_loan_payment": 1964
+  },
+  {
+   "id": "t0480",
+   "monthly_income": 6050,
+   "monthly_debts": 680,
+   "new_loan_payment": 499
+  },
+  {
+   "id": "t0481",
+   "monthly_income": 3950,
+   "monthly_debts": 925,
+   "new_loan_payment": 715
+  },
+  {
+   "id": "t0482",
+   "monthly_income": 3150,
+   "monthly_debts": 695,
+   "new_loan_payment": 325
+  },
+  {
+   "id": "t0483",
+   "monthly_income": 2350,
+   "monthly_debts": 720,
+   "new_loan_payment": 218
+  },
+  {
+   "id": "t0484",
+   "monthly_income": 3150,
+   "monthly_debts": 255,
+   "new_loan_payment": 214
+  },
+  {
+   "id": "t0485",
+   "monthly_income": 6300,
+   "monthly_debts": 435,
+   "new_loan_payment": 1487
+  },
+  {
+   "id": "t0486",
+   "monthly_income": 8850,
+   "monthly_debts": 3060,
+   "new_loan_payment": 1283
+  },
+  {
+   "id": "t0487",
+   "monthly_income": 3800,
+   "monthly_debts": 1250,
+   "new_loan_payment": 408
+  },
+  {
+   "id": "t0488",
+   "monthly_income": 0,
+   "monthly_debts": 300,
+   "new_loan_payment": 450
+  },
+  {
+   "id": "t0489",
+   "monthly_income": 8150,
+   "monthly_debts": 2030,
+   "new_loan_payment": 2310
+  },
+  {
+   "id": "t0490",
+   "monthly_income": 6650,
+   "monthly_debts": 315,
+   "new_loan_payment": 1000
+  },
+  {
+   "id": "t0491",
+   "monthly_income": 7700,
+   "monthly_debts": 715,
+   "new_loan_payment": 1289
+  },
+  {
+   "id": "t0492",
+   "monthly_income": 6500,
+   "monthly_debts": 1080,
+   "new_loan_payment": 1729
+  },
+  {
+   "id": "t0493",
+   "monthly_income": 7950,
+   "monthly_debts": 1365,
+   "new_loan_payment": 2478
+  },
+  {
+   "id": "t0494",
+   "monthly_income": 3200,
+   "monthly_debts": 225,
+   "new_loan_payment": 273
+  },
+  {
+   "id": "t0495",
+   "monthly_income": 8650,
+   "monthly_debts": 470,
+   "new_loan_payment": 1456
+  },
+  {
+   "id": "t0496",
+   "monthly_income": 8400,
+   "monthly_debts": 705,
+   "new_loan_payment": 1912
+  },
+  {
+   "id": "t0497",
+   "monthly_income": 8200,
+   "monthly_debts": 1050,
+   "new_loan_payment": 785
+  },
+  {
+   "id": "t0498",
+   "monthly_income": 6650,
+   "monthly_debts": 1640,
+   "new_loan_payment": 603
+  },
+  {
+   "id": "t0499",
+   "monthly_income": 6900,
+   "monthly_debts": 620,
+   "new_loan_payment": 2125
+  },
+  {
+   "id": "t0500",
+   "monthly_income": 7400,
+   "monthly_debts": 1445,
+   "new_loan_payment": 758
+  },
+  {
+   "id": "t0501",
+   "monthly_income": 8850,
+   "monthly_debts": 2025,
+   "new_loan_payment": 1512
+  },
+  {
+   "id": "t0502",
+   "monthly_income": 6150,
+   "monthly_debts": 725,
+   "new_loan_payment": 591
+  },
+  {
+   "id": "t0503",
+   "monthly_income": 6750,
+   "monthly_debts": 2535,
+   "new_loan_payment": 918
+  },
+  {
+   "id": "t0504",
+   "monthly_income": 4150,
+   "monthly_debts": 295,
+   "new_loan_payment": 833
+  },
+  {
+   "id": "t0505",
+   "monthly_income": 7200,
+   "monthly_debts": 505,
+   "new_loan_payment": 1920
+  },
+  {
+   "id": "t0506",
+   "monthly_income": 4000,
+   "monthly_debts": 980,
+   "new_loan_payment": 303
+  },
+  {
+   "id": "t0507",
+   "monthly_income": 5750,
+   "monthly_debts": 1860,
+   "new_loan_payment": 586
+  },
+  {
+   "id": "t0508",
+   "monthly_income": 7100,
+   "monthly_debts": 840,
+   "new_loan_payment": 2470
+  },
+  {
+   "id": "t0509",
+   "monthly_income": 4850,
+   "monthly_debts": 655,
+   "new_loan_payment": 870
+  },
+  {
+   "id": "t0510",
+   "monthly_income": 4200,
+   "monthly_debts": 775,
+   "new_loan_payment": 340
+  },
+  {
+   "id": "t0511",
+   "monthly_income": 6050,
+   "monthly_debts": 1340,
+   "new_loan_payment": 347
+  },
+  {
+   "id": "t0512",
+   "monthly_income": 5400,
+   "monthly_debts": 425,
+   "new_loan_payment": 815
+  },
+  {
+   "id": "t0513",
+   "monthly_income": 9000,
+   "monthly_debts": 2675,
+   "new_loan_payment": 1045
+  },
+  {
+   "id": "t0514",
+   "monthly_income": 8550,
+   "monthly_debts": 375,
+   "new_loan_payment": 557
+  },
+  {
+   "id": "t0515",
+   "monthly_income": 9000,
+   "monthly_debts": 475,
+   "new_loan_payment": 1103
+  },
+  {
+   "id": "t0516",
+   "monthly_income": 8700,
+   "monthly_debts": 1695,
+   "new_loan_payment": 500
+  },
+  {
+   "id": "t0517",
+   "monthly_income": 3600,
+   "monthly_debts": 435,
+   "new_loan_payment": 1241
+  },
+  {
+   "id": "t0518",
+   "monthly_income": 6800,
+   "monthly_debts": 670,
+   "new_loan_payment": 1297
+  },
+  {
+   "id": "t0519",
+   "monthly_income": 4850,
+   "monthly_debts": 2190,
+   "new_loan_payment": 632
+  },
+  {
+   "id": "t0520",
+   "monthly_income": 5200,
+   "monthly_debts": 480,
+   "new_loan_payment": 1242
+  },
+  {
+   "id": "t0521",
+   "monthly_income": 5200,
+   "monthly_debts": 725,
+   "new_loan_payment": 789
+  },
+  {
+   "id": "t0522",
+   "monthly_income": 6050,
+   "monthly_debts": 740,
+   "new_loan_payment": 1320
+  },
+  {
+   "id": "t0523",
+   "monthly_income": 8950,
+   "monthly_debts": 535,
+   "new_loan_payment": 736
+  },
+  {
+   "id": "t0524",
+   "monthly_income": 7050,
+   "monthly_debts": 1490,
+   "new_loan_payment": 1894
+  },
+  {
+   "id": "t0525",
+   "monthly_income": 1850,
+   "monthly_debts": 190,
+   "new_loan_payment": 411
+  },
+  {
+   "id": "t0526",
+   "monthly_income": 2850,
+   "monthly_debts": 825,
+   "new_loan_payment": 216
+  },
+  {
+   "id": "t0527",
+   "monthly_income": 8500,
+   "monthly_debts": 1870,
+   "new_loan_payment": 2547
+  },
+  {
+   "id": "t0528",
+   "monthly_income": 1950,
+   "monthly_debts": 600,
+   "new_loan_payment": 350
+  },
+  {
+   "id": "t0529",
+   "monthly_income": 8700,
+   "monthly_debts": 1470,
+   "new_loan_payment": 1279
+  },
+  {
+   "id": "t0530",
+   "monthly_income": 2900,
+   "monthly_debts": 445,
+   "new_loan_payment": 299
+  },
+  {
+   "id": "t0531",
+   "monthly_income": 6150,
+   "monthly_debts": 1690,
+   "new_loan_payment": 835
+  },
+  {
+   "id": "t0532",
+   "monthly_income": 8000,
+   "monthly_debts": 3095,
+   "new_loan_payment": 1162
+  },
+  {
+   "id": "t0533",
+   "monthly_income": 3800,
+   "monthly_debts": 665,
+   "new_loan_payment": 779
+  },
+  {
+   "id": "t0534",
+   "monthly_income": 6200,
+   "monthly_debts": 595,
+   "new_loan_payment": 664
+  },
+  {
+   "id": "t0535",
+   "monthly_income": 2500,
+   "monthly_debts": 480,
+   "new_loan_payment": 152
+  },
+  {
+   "id": "t0536",
+   "monthly_income": 2550,
+   "monthly_debts": 725,
+   "new_loan_payment": 431
+  },
+  {
+   "id": "t0537",
+   "monthly_income": 7100,
+   "monthly_debts": 885,
+   "new_loan_payment": 815
+  },
+  {
+   "id": "t0538",
+   "monthly_income": 5500,
+   "monthly_debts": 610,
+   "new_loan_payment": 1425
+  },
+  {
+   "id": "t0539",
+   "monthly_income": 7300,
+   "monthly_debts": 690,
+   "new_loan_payment": 1831
+  },
+  {
+   "id": "t0540",
+   "monthly_income": 6800,
+   "monthly_debts": 1435,
+   "new_loan_payment": 980
+  },
+  {
+   "id": "t0541",
+   "monthly_income": 8400,
+   "monthly_debts": 1015,
+   "new_loan_payment": 2785
+  },
+  {
+   "id": "t0542",
+   "monthly_income": 3450,
+   "monthly_debts": 400,
+   "new_loan_payment": 887
+  },
+  {
+   "id": "t0543",
+   "monthly_income": 6050,
+   "monthly_debts": 815,
+   "new_loan_payment": 574
+  },
+  {
+   "id": "t0544",
+   "monthly_income": 4000,
+   "monthly_debts": 860,
+   "new_loan_payment": 703
+  },
+  {
+   "id": "t0545",
+   "monthly_income": 2350,
+   "monthly_debts": 765,
+   "new_loan_payment": 417
+  },
+  {
+   "id": "t0546",
+   "monthly_income": 9000,
+   "monthly_debts": 1910,
+   "new_loan_payment": 1847
+  },
+  {
+   "id": "t0547",
+   "monthly_income": 7050,
+   "monthly_debts": 1245,
+   "new_loan_payment": 1070
+  },
+  {
+   "id": "t0548",
+   "monthly_income": 8350,
+   "monthly_debts": 1315,
+   "new_loan_payment": 1400
+  },
+  {
+   "id": "t0549",
+   "monthly_income": 3800,
+   "monthly_debts": 545,
+   "new_loan_payment": 678
+  },
+  {
+   "id": "t0550",
+   "monthly_income": 6900,
+   "monthly_debts": 870,
+   "new_loan_payment": 1538
+  },
+  {
+   "id": "t0551",
+   "monthly_income": 4600,
+   "monthly_debts": 670,
+   "new_loan_payment": 1665
+  },
+  {
+   "id": "t0552",
+   "monthly_income": 8350,
+   "monthly_debts": 1910,
+   "new_loan_payment": 1367
+  },
+  {
+   "id": "t0553",
+   "monthly_income": 4900,
+   "monthly_debts": 760,
+   "new_loan_payment": 659
+  },
+  {
+   "id": "t0554",
+   "monthly_income": 6100,
+   "monthly_debts": 990,
+   "new_loan_payment": 292
+  },
+  {
+   "id": "t0555",
+   "monthly_income": 2900,
+   "monthly_debts": 710,
+   "new_loan_payment": 372
+  },
+  {
+   "id": "t0556",
+   "monthly_income": 2350,
+   "monthly_debts": 535,
+   "new_loan_payment": 666
+  },
+  {
+   "id": "t0557",
+   "monthly_income": 7050,
+   "monthly_debts": 1115,
+   "new_loan_payment": 343
+  },
+  {
+   "id": "t0558",
+   "monthly_income": 5450,
+   "monthly_debts": 1200,
+   "new_loan_payment": 877
+  },
+  {
+   "id": "t0559",
+   "monthly_income": 8600,
+   "monthly_debts": 640,
+   "new_loan_payment": 1301
+  },
+  {
+   "id": "t0560",
+   "monthly_income": 5500,
+   "monthly_debts": 565,
+   "new_loan_payment": 1343
+  },
+  {
+   "id": "t0561",
+   "monthly_income": 7000,
+   "monthly_debts": 1890,
+   "new_loan_payment": 995
+  },
+  {
+   "id": "t0562",
+   "monthly_income": 5500,
+   "monthly_debts": 460,
+   "new_loan_payment": 674
+  },
+  {
+   "id": "t0563",
+   "monthly_income": 2900,
+   "monthly_debts": 435,
+   "new_loan_payment": 861
+  },
+  {
+   "id": "t0564",
+   "monthly_income": 5350,
+   "monthly_debts": 675,
+   "new_loan_payment": 1260
+  },
+  {
+   "id": "t0565",
+   "monthly_income": 0,
+   "monthly_debts": 775,
+   "new_loan_payment": 650
+  },
+  {
+   "id": "t0566",
+   "monthly_income": 6300,
+   "monthly_debts": 1600,
+   "new_loan_payment": 1116
+  },
+  {
+   "id": "t0567",
+   "monthly_income": 8400,
+   "monthly_debts": 1775,
+   "new_loan_payment": 2973
+  },
+  {
+   "id": "t0568",
+   "monthly_income": 2050,
+   "monthly_debts": 630,
+   "new_loan_payment": 302
+  },
+  {
+   "id": "t0569",
+   "monthly_income": 4950,
+   "monthly_debts": 560,
+   "new_loan_payment": 774
+  },
+  {
+   "id": "t0570",
+   "monthly_income": 3850,
+   "monthly_debts": 475,
+   "new_loan_payment": 400
+  },
+  {
+   "id": "t0571",
+   "monthly_income": 8300,
+   "monthly_debts": 1150,
+   "new_loan_payment": 1074
+  },
+  {
+   "id": "t0572",
+   "monthly_income": 8650,
+   "monthly_debts": 1250,
+   "new_loan_payment": 1357
+  },
+  {
+   "id": "t0573",
+   "monthly_income": 2250,
+   "monthly_debts": 500,
+   "new_loan_payment": 153
+  },
+  {
+   "id": "t0574",
+   "monthly_income": 4000,
+   "monthly_debts": 800,
+   "new_loan_payment": 880
+  },
+  {
+   "id": "t0575",
+   "monthly_income": 2500,
+   "monthly_debts": 575,
+   "new_loan_payment": 442
+  },
+  {
+   "id": "t0576",
+   "monthly_income": 5950,
+   "monthly_debts": 815,
+   "new_loan_payment": 1291
+  },
+  {
+   "id": "t0577",
+   "monthly_income": 2400,
+   "monthly_debts": 325,
+   "new_loan_payment": 718
+  },
+  {
+   "id": "t0578",
+   "monthly_income": 6200,
+   "monthly_debts": 895,
+   "new_loan_payment": 2126
+  },
+  {
+   "id": "t0579",
+   "monthly_income": 6800,
+   "monthly_debts": 550,
+   "new_loan_payment": 960
+  },
+  {
+   "id": "t0580",
+   "monthly_income": 3200,
+   "monthly_debts": 335,
+   "new_loan_payment": 202
+  },
+  {
+   "id": "t0581",
+   "monthly_income": 6650,
+   "monthly_debts": 450,
+   "new_loan_payment": 740
+  },
+  {
+   "id": "t0582",
+   "monthly_income": 8850,
+   "monthly_debts": 765,
+   "new_loan_payment": 2290
+  },
+  {
+   "id": "t0583",
+   "monthly_income": 4450,
+   "monthly_debts": 440,
+   "new_loan_payment": 963
+  },
+  {
+   "id": "t0584",
+   "monthly_income": 3450,
+   "monthly_debts": 1100,
+   "new_loan_payment": 532
+  },
+  {
+   "id": "t0585",
+   "monthly_income": 7100,
+   "monthly_debts": 1105,
+   "new_loan_payment": 1167
+  },
+  {
+   "id": "t0586",
+   "monthly_income": 7000,
+   "monthly_debts": 1395,
+   "new_loan_payment": 794
+  },
+  {
+   "id": "t0587",
+   "monthly_income": 6400,
+   "monthly_debts": 545,
+   "new_loan_payment": 1372
+  },
+  {
+   "id": "t0588",
+   "monthly_income": 7800,
+   "monthly_debts": 915,
+   "new_loan_payment": 961
+  },
+  {
+   "id": "t0589",
+   "monthly_income": 5800,
+   "monthly_debts": 785,
+   "new_loan_payment": 417
+  },
+  {
+   "id": "t0590",
+   "monthly_income": 2700,
+   "monthly_debts": 465,
+   "new_loan_payment": 349
+  },
+  {
+   "id": "t0591",
+   "monthly_income": 2900,
+   "monthly_debts": 365,
+   "new_loan_payment": 771
+  },
+  {
+   "id": "t0592",
+   "monthly_income": 1550,
+   "monthly_debts": 150,
+   "new_loan_payment": 458
+  },
+  {
+   "id": "t0593",
+   "monthly_income": 2950,
+   "monthly_debts": 470,
+   "new_loan_payment": 189
+  },
+  {
+   "id": "t0594",
+   "monthly_income": 2500,
+   "monthly_debts": 260,
+   "new_loan_payment": 576
+  },
+  {
+   "id": "t0595",
+   "monthly_income": 8150,
+   "monthly_debts": 900,
+   "new_loan_payment": 919
+  },
+  {
+   "id": "t0596",
+   "monthly_income": 6750,
+   "monthly_debts": 2195,
+   "new_loan_payment": 909
+  },
+  {
+   "id": "t0597",
+   "monthly_income": 0,
+   "monthly_debts": 375,
+   "new_loan_payment": 150
+  },
+  {
+   "id": "t0598",
+   "monthly_income": 7850,
+   "monthly_debts": 745,
+   "new_loan_payment": 449
+  },
+  {
+   "id": "t0599",
+   "monthly_income": 6750,
+   "monthly_debts": 375,
+   "new_loan_payment": 1303
+  },
+  {
+   "id": "t0600",
+   "monthly_income": 4850,
+   "monthly_debts": 1690,
+   "new_loan_payment": 829
+  },
+  {
+   "id": "t0601",
+   "monthly_income": 5650,
+   "monthly_debts": 540,
+   "new_loan_payment": 1461
+  },
+  {
+   "id": "t0602",
+   "monthly_income": 7800,
+   "monthly_debts": 1750,
+   "new_loan_payment": 555
+  },
+  {
+   "id": "t0603",
+   "monthly_income": 2900,
+   "monthly_debts": 235,
+   "new_loan_payment": 796
+  },
+  {
+   "id": "t0604",
+   "monthly_income": 4400,
+   "monthly_debts": 495,
+   "new_loan_payment": 1658
+  },
+  {
+   "id": "t0605",
+   "monthly_income": 3300,
+   "monthly_debts": 780,
+   "new_loan_payment": 381
+  },
+  {
+   "id": "t0606",
+   "monthly_income": 1800,
+   "monthly_debts": 290,
+   "new_loan_payment": 333
+  },
+  {
+   "id": "t0607",
+   "monthly_income": 2400,
+   "monthly_debts": 135,
+   "new_loan_payment": 272
+  },
+  {
+   "id": "t0608",
+   "monthly_income": 6450,
+   "monthly_debts": 1290,
+   "new_loan_payment": 1467
+  },
+  {
+   "id": "t0609",
+   "monthly_income": 7750,
+   "monthly_debts": 1455,
+   "new_loan_payment": 1484
+  },
+  {
+   "id": "t0610",
+   "monthly_income": 8200,
+   "monthly_debts": 2285,
+   "new_loan_payment": 1410
+  },
+  {
+   "id": "t0611",
+   "monthly_income": 2600,
+   "monthly_debts": 390,
+   "new_loan_payment": 539
+  },
+  {
+   "id": "t0612",
+   "monthly_income": 5950,
+   "monthly_debts": 425,
+   "new_loan_payment": 793
+  },
+  {
+   "id": "t0613",
+   "monthly_income": 2250,
+   "monthly_debts": 310,
+   "new_loan_payment": 909
+  },
+  {
+   "id": "t0614",
+   "monthly_income": 8000,
+   "monthly_debts": 2885,
+   "new_loan_payment": 1482
+  },
+  {
+   "id": "t0615",
+   "monthly_income": 1750,
+   "monthly_debts": 70,
+   "new_loan_payment": 220
+  },
+  {
+   "id": "t0616",
+   "monthly_income": 8050,
+   "monthly_debts": 950,
+   "new_loan_payment": 2621
+  },
+  {
+   "id": "t0617",
+   "monthly_income": 6050,
+   "monthly_debts": 810,
+   "new_loan_payment": 1003
+  },
+  {
+   "id": "t0618",
+   "monthly_income": 3700,
+   "monthly_debts": 645,
+   "new_loan_payment": 636
+  },
+  {
+   "id": "t0619",
+   "monthly_income": 2650,
+   "monthly_debts": 395,
+   "new_loan_payment": 362
+  },
+  {
+   "id": "t0620",
+   "monthly_income": 8150,
+   "monthly_debts": 815,
+   "new_loan_payment": 1079
+  },
+  {
+   "id": "t0621",
+   "monthly_income": 2200,
+   "monthly_debts": 555,
+   "new_loan_payment": 277
+  },
+  {
+   "id": "t0622",
+   "monthly_income": 4600,
+   "monthly_debts": 995,
+   "new_loan_payment": 395
+  },
+  {
+   "id": "t0623",
+   "monthly_income": 3350,
+   "monthly_debts": 545,
+   "new_loan_payment": 141
+  },
+  {
+   "id": "t0624",
+   "monthly_income": 3700,
+   "monthly_debts": 315,
+   "new_loan_payment": 920
+  },
+  {
+   "id": "t0625",
+   "monthly_income": 4150,
+   "monthly_debts": 1575,
+   "new_loan_payment": 657
+  },
+  {
+   "id": "t0626",
+   "monthly_income": 7650,
+   "monthly_debts": 970,
+   "new_loan_payment": 2511
+  },
+  {
+   "id": "t0627",
+   "monthly_income": 2100,
+   "monthly_debts": 555,
+   "new_loan_payment": 307
+  },
+  {
+   "id": "t0628",
+   "monthly_income": 5050,
+   "monthly_debts": 1040,
+   "new_loan_payment": 815
+  },
+  {
+   "id": "t0629",
+   "monthly_income": 1750,
+   "monthly_debts": 285,
+   "new_loan_payment": 94
+  },
+  {
+   "id": "t0630",
+   "monthly_income": 7350,
+   "monthly_debts": 1615,
+   "new_loan_payment": 585
+  },
+  {
+   "id": "t0631",
+   "monthly_income": 8900,
+   "monthly_debts": 2360,
+   "new_loan_payment": 1001
+  },
+  {
+   "id": "t0632",
+   "monthly_income": 4150,
+   "monthly_debts": 1210,
+   "new_loan_payment": 485
+  },
+  {
+   "id": "t0633",
+   "monthly_income": 2300,
+   "monthly_debts": 875,
+   "new_loan_payment": 251
+  },
+  {
+   "id": "t0634",
+   "monthly_income": 2900,
+   "monthly_debts": 415,
+   "new_loan_payment": 383
+  },
+  {
+   "id": "t0635",
+   "monthly_income": 2550,
+   "monthly_debts": 260,
+   "new_loan_payment": 110
+  },
+  {
+   "id": "t0636",
+   "monthly_income": 5450,
+   "monthly_debts": 135,
+   "new_loan_payment": 479
+  },
+  {
+   "id": "t0637",
+   "monthly_income": 2150,
+   "monthly_debts": 550,
+   "new_loan_payment": 259
+  },
+  {
+   "id": "t0638",
+   "monthly_income": 5600,
+   "monthly_debts": 1110,
+   "new_loan_payment": 578
+  },
+  {
+   "id": "t0639",
+   "monthly_income": 8900,
+   "monthly_debts": 1320,
+   "new_loan_payment": 1494
+  },
+  {
+   "id": "t0640",
+   "monthly_income": 6200,
+   "monthly_debts": 1630,
+   "new_loan_payment": 849
+  },
+  {
+   "id": "t0641",
+   "monthly_income": 4300,
+   "monthly_debts": 805,
+   "new_loan_payment": 499
+  },
+  {
+   "id": "t0642",
+   "monthly_income": 5400,
+   "monthly_debts": 455,
+   "new_loan_payment": 467
+  },
+  {
+   "id": "t0643",
+   "monthly_income": 4400,
+   "monthly_debts": 760,
+   "new_loan_payment": 944
+  },
+  {
+   "id": "t0644",
+   "monthly_income": 8950,
+   "monthly_debts": 1035,
+   "new_loan_payment": 1307
+  },
+  {
+   "id": "t0645",
+   "monthly_income": 0,
+   "monthly_debts": 225,
+   "new_loan_payment": 200
+  },
+  {
+   "id": "t0646",
+   "monthly_income": 6300,
+   "monthly_debts": 2055,
+   "new_loan_payment": 703
+  },
+  {
+   "id": "t0647",
+   "monthly_income": 7850,
+   "monthly_debts": 1515,
+   "new_loan_payment": 1009
+  },
+  {
+   "id": "t0648",
+   "monthly_income": 5650,
+   "monthly_debts": 950,
+   "new_loan_payment": 1058
+  },
+  {
+   "id": "t0649",
+   "monthly_income": 5650,
+   "monthly_debts": 570,
+   "new_loan_payment": 1257
+  },
+  {
+   "id": "t0650",
+   "monthly_income": 2150,
+   "monthly_debts": 625,
+   "new_loan_payment": 195
+  },
+  {
+   "id": "t0651",
+   "monthly_income": 1800,
+   "monthly_debts": 170,
+   "new_loan_payment": 471
+  },
+  {
+   "id": "t0652",
+   "monthly_income": 6250,
+   "monthly_debts": 2475,
+   "new_loan_payment": 789
+  },
+  {
+   "id": "t0653",
+   "monthly_income": 7800,
+   "monthly_debts": 1305,
+   "new_loan_payment": 1293
+  },
+  {
+   "id": "t0654",
+   "monthly_income": 6400,
+   "monthly_debts": 1260,
+   "new_loan_payment": 1707
+  },
+  {
+   "id": "t0655",
+   "monthly_income": 6600,
+   "monthly_debts": 1810,
+   "new_loan_payment": 1141
+  },
+  {
+   "id": "t0656",
+   "monthly_income": 2700,
+   "monthly_debts": 300,
+   "new_loan_payment": 566
+  },
+  {
+   "id": "t0657",
+   "monthly_income": 4600,
+   "monthly_debts": 915,
+   "new_loan_payment": 599
+  },
+  {
+   "id": "t0658",
+   "monthly_income": 1950,
+   "monthly_debts": 210,
+   "new_loan_payment": 601
+  },
+  {
+   "id": "t0659",
+   "monthly_income": 2300,
+   "monthly_debts": 435,
+   "new_loan_payment": 687
+  },
+  {
+   "id": "t0660",
+   "monthly_income": 6150,
+   "monthly_debts": 1900,
+   "new_loan_payment": 1039
+  },
+  {
+   "id": "t0661",
+   "monthly_income": 7050,
+   "monthly_debts": 690,
+   "new_loan_payment": 477
+  },
+  {
+   "id": "t0662",
+   "monthly_income": 3050,
+   "monthly_debts": 285,
+   "new_loan_payment": 748
+  },
+  {
+   "id": "t0663",
+   "monthly_income": 0,
+   "monthly_debts": 75,
+   "new_loan_payment": 450
+  },
+  {
+   "id": "t0664",
+   "monthly_income": 7200,
+   "monthly_debts": 980,
+   "new_loan_payment": 2013
+  },
+  {
+   "id": "t0665",
+   "monthly_income": 7700,
+   "monthly_debts": 530,
+   "new_loan_payment": 1567
+  },
+  {
+   "id": "t0666",
+   "monthly_income": 7450,
+   "monthly_debts": 1410,
+   "new_loan_payment": 1334
+  },
+  {
+   "id": "t0667",
+   "monthly_income": 4800,
+   "monthly_debts": 820,
+   "new_loan_payment": 422
+  },
+  {
+   "id": "t0668",
+   "monthly_income": 4550,
+   "monthly_debts": 295,
+   "new_loan_payment": 1094
+  },
+  {
+   "id": "t0669",
+   "monthly_income": 1650,
+   "monthly_debts": 235,
+   "new_loan_payment": 198
+  },
+  {
+   "id": "t0670",
+   "monthly_income": 0,
+   "monthly_debts": 675,
+   "new_loan_payment": 450
+  },
+  {
+   "id": "t0671",
+   "monthly_income": 6650,
+   "monthly_debts": 2475,
+   "new_loan_payment": 981
+  },
+  {
+   "id": "t0672",
+   "monthly_income": 4900,
+   "monthly_debts": 650,
+   "new_loan_payment": 1186
+  },
+  {
+   "id": "t0673",
+   "monthly_income": 3400,
+   "monthly_debts": 340,
+   "new_loan_payment": 497
+  },
+  {
+   "id": "t0674",
+   "monthly_income": 8300,
+   "monthly_debts": 1145,
+   "new_loan_payment": 291
+  },
+  {
+   "id": "t0675",
+   "monthly_income": 5000,
+   "monthly_debts": 1380,
+   "new_loan_payment": 385
+  },
+  {
+   "id": "t0676",
+   "monthly_income": 1750,
+   "monthly_debts": 260,
+   "new_loan_payment": 85
+  },
+  {
+   "id": "t0677",
+   "monthly_income": 5750,
+   "monthly_debts": 420,
+   "new_loan_payment": 1134
+  },
+  {
+   "id": "t0678",
+   "monthly_income": 5850,
+   "monthly_debts": 470,
+   "new_loan_payment": 1027
+  },
+  {
+   "id": "t0679",
+   "monthly_income": 3850,
+   "monthly_debts": 900,
+   "new_loan_payment": 432
+  },
+  {
+   "id": "t0680",
+   "monthly_income": 1550,
+   "monthly_debts": 180,
+   "new_loan_payment": 248
+  },
+  {
+   "id": "t0681",
+   "monthly_income": 7250,
+   "monthly_debts": 2675,
+   "new_loan_payment": 907
+  },
+  {
+   "id": "t0682",
+   "monthly_income": 7300,
+   "monthly_debts": 1595,
+   "new_loan_payment": 849
+  },
+  {
+   "id": "t0683",
+   "monthly_income": 7950,
+   "monthly_debts": 1100,
+   "new_loan_payment": 1310
+  },
+  {
+   "id": "t0684",
+   "monthly_income": 2000,
+   "monthly_debts": 440,
+   "new_loan_payment": 153
+  },
+  {
+   "id": "t0685",
+   "monthly_income": 2450,
+   "monthly_debts": 150,
+   "new_loan_payment": 148
+  },
+  {
+   "id": "t0686",
+   "monthly_income": 5000,
+   "monthly_debts": 790,
+   "new_loan_payment": 551
+  },
+  {
+   "id": "t0687",
+   "monthly_income": 5250,
+   "monthly_debts": 1075,
+   "new_loan_payment": 657
+  },
+  {
+   "id": "t0688",
+   "monthly_income": 7200,
+   "monthly_debts": 2085,
+   "new_loan_payment": 721
+  },
+  {
+   "id": "t0689",
+   "monthly_income": 3950,
+   "monthly_debts": 760,
+   "new_loan_payment": 438
+  },
+  {
+   "id": "t0690",
+   "monthly_income": 6700,
+   "monthly_debts": 1290,
+   "new_loan_payment": 1434
+  },
+  {
+   "id": "t0691",
+   "monthly_income": 5550,
+   "monthly_debts": 280,
+   "new_loan_payment": 566
+  },
+  {
+   "id": "t0692",
+   "monthly_income": 6050,
+   "monthly_debts": 1560,
+   "new_loan_payment": 699
+  },
+  {
+   "id": "t0693",
+   "monthly_income": 6500,
+   "monthly_debts": 1655,
+   "new_loan_payment": 1059
+  },
+  {
+   "id": "t0694",
+   "monthly_income": 8500,
+   "monthly_debts": 545,
+   "new_loan_payment": 1263
+  },
+  {
+   "id": "t0695",
+   "monthly_income": 8100,
+   "monthly_debts": 550,
+   "new_loan_payment": 2138
+  },
+  {
+   "id": "t0696",
+   "monthly_income": 1750,
+   "monthly_debts": 440,
+   "new_loan_payment": 329
+  },
+  {
+   "id": "t0697",
+   "monthly_income": 6300,
+   "monthly_debts": 1075,
+   "new_loan_payment": 780
+  },
+  {
+   "id": "t0698",
+   "monthly_income": 5650,
+   "monthly_debts": 1505,
+   "new_loan_payment": 1064
+  },
+  {
+   "id": "t0699",
+   "monthly_income": 1950,
+   "monthly_debts": 220,
+   "new_loan_payment": 639
+  },
+  {
+   "id": "t0700",
+   "monthly_income": 1950,
+   "monthly_debts": 300,
+   "new_loan_payment": 212
+  },
+  {
+   "id": "t0701",
+   "monthly_income": 5100,
+   "monthly_debts": 155,
+   "new_loan_payment": 371
+  },
+  {
+   "id": "t0702",
+   "monthly_income": 6700,
+   "monthly_debts": 1275,
+   "new_loan_payment": 1965
+  },
+  {
+   "id": "t0703",
+   "monthly_income": 8950,
+   "monthly_debts": 1060,
+   "new_loan_payment": 1102
+  },
+  {
+   "id": "t0704",
+   "monthly_income": 2400,
+   "monthly_debts": 425,
+   "new_loan_payment": 357
+  },
+  {
+   "id": "t0705",
+   "monthly_income": 2900,
+   "monthly_debts": 675,
+   "new_loan_payment": 458
+  },
+  {
+   "id": "t0706",
+   "monthly_income": 7600,
+   "monthly_debts": 2200,
+   "new_loan_payment": 844
+  },
+  {
+   "id": "t0707",
+   "monthly_income": 7200,
+   "monthly_debts": 1030,
+   "new_loan_payment": 1012
+  },
+  {
+   "id": "t0708",
+   "monthly_income": 7150,
+   "monthly_debts": 690,
+   "new_loan_payment": 2136
+  },
+  {
+   "id": "t0709",
+   "monthly_income": 4000,
+   "monthly_debts": 1500,
+   "new_loan_payment": 506
+  },
+  {
+   "id": "t0710",
+   "monthly_income": 3450,
+   "monthly_debts": 530,
+   "new_loan_payment": 831
+  },
+  {
+   "id": "t0711",
+   "monthly_income": 2800,
+   "monthly_debts": 245,
+   "new_loan_payment": 615
+  },
+  {
+   "id": "t0712",
+   "monthly_income": 3450,
+   "monthly_debts": 1090,
+   "new_loan_payment": 508
+  },
+  {
+   "id": "t0713",
+   "monthly_income": 8400,
+   "monthly_debts": 1135,
+   "new_loan_payment": 468
+  },
+  {
+   "id": "t0714",
+   "monthly_income": 7250,
+   "monthly_debts": 1450,
+   "new_loan_payment": 393
+  },
+  {
+   "id": "t0715",
+   "monthly_income": 8000,
+   "monthly_debts": 625,
+   "new_loan_payment": 1282
+  },
+  {
+   "id": "t0716",
+   "monthly_income": 6350,
+   "monthly_debts": 1530,
+   "new_loan_payment": 1281
+  },
+  {
+   "id": "t0717",
+   "monthly_income": 5500,
+   "monthly_debts": 1010,
+   "new_loan_payment": 833
+  },
+  {
+   "id": "t0718",
+   "monthly_income": 8400,
+   "monthly_debts": 1375,
+   "new_loan_payment": 468
+  },
+  {
+   "id": "t0719",
+   "monthly_income": 7250,
+   "monthly_debts": 790,
+   "new_loan_payment": 2830
+  },
+  {
+   "id": "t0720",
+   "monthly_income": 8250,
+   "monthly_debts": 2390,
+   "new_loan_payment": 745
+  },
+  {
+   "id": "t0721",
+   "monthly_income": 6300,
+   "monthly_debts": 1190,
+   "new_loan_payment": 1469
+  },
+  {
+   "id": "t0722",
+   "monthly_income": 1850,
+   "monthly_debts": 190,
+   "new_loan_payment": 129
+  },
+  {
+   "id": "t0723",
+   "monthly_income": 7500,
+   "monthly_debts": 2180,
+   "new_loan_payment": 578
+  },
+  {
+   "id": "t0724",
+   "monthly_income": 1600,
+   "monthly_debts": 505,
+   "new_loan_payment": 286
+  },
+  {
+   "id": "t0725",
+   "monthly_income": 3200,
+   "monthly_debts": 475,
+   "new_loan_payment": 238
+  },
+  {
+   "id": "t0726",
+   "monthly_income": 8300,
+   "monthly_debts": 1060,
+   "new_loan_payment": 2842
+  },
+  {
+   "id": "t0727",
+   "monthly_income": 5650,
+   "monthly_debts": 795,
+   "new_loan_payment": 1496
+  },
+  {
+   "id": "t0728",
+   "monthly_income": 6700,
+   "monthly_debts": 1520,
+   "new_loan_payment": 972
+  },
+  {
+   "id": "t0729",
+   "monthly_income": 4550,
+   "monthly_debts": 380,
+   "new_loan_payment": 741
+  },
+  {
+   "id": "t0730",
+   "monthly_income": 7400,
+   "monthly_debts": 1850,
+   "new_loan_payment": 672
+  },
+  {
+   "id": "t0731",
+   "monthly_income": 4250,
+   "monthly_debts": 680,
+   "new_loan_payment": 459
+  },
+  {
+   "id": "t0732",
+   "monthly_income": 6850,
+   "monthly_debts": 825,
+   "new_loan_payment": 577
+  },
+  {
+   "id": "t0733",
+   "monthly_income": 4950,
+   "monthly_debts": 1065,
+   "new_loan_payment": 402
+  },
+  {
+   "id": "t0734",
+   "monthly_income": 4000,
+   "monthly_debts": 760,
+   "new_loan_payment": 408
+  },
+  {
+   "id": "t0735",
+   "monthly_income": 3200,
+   "monthly_debts": 450,
+   "new_loan_payment": 721
+  },
+  {
+   "id": "t0736",
+   "monthly_income": 4500,
+   "monthly_debts": 760,
+   "new_loan_payment": 1408
+  },
+  {
+   "id": "t0737",
+   "monthly_income": 3450,
+   "monthly_debts": 860,
+   "new_loan_payment": 831
+  },
+  {
+   "id": "t0738",
+   "monthly_income": 4050,
+   "monthly_debts": 1565,
+   "new_loan_payment": 420
+  },
+  {
+   "id": "t0739",
+   "monthly_income": 1650,
+   "monthly_debts": 145,
+   "new_loan_payment": 197
+  },
+  {
+   "id": "t0740",
+   "monthly_income": 7250,
+   "monthly_debts": 840,
+   "new_loan_payment": 1671
+  },
+  {
+   "id": "t0741",
+   "monthly_income": 1850,
+   "monthly_debts": 775,
+   "new_loan_payment": 239
+  },
+  {
+   "id": "t0742",
+   "monthly_income": 4250,
+   "monthly_debts": 505,
+   "new_loan_payment": 1273
+  },
+  {
+   "id": "t0743",
+   "monthly_income": 8550,
+   "monthly_debts": 1120,
+   "new_loan_payment": 1596
+  },
+  {
+   "id": "t0744",
+   "monthly_income": 5850,
+   "monthly_debts": 815,
+   "new_loan_payment": 1075
+  },
+  {
+   "id": "t0745",
+   "monthly_income": 1700,
+   "monthly_debts": 365,
+   "new_loan_payment": 200
+  },
+  {
+   "id": "t0746",
+   "monthly_income": 2400,
+   "monthly_debts": 145,
+   "new_loan_payment": 580
+  },
+  {
+   "id": "t0747",
+   "monthly_income": 3950,
+   "monthly_debts": 210,
+   "new_loan_payment": 707
+  },
+  {
+   "id": "t0748",
+   "monthly_income": 8850,
+   "monthly_debts": 740,
+   "new_loan_payment": 2307
+  },
+  {
+   "id": "t0749",
+   "monthly_income": 3700,
+   "monthly_debts": 505,
+   "new_loan_payment": 748
+  },
+  {
+   "id": "t0750",
+   "monthly_income": 3550,
+   "monthly_debts": 595,
+   "new_loan_payment": 378
+  },
+  {
+   "id": "t0751",
+   "monthly_income": 3650,
+   "monthly_debts": 990,
+   "new_loan_payment": 313
+  },
+  {
+   "id": "t0752",
+   "monthly_income": 3450,
+   "monthly_debts": 645,
+   "new_loan_payment": 591
+  },
+  {
+   "id": "t0753",
+   "monthly_income": 3150,
+   "monthly_debts": 555,
+   "new_loan_payment": 163
+  },
+  {
+   "id": "t0754",
+   "monthly_income": 2600,
+   "monthly_debts": 285,
+   "new_loan_payment": 1104
+  },
+  {
+   "id": "t0755",
+   "monthly_income": 3150,
+   "monthly_debts": 545,
+   "new_loan_payment": 492
+  },
+  {
+   "id": "t0756",
+   "monthly_income": 2450,
+   "monthly_debts": 320,
+   "new_loan_payment": 639
+  },
+  {
+   "id": "t0757",
+   "monthly_income": 8500,
+   "monthly_debts": 1720,
+   "new_loan_payment": 1395
+  },
+  {
+   "id": "t0758",
+   "monthly_income": 4400,
+   "monthly_debts": 515,
+   "new_loan_payment": 1189
+  },
+  {
+   "id": "t0759",
+   "monthly_income": 1950,
+   "monthly_debts": 420,
+   "new_loan_payment": 341
+  },
+  {
+   "id": "t0760",
+   "monthly_income": 2500,
+   "monthly_debts": 230,
+   "new_loan_payment": 457
+  },
+  {
+   "id": "t0761",
+   "monthly_income": 6400,
+   "monthly_debts": 1495,
+   "new_loan_payment": 1795
+  },
+  {
+   "id": "t0762",
+   "monthly_income": 7200,
+   "monthly_debts": 865,
+   "new_loan_payment": 2642
+  },
+  {
+   "id": "t0763",
+   "monthly_income": 5150,
+   "monthly_debts": 325,
+   "new_loan_payment": 1181
+  },
+  {
+   "id": "t0764",
+   "monthly_income": 8150,
+   "monthly_debts": 1355,
+   "new_loan_payment": 1414
+  },
+  {
+   "id": "t0765",
+   "monthly_income": 2250,
+   "monthly_debts": 640,
+   "new_loan_payment": 418
+  },
+  {
+   "id": "t0766",
+   "monthly_income": 5700,
+   "monthly_debts": 800,
+   "new_loan_payment": 1789
+  },
+  {
+   "id": "t0767",
+   "monthly_income": 2800,
+   "monthly_debts": 340,
+   "new_loan_payment": 1078
+  },
+  {
+   "id": "t0768",
+   "monthly_income": 6000,
+   "monthly_debts": 280,
+   "new_loan_payment": 820
+  },
+  {
+   "id": "t0769",
+   "monthly_income": 6100,
+   "monthly_debts": 2055,
+   "new_loan_payment": 873
+  },
+  {
+   "id": "t0770",
+   "monthly_income": 6200,
+   "monthly_debts": 1050,
+   "new_loan_payment": 1983
+  },
+  {
+   "id": "t0771",
+   "monthly_income": 4500,
+   "monthly_debts": 330,
+   "new_loan_payment": 492
+  },
+  {
+   "id": "t0772",
+   "monthly_income": 7050,
+   "monthly_debts": 2560,
+   "new_loan_payment": 1217
+  },
+  {
+   "id": "t0773",
+   "monthly_income": 2900,
+   "monthly_debts": 320,
+   "new_loan_payment": 790
+  },
+  {
+   "id": "t0774",
+   "monthly_income": 8700,
+   "monthly_debts": 805,
+   "new_loan_payment": 336
+  },
+  {
+   "id": "t0775",
+   "monthly_income": 0,
+   "monthly_debts": 50,
+   "new_loan_payment": 300
+  },
+  {
+   "id": "t0776",
+   "monthly_income": 4250,
+   "monthly_debts": 505,
+   "new_loan_payment": 1075
+  },
+  {
+   "id": "t0777",
+   "monthly_income": 2650,
+   "monthly_debts": 195,
+   "new_loan_payment": 398
+  },
+  {
+   "id": "t0778",
+   "monthly_income": 3200,
+   "monthly_debts": 310,
+   "new_loan_payment": 196
+  },
+  {
+   "id": "t0779",
+   "monthly_income": 3750,
+   "monthly_debts": 775,
+   "new_loan_payment": 589
+  },
+  {
+   "id": "t0780",
+   "monthly_income": 7000,
+   "monthly_debts": 2415,
+   "new_loan_payment": 965
+  },
+  {
+   "id": "t0781",
+   "monthly_income": 8050,
+   "monthly_debts": 1375,
+   "new_loan_payment": 1682
+  },
+  {
+   "id": "t0782",
+   "monthly_income": 5200,
+   "monthly_debts": 1110,
+   "new_loan_payment": 454
+  },
+  {
+   "id": "t0783",
+   "monthly_income": 1700,
+   "monthly_debts": 220,
+   "new_loan_payment": 143
+  },
+  {
+   "id": "t0784",
+   "monthly_income": 3500,
+   "monthly_debts": 510,
+   "new_loan_payment": 858
+  },
+  {
+   "id": "t0785",
+   "monthly_income": 8500,
+   "monthly_debts": 2165,
+   "new_loan_payment": 1001
+  },
+  {
+   "id": "t0786",
+   "monthly_income": 5050,
+   "monthly_debts": 1030,
+   "new_loan_payment": 759
+  },
+  {
+   "id": "t0787",
+   "monthly_income": 7750,
+   "monthly_debts": 2000,
+   "new_loan_payment": 2234
+  },
+  {
+   "id": "t0788",
+   "monthly_income": 7550,
+   "monthly_debts": 1255,
+   "new_loan_payment": 400
+  },
+  {
+   "id": "t0789",
+   "monthly_income": 4200,
+   "monthly_debts": 550,
+   "new_loan_payment": 1058
+  },
+  {
+   "id": "t0790",
+   "monthly_income": 7100,
+   "monthly_debts": 805,
+   "new_loan_payment": 3028
+  },
+  {
+   "id": "t0791",
+   "monthly_income": 8150,
+   "monthly_debts": 1580,
+   "new_loan_payment": 2014
+  },
+  {
+   "id": "t0792",
+   "monthly_income": 7950,
+   "monthly_debts": 2120,
+   "new_loan_payment": 1414
+  },
+  {
+   "id": "t0793",
+   "monthly_income": 5750,
+   "monthly_debts": 2185,
+   "new_loan_payment": 562
+  },
+  {
+   "id": "t0794",
+   "monthly_income": 6050,
+   "monthly_debts": 645,
+   "new_loan_payment": 2075
+  },
+  {
+   "id": "t0795",
+   "monthly_income": 0,
+   "monthly_debts": 750,
+   "new_loan_payment": 175
+  },
+  {
+   "id": "t0796",
+   "monthly_income": 1550,
+   "monthly_debts": 250,
+   "new_loan_payment": 68
+  },
+  {
+   "id": "t0797",
+   "monthly_income": 7900,
+   "monthly_debts": 790,
+   "new_loan_payment": 2834
+  },
+  {
+   "id": "t0798",
+   "monthly_income": 7250,
+   "monthly_debts": 2420,
+   "new_loan_payment": 625
+  },
+  {
+   "id": "t0799",
+   "monthly_income": 8450,
+   "monthly_debts": 880,
+   "new_loan_payment": 588
+  },
+  {
+   "id": "t0800",
+   "monthly_income": 3100,
+   "monthly_debts": 810,
+   "new_loan_payment": 565
+  },
+  {
+   "id": "t0801",
+   "monthly_income": 6000,
+   "monthly_debts": 850,
+   "new_loan_payment": 1211
+  },
+  {
+   "id": "t0802",
+   "monthly_income": 4600,
+   "monthly_debts": 635,
+   "new_loan_payment": 511
+  },
+  {
+   "id": "t0803",
+   "monthly_income": 8950,
+   "monthly_debts": 1115,
+   "new_loan_payment": 1025
+  },
+  {
+   "id": "t0804",
+   "monthly_income": 5800,
+   "monthly_debts": 690,
+   "new_loan_payment": 1646
+  },
+  {
+   "id": "t0805",
+   "monthly_income": 1500,
+   "monthly_debts": 420,
+   "new_loan_payment": 299
+  },
+  {
+   "id": "t0806",
+   "monthly_income": 6500,
+   "monthly_debts": 1220,
+   "new_loan_payment": 1232
+  },
+  {
+   "id": "t0807",
+   "monthly_income": 1600,
+   "monthly_debts": 90,
+   "new_loan_payment": 340
+  },
+  {
+   "id": "t0808",
+   "monthly_income": 8550,
+   "monthly_debts": 1530,
+   "new_loan_payment": 1159
+  },
+  {
+   "id": "t0809",
+   "monthly_income": 1800,
+   "monthly_debts": 405,
+   "new_loan_payment": 234
+  },
+  {
+   "id": "t0810",
+   "monthly_income": 3300,
+   "monthly_debts": 260,
+   "new_loan_payment": 763
+  },
+  {
+   "id": "t0811",
+   "monthly_income": 0,
+   "monthly_debts": 625,
+   "new_loan_payment": 150
+  },
+  {
+   "id": "t0812",
+   "monthly_income": 4650,
+   "monthly_debts": 1265,
+   "new_loan_payment": 739
+  },
+  {
+   "id": "t0813",
+   "monthly_income": 2350,
+   "monthly_debts": 220,
+   "new_loan_payment": 790
+  },
+  {
+   "id": "t0814",
+   "monthly_income": 8300,
+   "monthly_debts": 2125,
+   "new_loan_payment": 1630
+  },
+  {
+   "id": "t0815",
+   "monthly_income": 6350,
+   "monthly_debts": 720,
+   "new_loan_payment": 1130
+  },
+  {
+   "id": "t0816",
+   "monthly_income": 5150,
+   "monthly_debts": 925,
+   "new_loan_payment": 377
+  },
+  {
+   "id": "t0817",
+   "monthly_income": 2250,
+   "monthly_debts": 310,
+   "new_loan_payment": 89
+  },
+  {
+   "id": "t0818",
+   "monthly_income": 8350,
+   "monthly_debts": 865,
+   "new_loan_payment": 1438
+  },
+  {
+   "id": "t0819",
+   "monthly_income": 7350,
+   "monthly_debts": 520,
+   "new_loan_payment": 1136
+  },
+  {
+   "id": "t0820",
+   "monthly_income": 6600,
+   "monthly_debts": 1040,
+   "new_loan_payment": 434
+  },
+  {
+   "id": "t0821",
+   "monthly_income": 7200,
+   "monthly_debts": 875,
+   "new_loan_payment": 1453
+  },
+  {
+   "id": "t0822",
+   "monthly_income": 8950,
+   "monthly_debts": 1095,
+   "new_loan_payment": 1100
+  },
+  {
+   "id": "t0823",
+   "monthly_income": 4400,
+   "monthly_debts": 815,
+   "new_loan_payment": 350
+  },
+  {
+   "id": "t0824",
+   "monthly_income": 7550,
+   "monthly_debts": 2180,
+   "new_loan_payment": 886
+  },
+  {
+   "id": "t0825",
+   "monthly_income": 3850,
+   "monthly_debts": 1080,
+   "new_loan_payment": 293
+  },
+  {
+   "id": "t0826",
+   "monthly_income": 2050,
+   "monthly_debts": 420,
+   "new_loan_payment": 401
+  },
+  {
+   "id": "t0827",
+   "monthly_income": 7150,
+   "monthly_debts": 615,
+   "new_loan_payment": 2251
+  },
+  {
+   "id": "t0828",
+   "monthly_income": 6350,
+   "monthly_debts": 870,
+   "new_loan_payment": 747
+  },
+  {
+   "id": "t0829",
+   "monthly_income": 4650,
+   "monthly_debts": 1285,
+   "new_loan_payment": 730
+  },
+  {
+   "id": "t0830",
+   "monthly_income": 1600,
+   "monthly_debts": 310,
+   "new_loan_payment": 277
+  },
+  {
+   "id": "t0831",
+   "monthly_income": 4700,
+   "monthly_debts": 2130,
+   "new_loan_payment": 603
+  },
+  {
+   "id": "t0832",
+   "monthly_income": 4500,
+   "monthly_debts": 610,
+   "new_loan_payment": 683
+  },
+  {
+   "id": "t0833",
+   "monthly_income": 8100,
+   "monthly_debts": 860,
+   "new_loan_payment": 2421
+  },
+  {
+   "id": "t0834",
+   "monthly_income": 5300,
+   "monthly_debts": 740,
+   "new_loan_payment": 1332
+  },
+  {
+   "id": "t0835",
+   "monthly_income": 8600,
+   "monthly_debts": 1700,
+   "new_loan_payment": 1729
+  },
+  {
+   "id": "t0836",
+   "monthly_income": 5750,
+   "monthly_debts": 590,
+   "new_loan_payment": 417
+  },
+  {
+   "id": "t0837",
+   "monthly_income": 2300,
+   "monthly_debts": 325,
+   "new_loan_payment": 373
+  },
+  {
+   "id": "t0838",
+   "monthly_income": 6250,
+   "monthly_debts": 680,
+   "new_loan_payment": 719
+  },
+  {
+   "id": "t0839",
+   "monthly_income": 8800,
+   "monthly_debts": 1115,
+   "new_loan_payment": 2466
+  },
+  {
+   "id": "t0840",
+   "monthly_income": 6700,
+   "monthly_debts": 790,
+   "new_loan_payment": 1935
+  },
+  {
+   "id": "t0841",
+   "monthly_income": 6000,
+   "monthly_debts": 680,
+   "new_loan_payment": 1207
+  },
+  {
+   "id": "t0842",
+   "monthly_income": 8500,
+   "monthly_debts": 1790,
+   "new_loan_payment": 1315
+  },
+  {
+   "id": "t0843",
+   "monthly_income": 7400,
+   "monthly_debts": 775,
+   "new_loan_payment": 1557
+  },
+  {
+   "id": "t0844",
+   "monthly_income": 2000,
+   "monthly_debts": 125,
+   "new_loan_payment": 478
+  },
+  {
+   "id": "t0845",
+   "monthly_income": 7150,
+   "monthly_debts": 1495,
+   "new_loan_payment": 1998
+  },
+  {
+   "id": "t0846",
+   "monthly_income": 7150,
+   "monthly_debts": 1785,
+   "new_loan_payment": 982
+  },
+  {
+   "id": "t0847",
+   "monthly_income": 7450,
+   "monthly_debts": 1700,
+   "new_loan_payment": 731
+  },
+  {
+   "id": "t0848",
+   "monthly_income": 7800,
+   "monthly_debts": 3035,
+   "new_loan_payment": 1000
+  },
+  {
+   "id": "t0849",
+   "monthly_income": 1950,
+   "monthly_debts": 385,
+   "new_loan_payment": 203
+  },
+  {
+   "id": "t0850",
+   "monthly_income": 6000,
+   "monthly_debts": 975,
+   "new_loan_payment": 1527
+  },
+  {
+   "id": "t0851",
+   "monthly_income": 7750,
+   "monthly_debts": 430,
+   "new_loan_payment": 1144
+  },
+  {
+   "id": "t0852",
+   "monthly_income": 8000,
+   "monthly_debts": 1250,
+   "new_loan_payment": 2983
+  },
+  {
+   "id": "t0853",
+   "monthly_income": 5100,
+   "monthly_debts": 1190,
+   "new_loan_payment": 1312
+  },
+  {
+   "id": "t0854",
+   "monthly_income": 8700,
+   "monthly_debts": 720,
+   "new_loan_payment": 1422
+  },
+  {
+   "id": "t0855",
+   "monthly_income": 7300,
+   "monthly_debts": 1975,
+   "new_loan_payment": 707
+  },
+  {
+   "id": "t0856",
+   "monthly_income": 4150,
+   "monthly_debts": 770,
+   "new_loan_payment": 327
+  },
+  {
+   "id": "t0857",
+   "monthly_income": 5300,
+   "monthly_debts": 1175,
+   "new_loan_payment": 1009
+  },
+  {
+   "id": "t0858",
+   "monthly_income": 6700,
+   "monthly_debts": 2495,
+   "new_loan_payment": 1435
+  },
+  {
+   "id": "t0859",
+   "monthly_income": 2850,
+   "monthly_debts": 345,
+   "new_loan_payment": 1015
+  },
+  {
+   "id": "t0860",
+   "monthly_income": 7900,
+   "monthly_debts": 1655,
+   "new_loan_payment": 1182
+  },
+  {
+   "id": "t0861",
+   "monthly_income": 4950,
+   "monthly_debts": 1055,
+   "new_loan_payment": 443
+  },
+  {
+   "id": "t0862",
+   "monthly_income": 7250,
+   "monthly_debts": 1410,
+   "new_loan_payment": 2051
+  },
+  {
+   "id": "t0863",
+   "monthly_income": 8350,
+   "monthly_debts": 1530,
+   "new_loan_payment": 2580
+  },
+  {
+   "id": "t0864",
+   "monthly_income": 1850,
+   "monthly_debts": 395,
+   "new_loan_payment": 190
+  },
+  {
+   "id": "t0865",
+   "monthly_income": 3100,
+   "monthly_debts": 240,
+   "new_loan_payment": 890
+  },
+  {
+   "id": "t0866",
+   "monthly_income": 3050,
+   "monthly_debts": 370,
+   "new_loan_payment": 206
+  },
+  {
+   "id": "t0867",
+   "monthly_income": 7500,
+   "monthly_debts": 1185,
+   "new_loan_payment": 1883
+  },
+  {
+   "id": "t0868",
+   "monthly_income": 5500,
+   "monthly_debts": 270,
+   "new_loan_payment": 588
+  },
+  {
+   "id": "t0869",
+   "monthly_income": 5850,
+   "monthly_debts": 1455,
+   "new_loan_payment": 903
+  },
+  {
+   "id": "t0870",
+   "monthly_income": 0,
+   "monthly_debts": 50,
+   "new_loan_payment": 625
+  },
+  {
+   "id": "t0871",
+   "monthly_income": 6850,
+   "monthly_debts": 1065,
+   "new_loan_payment": 948
+  },
+  {
+   "id": "t0872",
+   "monthly_income": 5650,
+   "monthly_debts": 1500,
+   "new_loan_payment": 890
+  },
+  {
+   "id": "t0873",
+   "monthly_income": 7850,
+   "monthly_debts": 1415,
+   "new_loan_payment": 2360
+  },
+  {
+   "id": "t0874",
+   "monthly_income": 4050,
+   "monthly_debts": 690,
+   "new_loan_payment": 1056
+  },
+  {
+   "id": "t0875",
+   "monthly_income": 1750,
+   "monthly_debts": 175,
+   "new_loan_payment": 245
+  },
+  {
+   "id": "t0876",
+   "monthly_income": 8700,
+   "monthly_debts": 3125,
+   "new_loan_payment": 1083
+  },
+  {
+   "id": "t0877",
+   "monthly_income": 8900,
+   "monthly_debts": 1780,
+   "new_loan_payment": 1081
+  },
+  {
+   "id": "t0878",
+   "monthly_income": 8900,
+   "monthly_debts": 1915,
+   "new_loan_payment": 1636
+  },
+  {
+   "id": "t0879",
+   "monthly_income": 3350,
+   "monthly_debts": 285,
+   "new_loan_payment": 245
+  },
+  {
+   "id": "t0880",
+   "monthly_income": 8900,
+   "monthly_debts": 1825,
+   "new_loan_payment": 754
+  },
+  {
+   "id": "t0881",
+   "monthly_income": 5750,
+   "monthly_debts": 405,
+   "new_loan_payment": 1162
+  },
+  {
+   "id": "t0882",
+   "monthly_income": 3000,
+   "monthly_debts": 435,
+   "new_loan_payment": 466
+  },
+  {
+   "id": "t0883",
+   "monthly_income": 4700,
+   "monthly_debts": 620,
+   "new_loan_payment": 873
+  },
+  {
+   "id": "t0884",
+   "monthly_income": 4650,
+   "monthly_debts": 580,
+   "new_loan_payment": 1038
+  },
+  {
+   "id": "t0885",
+   "monthly_income": 0,
+   "monthly_debts": 175,
+   "new_loan_payment": 250
+  },
+  {
+   "id": "t0886",
+   "monthly_income": 2900,
+   "monthly_debts": 380,
+   "new_loan_payment": 345
+  },
+  {
+   "id": "t0887",
+   "monthly_income": 4200,
+   "monthly_debts": 550,
+   "new_loan_payment": 1055
+  },
+  {
+   "id": "t0888",
+   "monthly_income": 6700,
+   "monthly_debts": 2425,
+   "new_loan_payment": 1331
+  },
+  {
+   "id": "t0889",
+   "monthly_income": 3750,
+   "monthly_debts": 1160,
+   "new_loan_payment": 658
+  },
+  {
+   "id": "t0890",
+   "monthly_income": 5200,
+   "monthly_debts": 810,
+   "new_loan_payment": 340
+  },
+  {
+   "id": "t0891",
+   "monthly_income": 8750,
+   "monthly_debts": 1015,
+   "new_loan_payment": 1458
+  },
+  {
+   "id": "t0892",
+   "monthly_income": 5450,
+   "monthly_debts": 865,
+   "new_loan_payment": 960
+  },
+  {
+   "id": "t0893",
+   "monthly_income": 3700,
+   "monthly_debts": 240,
+   "new_loan_payment": 711
+  },
+  {
+   "id": "t0894",
+   "monthly_income": 8700,
+   "monthly_debts": 2870,
+   "new_loan_payment": 1132
+  },
+  {
+   "id": "t0895",
+   "monthly_income": 6700,
+   "monthly_debts": 735,
+   "new_loan_payment": 2070
+  },
+  {
+   "id": "t0896",
+   "monthly_income": 1800,
+   "monthly_debts": 175,
+   "new_loan_payment": 492
+  },
+  {
+   "id": "t0897",
+   "monthly_income": 2850,
+   "monthly_debts": 185,
+   "new_loan_payment": 691
+  },
+  {
+   "id": "t0898",
+   "monthly_income": 7200,
+   "monthly_debts": 875,
+   "new_loan_payment": 2662
+  },
+  {
+   "id": "t0899",
+   "monthly_income": 7850,
+   "monthly_debts": 1720,
+   "new_loan_payment": 2289
+  },
+  {
+   "id": "t0900",
+   "monthly_income": 8600,
+   "monthly_debts": 1430,
+   "new_loan_payment": 2677
+  },
+  {
+   "id": "t0901",
+   "monthly_income": 4150,
+   "monthly_debts": 625,
+   "new_loan_payment": 718
+  },
+  {
+   "id": "t0902",
+   "monthly_income": 1500,
+   "monthly_debts": 305,
+   "new_loan_payment": 118
+  },
+  {
+   "id": "t0903",
+   "monthly_income": 8800,
+   "monthly_debts": 1345,
+   "new_loan_payment": 2985
+  },
+  {
+   "id": "t0904",
+   "monthly_income": 4300,
+   "monthly_debts": 305,
+   "new_loan_payment": 304
+  },
+  {
+   "id": "t0905",
+   "monthly_income": 3900,
+   "monthly_debts": 960,
+   "new_loan_payment": 651
+  },
+  {
+   "id": "t0906",
+   "monthly_income": 7800,
+   "monthly_debts": 1965,
+   "new_loan_payment": 982
+  },
+  {
+   "id": "t0907",
+   "monthly_income": 8700,
+   "monthly_debts": 2370,
+   "new_loan_payment": 2205
+  },
+  {
+   "id": "t0908",
+   "monthly_income": 5750,
+   "monthly_debts": 220,
+   "new_loan_payment": 417
+  },
+  {
+   "id": "t0909",
+   "monthly_income": 8350,
+   "monthly_debts": 1360,
+   "new_loan_payment": 1847
+  },
+  {
+   "id": "t0910",
+   "monthly_income": 6500,
+   "monthly_debts": 1945,
+   "new_loan_payment": 620
+  },
+  {
+   "id": "t0911",
+   "monthly_income": 6800,
+   "monthly_debts": 1325,
+   "new_loan_payment": 2271
+  },
+  {
+   "id": "t0912",
+   "monthly_income": 4550,
+   "monthly_debts": 390,
+   "new_loan_payment": 202
+  },
+  {
+   "id": "t0913",
+   "monthly_income": 2450,
+   "monthly_debts": 105,
+   "new_loan_payment": 262
+  },
+  {
+   "id": "t0914",
+   "monthly_income": 8300,
+   "monthly_debts": 2005,
+   "new_loan_payment": 1878
+  },
+  {
+   "id": "t0915",
+   "monthly_income": 6500,
+   "monthly_debts": 1480,
+   "new_loan_payment": 912
+  },
+  {
+   "id": "t0916",
+   "monthly_income": 3300,
+   "monthly_debts": 605,
+   "new_loan_payment": 668
+  },
+  {
+   "id": "t0917",
+   "monthly_income": 2200,
+   "monthly_debts": 395,
+   "new_loan_payment": 541
+  },
+  {
+   "id": "t0918",
+   "monthly_income": 8450,
+   "monthly_debts": 2805,
+   "new_loan_payment": 1100
+  },
+  {
+   "id": "t0919",
+   "monthly_income": 3700,
+   "monthly_debts": 815,
+   "new_loan_payment": 274
+  },
+  {
+   "id": "t0920",
+   "monthly_income": 6200,
+   "monthly_debts": 560,
+   "new_loan_payment": 1759
+  },
+  {
+   "id": "t0921",
+   "monthly_income": 8050,
+   "monthly_debts": 2645,
+   "new_loan_payment": 1089
+  },
+  {
+   "id": "t0922",
+   "monthly_income": 7950,
+   "monthly_debts": 1630,
+   "new_loan_payment": 840
+  },
+  {
+   "id": "t0923",
+   "monthly_income": 5350,
+   "monthly_debts": 1485,
+   "new_loan_payment": 1588
+  },
+  {
+   "id": "t0924",
+   "monthly_income": 3050,
+   "monthly_debts": 555,
+   "new_loan_payment": 734
+  },
+  {
+   "id": "t0925",
+   "monthly_income": 6200,
+   "monthly_debts": 1100,
+   "new_loan_payment": 589
+  },
+  {
+   "id": "t0926",
+   "monthly_income": 1750,
+   "monthly_debts": 555,
+   "new_loan_payment": 374
+  },
+  {
+   "id": "t0927",
+   "monthly_income": 3350,
+   "monthly_debts": 295,
+   "new_loan_payment": 965
+  },
+  {
+   "id": "t0928",
+   "monthly_income": 6200,
+   "monthly_debts": 1240,
+   "new_loan_payment": 798
+  },
+  {
+   "id": "t0929",
+   "monthly_income": 5250,
+   "monthly_debts": 825,
+   "new_loan_payment": 674
+  },
+  {
+   "id": "t0930",
+   "monthly_income": 3650,
+   "monthly_debts": 520,
+   "new_loan_payment": 756
+  },
+  {
+   "id": "t0931",
+   "monthly_income": 1750,
+   "monthly_debts": 460,
+   "new_loan_payment": 520
+  },
+  {
+   "id": "t0932",
+   "monthly_income": 8400,
+   "monthly_debts": 1895,
+   "new_loan_payment": 1248
+  },
+  {
+   "id": "t0933",
+   "monthly_income": 5550,
+   "monthly_debts": 630,
+   "new_loan_payment": 1808
+  },
+  {
+   "id": "t0934",
+   "monthly_income": 8150,
+   "monthly_debts": 1220,
+   "new_loan_payment": 812
+  },
+  {
+   "id": "t0935",
+   "monthly_income": 6200,
+   "monthly_debts": 1265,
+   "new_loan_payment": 478
+  },
+  {
+   "id": "t0936",
+   "monthly_income": 6450,
+   "monthly_debts": 680,
+   "new_loan_payment": 1540
+  },
+  {
+   "id": "t0937",
+   "monthly_income": 3850,
+   "monthly_debts": 405,
+   "new_loan_payment": 306
+  },
+  {
+   "id": "t0938",
+   "monthly_income": 7650,
+   "monthly_debts": 870,
+   "new_loan_payment": 1411
+  },
+  {
+   "id": "t0939",
+   "monthly_income": 1600,
+   "monthly_debts": 145,
+   "new_loan_payment": 348
+  },
+  {
+   "id": "t0940",
+   "monthly_income": 8400,
+   "monthly_debts": 520,
+   "new_loan_payment": 1499
+  },
+  {
+   "id": "t0941",
+   "monthly_income": 4400,
+   "monthly_debts": 705,
+   "new_loan_payment": 385
+  },
+  {
+   "id": "t0942",
+   "monthly_income": 2500,
+   "monthly_debts": 175,
+   "new_loan_payment": 561
+  },
+  {
+   "id": "t0943",
+   "monthly_income": 4200,
+   "monthly_debts": 965,
+   "new_loan_payment": 686
+  },
+  {
+   "id": "t0944",
+   "monthly_income": 6350,
+   "monthly_debts": 235,
+   "new_loan_payment": 671
+  },
+  {
+   "id": "t0945",
+   "monthly_income": 7050,
+   "monthly_debts": 1540,
+   "new_loan_payment": 1290
+  },
+  {
+   "id": "t0946",
+   "monthly_income": 2050,
+   "monthly_debts": 765,
+   "new_loan_payment": 231
+  },
+  {
+   "id": "t0947",
+   "monthly_income": 3350,
+   "monthly_debts": 620,
+   "new_loan_payment": 755
+  },
+  {
+   "id": "t0948",
+   "monthly_income": 1600,
+   "monthly_debts": 290,
+   "new_loan_payment": 131
+  },
+  {
+   "id": "t0949",
+   "monthly_income": 6550,
+   "monthly_debts": 940,
+   "new_loan_payment": 1610
+  },
+  {
+   "id": "t0950",
+   "monthly_income": 4500,
+   "monthly_debts": 1515,
+   "new_loan_payment": 774
+  },
+  {
+   "id": "t0951",
+   "monthly_income": 8450,
+   "monthly_debts": 650,
+   "new_loan_payment": 2525
+  },
+  {
+   "id": "t0952",
+   "monthly_income": 6200,
+   "monthly_debts": 1305,
+   "new_loan_payment": 1069
+  },
+  {
+   "id": "t0953",
+   "monthly_income": 3450,
+   "monthly_debts": 495,
+   "new_loan_payment": 777
+  },
+  {
+   "id": "t0954",
+   "monthly_income": 5700,
+   "monthly_debts": 1295,
+   "new_loan_payment": 660
+  },
+  {
+   "id": "t0955",
+   "monthly_income": 5750,
+   "monthly_debts": 470,
+   "new_loan_payment": 945
+  },
+  {
+   "id": "t0956",
+   "monthly_income": 5700,
+   "monthly_debts": 1110,
+   "new_loan_payment": 638
+  },
+  {
+   "id": "t0957",
+   "monthly_income": 2300,
+   "monthly_debts": 360,
+   "new_loan_payment": 127
+  },
+  {
+   "id": "t0958",
+   "monthly_income": 3650,
+   "monthly_debts": 720,
+   "new_loan_payment": 328
+  },
+  {
+   "id": "t0959",
+   "monthly_income": 2100,
+   "monthly_debts": 170,
+   "new_loan_payment": 336
+  },
+  {
+   "id": "t0960",
+   "monthly_income": 1700,
+   "monthly_debts": 515,
+   "new_loan_payment": 266
+  },
+  {
+   "id": "t0961",
+   "monthly_income": 4550,
+   "monthly_debts": 305,
+   "new_loan_payment": 541
+  },
+  {
+   "id": "t0962",
+   "monthly_income": 5350,
+   "monthly_debts": 215,
+   "new_loan_payment": 390
+  },
+  {
+   "id": "t0963",
+   "monthly_income": 4100,
+   "monthly_debts": 745,
+   "new_loan_payment": 604
+  },
+  {
+   "id": "t0964",
+   "monthly_income": 3350,
+   "monthly_debts": 500,
+   "new_loan_payment": 597
+  },
+  {
+   "id": "t0965",
+   "monthly_income": 7650,
+   "monthly_debts": 880,
+   "new_loan_payment": 2103
+  },
+  {
+   "id": "t0966",
+   "monthly_income": 1950,
+   "monthly_debts": 535,
+   "new_loan_payment": 484
+  },
+  {
+   "id": "t0967",
+   "monthly_income": 3400,
+   "monthly_debts": 890,
+   "new_loan_payment": 711
+  },
+  {
+   "id": "t0968",
+   "monthly_income": 2750,
+   "monthly_debts": 1010,
+   "new_loan_payment": 374
+  },
+  {
+   "id": "t0969",
+   "monthly_income": 5400,
+   "monthly_debts": 950,
+   "new_loan_payment": 747
+  },
+  {
+   "id": "t0970",
+   "monthly_income": 8850,
+   "monthly_debts": 735,
+   "new_loan_payment": 1200
+  },
+  {
+   "id": "t0971",
+   "monthly_income": 7200,
+   "monthly_debts": 1585,
+   "new_loan_payment": 960
+  },
+  {
+   "id": "t0972",
+   "monthly_income": 5750,
+   "monthly_debts": 890,
+   "new_loan_payment": 893
+  },
+  {
+   "id": "t0973",
+   "monthly_income": 3050,
+   "monthly_debts": 410,
+   "new_loan_payment": 1027
+  },
+  {
+   "id": "t0974",
+   "monthly_income": 6700,
+   "monthly_debts": 890,
+   "new_loan_payment": 754
+  },
+  {
+   "id": "t0975",
+   "monthly_income": 6750,
+   "monthly_debts": 1215,
+   "new_loan_payment": 2108
+  },
+  {
+   "id": "t0976",
+   "monthly_income": 4850,
+   "monthly_debts": 265,
+   "new_loan_payment": 748
+  },
+  {
+   "id": "t0977",
+   "monthly_income": 6400,
+   "monthly_debts": 260,
+   "new_loan_payment": 919
+  },
+  {
+   "id": "t0978",
+   "monthly_income": 7900,
+   "monthly_debts": 1215,
+   "new_loan_payment": 670
+  },
+  {
+   "id": "t0979",
+   "monthly_income": 2600,
+   "monthly_debts": 550,
+   "new_loan_payment": 446
+  },
+  {
+   "id": "t0980",
+   "monthly_income": 7600,
+   "monthly_debts": 740,
+   "new_loan_payment": 2618
+  },
+  {
+   "id": "t0981",
+   "monthly_income": 8700,
+   "monthly_debts": 915,
+   "new_loan_payment": 1741
+  },
+  {
+   "id": "t0982",
+   "monthly_income": 3550,
+   "monthly_debts": 270,
+   "new_loan_payment": 156
+  },
+  {
+   "id": "t0983",
+   "monthly_income": 8150,
+   "monthly_debts": 1925,
+   "new_loan_payment": 1983
+  },
+  {
+   "id": "t0984",
+   "monthly_income": 2350,
+   "monthly_debts": 110,
+   "new_loan_payment": 401
+  },
+  {
+   "id": "t0985",
+   "monthly_income": 2400,
+   "monthly_debts": 315,
+   "new_loan_payment": 355
+  },
+  {
+   "id": "t0986",
+   "monthly_income": 3150,
+   "monthly_debts": 550,
+   "new_loan_payment": 196
+  },
+  {
+   "id": "t0987",
+   "monthly_income": 2550,
+   "monthly_debts": 405,
+   "new_loan_payment": 284
+  },
+  {
+   "id": "t0988",
+   "monthly_income": 7700,
+   "monthly_debts": 670,
+   "new_loan_payment": 2595
+  },
+  {
+   "id": "t0989",
+   "monthly_income": 5600,
+   "monthly_debts": 1575,
+   "new_loan_payment": 1148
+  },
+  {
+   "id": "t0990",
+   "monthly_income": 7450,
+   "monthly_debts": 555,
+   "new_loan_payment": 1722
+  },
+  {
+   "id": "t0991",
+   "monthly_income": 1600,
+   "monthly_debts": 205,
+   "new_loan_payment": 125
+  },
+  {
+   "id": "t0992",
+   "monthly_income": 3250,
+   "monthly_debts": 425,
+   "new_loan_payment": 411
+  },
+  {
+   "id": "t0993",
+   "monthly_income": 1700,
+   "monthly_debts": 230,
+   "new_loan_payment": 428
+  },
+  {
+   "id": "t0994",
+   "monthly_income": 5450,
+   "monthly_debts": 830,
+   "new_loan_payment": 223
+  },
+  {
+   "id": "t0995",
+   "monthly_income": 1900,
+   "monthly_debts": 215,
+   "new_loan_payment": 130
+  },
+  {
+   "id": "t0996",
+   "monthly_income": 1800,
+   "monthly_debts": 150,
+   "new_loan_payment": 542
+  },
+  {
+   "id": "t0997",
+   "monthly_income": 5500,
+   "monthly_debts": 875,
+   "new_loan_payment": 601
+  },
+  {
+   "id": "t0998",
+   "monthly_income": 7100,
+   "monthly_debts": 1030,
+   "new_loan_payment": 614
+  },
+  {
+   "id": "t0999",
+   "monthly_income": 6850,
+   "monthly_debts": 475,
+   "new_loan_payment": 669
+  }
+ ]
+}
