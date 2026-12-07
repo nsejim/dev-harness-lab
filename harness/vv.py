@@ -306,6 +306,9 @@ def main(argv=None):
     im = sub.add_parser("import")
     im.add_argument("file")
     im.add_argument("--submitted-by", help="who submits it (default: git user.name)")
+    xp = sub.add_parser("impact")
+    xp.add_argument("--base", default="origin/main", help="the version to compare with (default origin/main)")
+    xp.add_argument("--append", help="also append the report to this file (CI: out/scores.md)")
     ip = sub.add_parser("interview")
     ip.add_argument("--persona", required=True)
     ip.add_argument("--pack", required=True)
@@ -332,6 +335,9 @@ def main(argv=None):
     if a.cmd == "import":
         from harness import importer
         return importer.main(a.file, a.submitted_by)
+    if a.cmd == "impact":
+        from harness import impact
+        return impact.main(a.base, a.append)
     if a.cmd == "interview":
         return interviewer.main(a.persona, a.pack)
     if a.cmd == "mocks":

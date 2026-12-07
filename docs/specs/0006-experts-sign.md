@@ -394,6 +394,26 @@ refused as stale): the log did not record the limit chosen, and the export
 kept an answer for c08, which the change no longer touched. Re-checked on a
 scratch clone of `7ebbc62` (an export at 28%, `vv run` green).
 
+### 4.18 X8a built, 2026-12-07
+
+- `harness/traffic.py` makes `harness/acceptance/traffic.json`: 1,000 invented
+  applicants from seed 6. At the old limits: 401 at or under 31%, 125 between
+  31% and 35%, 450 over 35%, and 24 with no income.
+- `bin/vv impact [--base REF]` (runs on the host: it needs git). It reads the
+  limit the engine would use at REF (the expert's setting, the organisation's
+  limit, or `engine/rules.json` before X2) and the limit in this checkout. It
+  replays the traffic through the engine's own `decide` with each limit and
+  prints the flips, with five examples of each.
+- The CI step that appends the report to a pull request's scores comment is
+  written but not pushed: GitHub refused the change to `harness.yml` because
+  the login used has no `workflow` scope (`gh auth refresh -s workflow`, an
+  open item). Until then, `vv impact` is run by hand.
+- Measured: `--base b772be2` (35%) against main (31%) gives **125 of 1,000
+  (12.5%) approve → decline**, 875 unchanged. This is the number the owner
+  would have seen before promoting X5.
+- Not yet: comparing with production, which waits for G1 and G2; the studio
+  screens (X8d).
+
 ### 4.15 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
@@ -544,7 +564,7 @@ never-line, which does not exist yet.
 | X4 | `bin/vv import` | harness | a signed change from the studio becomes files and signatures in one command. **Built 2026-12-07** (§4.14; done-when revised: the importer takes the change mode's export, the format X6 defined) |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured. **Done 2026-12-07** (§4.17): on the one-question page (§4.16), not the X6 page; it became 31%; #52, 87 s from signature to merge |
 | X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it. **Built 2026-12-07** (§4.13; the pack is baked in, not read live); the owner's own run is X5 |
-| X8 | Acceptance before production (§5.6, F9 (e)): X8a traffic and `vv impact`; X8b `production.json`, its check, the engine's production stage (a builder); X8c direction and the second signer; X8d the impact and promote screens in the studio page, and `vv import` for promotions; X8e the owner promotes the 31% | harness, logic, studio, the page | the owner sees the impact of 31% on the toy traffic in the studio, promotes it, and `/health` in the production stage reports 0.31; a loosening promoted without a second signer is red |
+| X8 | Acceptance before production (§5.6, F9 (e)). **X8a built 2026-12-07** (§4.18). X8a traffic and `vv impact`; X8b `production.json`, its check, the engine's production stage (a builder); X8c direction and the second signer; X8d the impact and promote screens in the studio page, and `vv import` for promotions; X8e the owner promotes the 31% | harness, logic, studio, the page | the owner sees the impact of 31% on the toy traffic in the studio, promotes it, and `/health` in the production stage reports 0.31; a loosening promoted without a second signer is red |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
 **Order revised 2026-12-07, after the owner's direction (§7.1): X1 → X3 →
