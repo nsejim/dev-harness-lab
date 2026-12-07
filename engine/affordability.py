@@ -3,7 +3,21 @@
 import json
 from pathlib import Path
 
-RULES = json.loads((Path(__file__).parent / "rules.json").read_text())
+STUDIO = Path(__file__).resolve().parent.parent / "studio"
+EXPERT = "toy-loans"  # one expert pack serves every application (routing is a non-goal of spec 0006)
+
+
+def load_rules() -> dict:
+    """The limit in force (spec 0006 §5.1): the expert's own signed setting if
+    there is one, never above the organisation's signed limit."""
+    pack = json.loads((STUDIO / EXPERT / "pack.json").read_text())
+    org = json.loads((STUDIO / pack["within"] / "limits.json").read_text())["limits"]["max_ratio"]["value"]
+    settings = STUDIO / EXPERT / "settings.json"
+    own = json.loads(settings.read_text())["settings"].get("max_ratio") if settings.exists() else None
+    return {"max_ratio": org if own is None else min(own, org)}
+
+
+RULES = load_rules()
 
 
 def decide(inp: dict) -> dict:
