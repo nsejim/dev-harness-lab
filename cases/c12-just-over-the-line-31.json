@@ -1,0 +1,15 @@
+{
+  "id": "c12-just-over-the-line-31",
+  "input": {
+    "monthly_income": 5000,
+    "monthly_debts": 1000,
+    "new_loan_payment": 600
+  },
+  "expected": {
+    "decision": "decline",
+    "reasons": [
+      "RATIO_OVER_LIMIT"
+    ],
+    "ratio": 0.32
+  }
+}

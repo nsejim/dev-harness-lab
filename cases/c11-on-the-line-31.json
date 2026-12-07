@@ -1,0 +1,15 @@
+{
+  "id": "c11-on-the-line-31",
+  "input": {
+    "monthly_income": 5000,
+    "monthly_debts": 1000,
+    "new_loan_payment": 550
+  },
+  "expected": {
+    "decision": "approve",
+    "reasons": [
+      "RATIO_WITHIN_LIMIT"
+    ],
+    "ratio": 0.31
+  }
+}

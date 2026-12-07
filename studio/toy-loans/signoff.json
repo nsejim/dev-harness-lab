@@ -4,74 +4,131 @@
     {
       "path": "cases/c01-comfortable.json",
       "sha256": "a15c66e29658427feaf847cca8ea6652b3eaae96c4d64006f2c22a458b59eef2",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c02-stretched.json",
       "sha256": "375dde2df3b28d6c5f72beff9c1349439ad44f8c8b8371fd38693806fd290db3",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c03-at-limit.json",
-      "sha256": "910073a82c2d0bd95661480a777fa7d82065fea9fb9890df051c363e6b08b4e9",
-      "how": "accepted"
+      "sha256": "23ff70102f3cc0b9c5c845349df93396012fcae2deed2388d8c956ec88c5c418",
+      "how": "chosen",
+      "by": "Jimmy",
+      "at": "2026-12-07T11:11:23Z",
+      "reason": "the market is bad. I want to be more careful"
     },
     {
       "path": "cases/c04-no-income.json",
       "sha256": "d364955b97d39d04a1d91f13ad24b55e4d28049eff828fcc96f76c39f541c8db",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c05-far-over.json",
       "sha256": "b2f55b6b7f2b706dc36b0f1a04023c64793269ea5dc25e3fbda4986a5b4c6f80",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c06-negative-income.json",
       "sha256": "e328d8a9c74251c161b33b57daebe563c840dec91a0b72c3e5194da10a5fc6d8",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c07-just-over.json",
       "sha256": "7aec0e81d01ea56cde1da1a290812d8eb81d8e2d99e0ac25552d5eb06fc4e490",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c08-income-not-quoted.json",
       "sha256": "81f55628957cff04cf2f870372af9acb786ca2a52d8d29ad2528fa6798120839",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c09-missing-income.json",
       "sha256": "f655ed8c6db82d4ca8457c94362432110cf0e351b8f0ee7b0c74e524ccba817e",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "cases/c10-no-codes.json",
       "sha256": "169539c8815a0d79ba3c98c749dfb6c26c7a6ea9edf7b68e7f52ad65ff91af24",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
+    },
+    {
+      "path": "cases/c11-on-the-line-31.json",
+      "sha256": "226b0e95ac41ea6790bc6821cb05a5cd760a90c3ee3bd988553f9714c01336e3",
+      "how": "chosen",
+      "by": "Jimmy",
+      "at": "2026-12-07T11:11:23Z",
+      "reason": "the market is bad. I want to be more careful"
+    },
+    {
+      "path": "cases/c12-just-over-the-line-31.json",
+      "sha256": "30613201b4bd3a68aad239f8f141b86f03f4fc1741d6f0c596b5078f0cd43fbd",
+      "how": "chosen",
+      "by": "Jimmy",
+      "at": "2026-12-07T11:11:23Z",
+      "reason": "the market is bad. I want to be more careful"
     },
     {
       "path": "skills/explainer/SKILL.md",
       "sha256": "a44a1ddc84fd3ac47cce7e4beb49455b2d9d2ea2934991bc78a4ad888e58dacc",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "skills/explainer/output.schema.json",
       "sha256": "80765c3bf3dc5877c9279b332d433b16b0d7c20d933f4d98efa548b04383ac7d",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "skills/explainer/threshold",
       "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
-      "how": "accepted"
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T09:59:56Z"
     },
     {
       "path": "studio/toy-loans/pack.json",
-      "sha256": "c00e2bba7008519278bdcc83be6b4c5590fed7b9e43811d976eed87553fb3682",
-      "how": "accepted"
+      "sha256": "e0fd915a967bcf2c06ee6d51af711d0907177db98580f544d2f127a79eaf435c",
+      "how": "accepted",
+      "by": "Jimmy",
+      "at": "2026-12-07T11:11:23Z",
+      "reason": "the market is bad. I want to be more careful"
+    },
+    {
+      "path": "studio/toy-loans/settings.json",
+      "sha256": "e4a7ca0380df61f5cc964cbf35692bd3888cbfc5bd38552987a992bf017a820e",
+      "how": "chosen",
+      "by": "Jimmy",
+      "at": "2026-12-07T11:11:23Z",
+      "reason": "the market is bad. I want to be more careful"
     }
   ],
   "signed_by": "Jimmy",
-  "signed_at": "2026-12-07T09:59:56Z"
+  "signed_at": "2026-12-07T11:11:23Z",
+  "reason": "the market is bad. I want to be more careful",
+  "submitted_by": "Jimmy NSENGA",
+  "signed_in_studio_at": "2026-12-07 11:10"
 }
