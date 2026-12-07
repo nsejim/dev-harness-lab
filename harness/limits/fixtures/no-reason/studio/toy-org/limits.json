@@ -1,0 +1,15 @@
+{
+  "limits": {
+    "max_ratio": {
+      "value": 0.35,
+      "stricter": "lower",
+      "what": "the share of monthly income that debts plus the new payment may reach"
+    },
+    "min_months_employed": {
+      "value": 6,
+      "stricter": "higher",
+      "what": "months in the current job before a loan (invented, fixtures only)"
+    }
+  },
+  "reason": "Invented limits for the lab's fixtures. Not a real credit rule."
+}

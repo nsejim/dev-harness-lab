@@ -1,7 +1,7 @@
 ---
 id: "0006"
 title: Experts sign by themselves, and the organisation pack
-status: approved         # draft · approved · building · shipped · abandoned
+status: building         # draft · approved · building · shipped · abandoned
 owner: Jimmy
 started: 2026-12-07
 shipped:
@@ -204,7 +204,28 @@ repository chosen on 2026-12-06 (0004 §7.1) has not been created.
   commit. Once a door opens pull requests for the expert, the commit's git
   identity becomes the door's, not the expert's (§7, F5).
 
-### 4.10 Not verified
+### 4.10 X1 built, 2026-12-07
+
+- `harness/limits.py`: reads `studio/*/limits.json` and `studio/*/settings.json`;
+  red when a setting is looser than its organisation's limit, is not one of its
+  limits, or has no reason, and when a pack sits `within` an organisation with
+  no signed limits. Run by `bin/vv run` and `bin/vv pack`.
+- Both files are in `truth` (`harness/lanes.json`) and in the `studio/` lane;
+  the readiness check asks for their signature when they exist. The pack
+  schema gains `kind`, `within` and `signer_role` (optional).
+- Eight fixtures in `harness/limits/` replay on every `vv run` (both
+  directions, unknown setting, no reason, no `within`, missing organisation):
+  all come out as they must.
+- Done-when, on a scratch copy of the bench (a `toy-org/limits.json` at 35%,
+  `toy-loans` within it, signed under a scratch name; nothing pushed): a 40% setting →
+  `vv run` exit 1, *"toy-loans sets max_ratio 40%; the organisation's limit
+  (toy-org) is 35%. An expert may be stricter, never looser."*; 30% → exit 0.
+- **What X1 does not do:** at 30% the run stays green because the engine
+  does not read the setting yet; c03 and c08 (§4.5) only flip after X2.
+  Nothing in `studio/` on main changed: the organisation pack is X3, signed
+  by its role, not by the implementer.
+
+### 4.11 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
   commit and open pull requests (it is used today only to turn on
@@ -304,7 +325,7 @@ or green with the conflicts marked, is F6.
 
 | # | Piece | Lane | Done when |
 |---|---|---|---|
-| X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line |
+| X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line. **Built 2026-12-07** (§4.10) |
 | X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force |
 | X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason |
 | X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
@@ -313,7 +334,7 @@ or green with the conflicts marked, is F6.
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
 X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
-private studio repository (§4.7) and for §4.10 to be verified.
+private studio repository (§4.7) and for §4.11 to be verified.
 
 ---
 

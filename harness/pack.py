@@ -145,7 +145,9 @@ def readiness(path: Path):
         unmet.append(f"7 · skills/{p['skill']}/threshold is missing or not a number")
     # 8 · signed, nothing open
     files = [rel] + [f"cases/{c}.json" for c in meta if c in cases] + \
-            [f"skills/{p['skill']}/{n}" for n in ("SKILL.md", "threshold", "output.schema.json")]
+            [f"skills/{p['skill']}/{n}" for n in ("SKILL.md", "threshold", "output.schema.json")] + \
+            [f"{path.parent.relative_to(ROOT).as_posix()}/{n}" for n in ("settings.json", "limits.json")
+             if (path.parent / n).exists()]  # spec 0006 §5.1
     signed, problems = signoff.load_signoffs()
     unmet += [f"8 · {x}" for x in problems]
     for f in files:
@@ -187,6 +189,9 @@ def check():
 
 
 def main():
+    from harness import limits
     ok, lines = check()
+    lim_ok, lim_lines = limits.check()
+    ok, lines = ok and lim_ok, lines + lim_lines
     print("\n".join(lines))
     return 0 if ok else 1

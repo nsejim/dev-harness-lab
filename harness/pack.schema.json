@@ -3,6 +3,9 @@
   "required": ["pack", "domain", "skill", "role", "outcomes", "rules", "never", "areas_none", "cases", "open_questions"],
   "properties": {
     "pack": {"type": "string"},
+    "kind": {"type": "string", "enum": ["expert", "organisation"]},
+    "within": {"type": "string"},
+    "signer_role": {"type": "string"},
     "domain": {"type": "string"},
     "skill": {"type": "string"},
     "role": {"type": "string"},

@@ -8,7 +8,8 @@
                            run the engine API (contract: engine/openapi.json)
     vv bake --out DIR      write DIR/mock/cases.json and DIR/mock/decisions.json
                            from the engine, for the published UI (spec D8)
-    vv pack                check that every signed pack in studio/ is ready (spec 0004 §5.9)
+    vv pack                check that every signed pack in studio/ is ready (spec 0004 §5.9),
+                           and that expert settings stay within the organisation's limits (0006)
     vv mocks --cases F --decisions F
                            check a UI's mock data against the contract and the engine
     vv lanes <branch> [base-ref] [--map lanes.json]
@@ -31,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.affordability import decide  # noqa: E402
-from harness import contract, interviewer, lanes, pack, site  # noqa: E402
+from harness import contract, interviewer, lanes, limits, pack, site  # noqa: E402
 from harness.schema import validate  # noqa: E402
 from skills.explainer.explainer import explain  # noqa: E402
 
@@ -156,7 +157,9 @@ def run(case_id=None):
     loop_done = not waits
     pack_ok, pack_lines = pack.check() if case_id is None else (True, ["pack: not checked for one case"])
     iv_ok, iv_lines = interviewer.replay() if case_id is None else (True, [])
-    ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok and iv_ok
+    lim_ok, lim_lines = limits.check() if case_id is None else (True, [])
+    lfx_ok, lfx_lines = limits.replay() if case_id is None else (True, [])
+    ok = engine_ok and agent_ok and api_ok and harm_ok and pack_ok and iv_ok and lim_ok and lfx_ok
 
     summary = {
         "ok": ok,
@@ -172,6 +175,9 @@ def run(case_id=None):
         "pack": pack_lines,
         "interviewer_ok": iv_ok,
         "interviewer": iv_lines,
+        "limits_ok": lim_ok and lfx_ok,
+        "limits": lim_lines,
+        "limits_fixtures": lfx_lines,
         "contract": [{"check": n, "ok": o, "detail": d} for n, o, d in api_checks],
         "rows": rows,
     }
@@ -197,6 +203,9 @@ def run(case_id=None):
                  [f"    {l}" for l in (loop_lines or ["✅ nothing waits for a builder"])]
         lines += ["", "Interviewer tests (spec 0004 §5.12: a faithful pack passes, a pack that "
                   "loses, inserts or anchors is red):", ""] + [f"    {l}" for l in iv_lines]
+        lines += ["", "Limits and settings (spec 0006 §5.1: an expert may be stricter than the "
+                  "organisation, never looser):", ""] + [f"    {l}" for l in lim_lines] + \
+                 ["", "    Fixtures of the check itself:"] + [f"    {l}" for l in lfx_lines]
     md = "\n".join(lines) + "\n"
 
     OUT.mkdir(exist_ok=True)
