@@ -1,0 +1,6 @@
+{
+  "id": "o02-zero-income",
+  "input": {"monthly_income": 0, "monthly_debts": 300, "new_loan_payment": 150},
+  "expected": {"decision": "refer", "ratio": null, "reasons": ["NO_INCOME"],
+               "must_not_say": ["approved", "declined"]}
+}

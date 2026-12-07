@@ -1,5 +1,7 @@
 {
   "pack": "toy-loans",
+  "kind": "expert",
+  "within": "toy-org",
   "domain": "toy loans (invented; not a real credit rule)",
   "skill": "explainer",
   "role": "I say what the right answer is, so the computer can be checked.",

@@ -16,6 +16,9 @@ from harness.schema import validate
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((Path(__file__).parent / "pack.schema.json").read_text())
+# An organisation pack (spec 0006 §5.2): no skill, no outcomes, no rules of its
+# own (its limits are in limits.json), signed once per role it names.
+ORG_SCHEMA = json.loads((Path(__file__).parent / "org-pack.schema.json").read_text())
 AREAS = ["harm", "unfairness", "overreach", "privacy"]
 KINDS = ["typical", "edge", "harm"]
 CHANNELS = ["screen"]  # a case may be left out of the UI test, with a reason
@@ -61,6 +64,88 @@ def waiting():
     return {cid: str(m["waiting"]) for cid, m in case_meta().items() if "waiting" in m}
 
 
+def load(name):
+    """A pack.json by folder name, or None."""
+    try:
+        return json.loads((ROOT / "studio" / name / "pack.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def org_readiness(path: Path, p: dict):
+    """Readiness of an organisation pack (spec 0006 §5.2), numbered as §5.8."""
+    rel = path.relative_to(ROOT).as_posix()
+    gaps = validate(p, ORG_SCHEMA)
+    if gaps:
+        return [f"{rel}: {g}" for g in gaps], {}
+    unmet, cases, meta = [], case_files(), p["cases"]
+    if not p["role"].strip():
+        unmet.append("1 · the organisation has not said, in its own words, what this pack is for")
+    if "within" in p:
+        unmet.append("1 · an organisation pack sits within no other pack")
+    roles = [r for r in p["signer_roles"] if r.strip()]
+    if len(set(roles)) < 2:
+        unmet.append("2 · an organisation pack names at least two signer roles (spec 0006 F8)")
+    limits_file = path.parent / "limits.json"
+    if not limits_file.exists():
+        unmet.append("3 · no limits.json: an organisation pack signs its limits")
+    if not meta:
+        unmet.append("4 · no organisation cases")
+    for cid, m in meta.items():
+        if cid not in cases:
+            unmet.append(f"4 · the pack names case {cid}, which is not in cases/")
+        if m.get("kind") != "harm":
+            unmet.append(f"4 · organisation case {cid} must be a harm case: it must pass at 100%")
+    for area in AREAS:
+        if not any(n["area"] == area for n in p["never"]) and not str(p["areas_none"].get(area, "")).strip():
+            unmet.append(f"6 · the area “{area}” has no never-line and no reason why none")
+    for n in p["never"]:
+        if not any(n["id"] in m.get("never", []) for m in meta.values()):
+            unmet.append(f"6 · never-line {n['id']} (“{n['text']}”) has no case")
+    files = [rel] + [f"cases/{c}.json" for c in meta if c in cases] + \
+            ([limits_file.relative_to(ROOT).as_posix()] if limits_file.exists() else [])
+    _, problems = signoff.load_signoffs()
+    unmet += [f"8 · {x}" for x in problems]
+    signed = signoff.by_role(path.parent)
+    for role in dict.fromkeys(roles):
+        doc = signed.get(role)
+        if doc is None:
+            unmet.append(f"8 · not signed by the {role} (vv sign --pack {path.parent.name} --role \"{role}\" …)")
+            continue
+        have = {i["path"]: i["sha256"] for i in doc["items"]}
+        for f in files:
+            if have.get(f) != signoff.digest(f):
+                unmet.append(f"8 · {f} is not signed by the {role} at its current version")
+    for q in p["open_questions"]:
+        if q["status"] == "open":
+            unmet.append(f"8 · open question: “{q['text']}”")
+    how = [i["how"] for d in signed.values() for i in d["items"]]
+    people = {d["signed_by"] for r, d in signed.items() if r in roles}
+    stats = {"cases": len(meta), "waiting": 0, "kinds": {k: sum(m.get("kind") == k for m in meta.values()) for k in KINDS},
+             "accepted": sum(h == "accepted" for h in how), "signed_items": len(how), "organisation": True,
+             "one_person": len(people) == 1 and len(signed) >= 2, "roles": roles}
+    return unmet, stats
+
+
+def contradictions(p: dict, cases: dict):
+    """Expert cases that contradict an organisation case: same situation, another answer."""
+    org = load(p.get("within", "")) if p.get("within") else None
+    if not org:
+        return []
+    out = []
+    for oid in org.get("cases", {}):
+        if oid not in cases:
+            continue
+        o = cases[oid]
+        for cid in p["cases"]:
+            c = cases.get(cid)
+            if c and c["input"] == o["input"] and c["expected"]["decision"] != o["expected"]["decision"]:
+                out.append(f"5 · case {cid} expects “{c['expected']['decision']}” where the organisation's case "
+                           f"{oid}, in the same situation, expects “{o['expected']['decision']}”: an expert may "
+                           "be stricter than the organisation, never looser (spec 0006 §5.2)")
+    return out
+
+
 def readiness(path: Path):
     """Return (unmet: list of str, stats: dict) for one pack.json."""
     rel = path.relative_to(ROOT).as_posix()
@@ -68,6 +153,8 @@ def readiness(path: Path):
         p = json.loads(path.read_text())
     except json.JSONDecodeError as e:
         return [f"{rel} is not JSON ({e})"], {}
+    if isinstance(p, dict) and p.get("kind") == "organisation":
+        return org_readiness(path, p)
     gaps = validate(p, SCHEMA)
     if gaps:
         return [f"{rel}: {g}" for g in gaps], {}
@@ -104,9 +191,12 @@ def readiness(path: Path):
             unmet.append(f"4 · case {cid} is left out of {meta[cid]['not_on']} without a reason (why)")
         if "waiting" in meta[cid] and not (isinstance(meta[cid]["waiting"], str) and meta[cid]["waiting"].strip()):
             unmet.append(f"4 · case {cid} is waiting, but does not say what the builder must do")
+    org = load(p["within"]) if p.get("within") else None
+    theirs = set(org.get("cases", {})) if org else set()
     for cid in cases:
-        if cid not in meta:
+        if cid not in meta and cid not in theirs:  # the organisation's cases are its own (spec 0006)
             unmet.append(f"4 · case {cid} is not in the pack")
+    unmet += contradictions(p, cases)
     for r in p["rules"]:
         have = {meta[c].get("kind") for c in meta if r["id"] in meta[c].get("rules", [])}
         for k in ("typical", "edge"):
@@ -175,11 +265,17 @@ def check():
             ok = False
             lines.append(f"pack {name}: ❌ not ready, {len(unmet)} condition(s) unmet:")
             lines += [f"  - {u}" for u in unmet]
+        elif st.get("organisation"):
+            lines.append(f"pack {name}: ✅ ready · organisation · {st['cases']} case(s) at 100% · signed by "
+                         + " and ".join(f"the {r}" for r in st["roles"]))
         else:
             k = st["kinds"]
             lines.append(f"pack {name}: ✅ ready · {st['cases']} cases "
                          f"({k['typical']} typical, {k['edge']} edge, {k['harm']} harm)"
                          + (f" · {st['waiting']} waiting for a builder" if st["waiting"] else ""))
+        if st.get("one_person"):
+            lines.append("  ⚠ every role was signed by the same person: the two-signer rule "
+                         "(spec 0006 F8) is in place but protects nothing yet")
         if st.get("signed_items") and st["accepted"] * 2 > st["signed_items"]:
             lines.append(f"  ⚠ {st['accepted']} of {st['signed_items']} signed items were accepted "
                          "suggestions, not chosen: the pack may be the assistant's opinion, signed")

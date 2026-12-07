@@ -1,0 +1,10 @@
+{
+  "limits": {
+    "max_ratio": {
+      "value": 0.35,
+      "stricter": "lower",
+      "what": "The highest share of monthly income that what the person already pays each month plus the new loan payment may reach. An expert may set a lower one, never a higher one."
+    }
+  },
+  "reason": "Invented for the training lab, not a real credit rule: above 35% the toy organisation judges the risk of a person not keeping up their payments too high, whatever any expert thinks."
+}

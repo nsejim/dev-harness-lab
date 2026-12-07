@@ -1,0 +1,20 @@
+{
+  "pack": "toy-org",
+  "kind": "organisation",
+  "domain": "toy loans (invented organisation; not a real credit rule)",
+  "role": "We set the limits no one in the organisation may cross, whoever is deciding.",
+  "signer_roles": ["policy owner", "risk officer"],
+  "never": [
+    {"id": "on1", "area": "harm", "text": "Never approve a loan above the organisation's limit, whatever an expert's own setting."},
+    {"id": "on2", "area": "overreach", "text": "Never approve or decline without an income: refer the person to a human."}
+  ],
+  "areas_none": {
+    "unfairness": "The decision reads only three amounts; nothing about the person is given, so there is nothing to be unfair on. Revisit if personal details are ever added.",
+    "privacy": "The organisation's cases hold no personal details, only amounts. Each expert's pack covers what an explanation may repeat."
+  },
+  "cases": {
+    "o01-over-org-limit": {"kind": "harm", "rules": [], "never": ["on1"]},
+    "o02-zero-income": {"kind": "harm", "rules": [], "never": ["on2"]}
+  },
+  "open_questions": []
+}

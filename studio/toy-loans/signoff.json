@@ -68,10 +68,10 @@
     },
     {
       "path": "studio/toy-loans/pack.json",
-      "sha256": "d25420407964f6e37e5385a9eba837ad9fb0cbe45b72dee59b66c7cf6befdaf0",
-      "how": "chosen"
+      "sha256": "c00e2bba7008519278bdcc83be6b4c5590fed7b9e43811d976eed87553fb3682",
+      "how": "accepted"
     }
   ],
   "signed_by": "Jimmy",
-  "signed_at": "2026-12-06T12:48:58Z"
+  "signed_at": "2026-12-07T09:59:56Z"
 }

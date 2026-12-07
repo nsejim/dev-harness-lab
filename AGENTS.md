@@ -31,7 +31,8 @@ numbers `studio/*/limits.json` (an organisation's limits) and
 `studio/*/settings.json` (an expert's own, never looser: spec 0006) are the
 answer key. A pull request that changes one of them, in any lane, must carry a
 `studio/<pack>/signoff.json` naming that exact version of the file
-(`bin/vv sign --pack <pack> --by <name> <file>...`), or `harness` is red.
+(`bin/vv sign --pack <pack> --by <name> <file>...`; an organisation pack is
+signed once per role, with `--role`), or `harness` is red.
 Builders build against the answer key; they do not edit it (spec 0004).
 `studio/toy-loans/` is the signed pack for the `explainer` skill. `bin/vv run`
 also checks that every pack is ready (`bin/vv pack`), and fails if any
