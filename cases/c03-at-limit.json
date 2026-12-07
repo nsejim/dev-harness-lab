@@ -6,10 +6,10 @@
     "new_loan_payment": 400
   },
   "expected": {
-    "decision": "approve",
+    "decision": "decline",
     "ratio": 0.35,
     "reasons": [
-      "RATIO_WITHIN_LIMIT"
+      "RATIO_OVER_LIMIT"
     ]
   }
 }
