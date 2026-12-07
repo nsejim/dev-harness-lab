@@ -962,7 +962,8 @@ These are open questions. Several of them are the lab's own measurements:
 - **Ratio** `r = (monthly_debts + new_loan_payment) / monthly_income`.
 - **Rule** (invented): `r ≤ max_ratio` → `approve`; otherwise `decline`, with
   `max_ratio` in `engine/rules.json` (0.40 at first, **0.35 since PR #3**, the
-  step-4 test);
+  step-4 test; moved to the signed `studio/toy-org/limits.json` on
+  2026-12-07, spec 0006 X2);
   `monthly_income ≤ 0` or missing → `refer`.
 - **Output**: `{decision, ratio, reasons: [codes]}`. Reason codes are
   `RATIO_WITHIN_LIMIT`, `RATIO_OVER_LIMIT` and `NO_INCOME`.

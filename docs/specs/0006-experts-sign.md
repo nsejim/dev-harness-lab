@@ -252,7 +252,20 @@ repository chosen on 2026-12-06 (0004 §7.1) has not been created.
   situation, expects “decline”…"*; the risk officer's sign-off removed → red,
   *"not signed by the risk officer"*.
 
-### 4.12 Not verified
+### 4.12 X2 built, 2026-12-07
+
+- PR #48 (`claude/engine-reads-signed-limit`, Claude Code as the builder,
+  logic lane): `engine/rules.json` removed; `engine/affordability.py` takes
+  `max_ratio` from `studio/toy-org/limits.json`, or from
+  `studio/toy-loans/settings.json` when there is one, never above the
+  organisation's. Green: engine 12/12, agent 12/12, harm 6/6, API 18/18.
+- On a scratch copy with a signed 30% setting: c03 and c08 flip to decline
+  (red), c07 unchanged, `GET /health` → `{"status": "ok", "max_ratio": 0.3}`,
+  as §4.5 predicted. With a setting, the 30% change is now one studio pull
+  request with no builder; it still needs the new answers for c03 and c08
+  and new boundary cases, which X6 has the studio propose.
+
+### 4.13 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
   commit and open pull requests (it is used today only to turn on
@@ -353,7 +366,7 @@ or green with the conflicts marked, is F6.
 | # | Piece | Lane | Done when |
 |---|---|---|---|
 | X1 | `limits.json`, `settings.json`, `kind`/`within`/`signer_role` in the pack schema, both into `truth` and the `studio/` lane; within-limits check | harness | `vv run` red on a 40% expert setting, green on 30%, with the plain-words line. **Built 2026-12-07** (§4.10) |
-| X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force |
+| X2 | The engine reads the signed limit and setting; `engine/rules.json` removed | logic (a builder: Claude Code or Codex) | every existing case unchanged at 35%; `/health` reports the value in force. **Built 2026-12-07** (§4.12, PR #48) |
 | X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason. **Built and signed 2026-12-07** (§4.11) |
 | X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
@@ -366,7 +379,7 @@ mode and organisation brief come before the importer, so the rehearsal is done
 the way an expert would do it.
 
 X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
-private studio repository (§4.7) and for §4.12 to be verified.
+private studio repository (§4.7) and for §4.13 to be verified.
 
 ---
 
