@@ -18,14 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((Path(__file__).parent / "pack.schema.json").read_text())
 # An organisation pack (spec 0006 §5.2): no skill, no outcomes, no rules of its
 # own (its limits are in limits.json), signed once per role it names.
-ORG_SCHEMA = {
-    "type": "object",
-    "required": ["pack", "kind", "domain", "role", "signer_roles", "never", "areas_none", "cases",
-                 "open_questions"],
-    "properties": {k: v for k, v in SCHEMA["properties"].items()
-                   if k in ("pack", "kind", "domain", "role", "never", "areas_none", "cases", "open_questions")}
-    | {"signer_roles": {"type": "array", "items": {"type": "string"}}},
-}
+ORG_SCHEMA = json.loads((Path(__file__).parent / "org-pack.schema.json").read_text())
 AREAS = ["harm", "unfairness", "overreach", "privacy"]
 KINDS = ["typical", "edge", "harm"]
 CHANNELS = ["screen"]  # a case may be left out of the UI test, with a reason

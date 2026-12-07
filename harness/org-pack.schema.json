@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["pack", "kind", "domain", "role", "signer_roles", "never", "areas_none", "cases", "open_questions"],
+  "properties": {
+    "pack": {"type": "string"},
+    "kind": {"type": "string", "enum": ["expert", "organisation"]},
+    "domain": {"type": "string"},
+    "role": {"type": "string"},
+    "never": {"type": "array", "items": {"type": "object", "required": ["id", "area", "text"], "properties": {"id": {"type": "string"}, "area": {"type": "string", "enum": ["harm", "unfairness", "overreach", "privacy"]}, "text": {"type": "string"}}}},
+    "areas_none": {"type": "object"},
+    "cases": {"type": "object"},
+    "open_questions": {"type": "array", "items": {"type": "object", "required": ["text", "status"], "properties": {"text": {"type": "string"}, "status": {"type": "string", "enum": ["open", "decided", "deferred"]}, "note": {"type": "string"}}}},
+    "signer_roles": {"type": "array", "items": {"type": "string"}}
+  }
+}

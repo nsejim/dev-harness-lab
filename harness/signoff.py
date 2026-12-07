@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).parent
 SIGNOFF_SCHEMA = json.loads((HERE / "signoff.schema.json").read_text())
 PACK_SCHEMA = json.loads((HERE / "pack.schema.json").read_text())
+ORG_SCHEMA = json.loads((HERE / "org-pack.schema.json").read_text())  # spec 0006 §5.2
 
 
 def digest(path: str) -> str:
@@ -79,7 +80,9 @@ def check(files, lane_map):
     for f in files:
         if match(f, "studio/*/pack.json") and (ROOT / f).exists():
             try:
-                gaps = validate(json.loads((ROOT / f).read_text()), PACK_SCHEMA)
+                doc = json.loads((ROOT / f).read_text())
+                org = isinstance(doc, dict) and doc.get("kind") == "organisation"
+                gaps = validate(doc, ORG_SCHEMA if org else PACK_SCHEMA)
             except json.JSONDecodeError as e:
                 gaps = [f"not JSON ({e})"]
             if gaps:
