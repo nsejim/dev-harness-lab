@@ -265,7 +265,47 @@ repository chosen on 2026-12-06 (0004 §7.1) has not been created.
   request with no builder; it still needs the new answers for c03 and c08
   and new boundary cases, which X6 has the studio propose.
 
-### 4.13 Not verified
+### 4.13 X6 built, 2026-12-07
+
+**Correction to §5.3 step 1** (found while building): the page cannot read
+the pack from `main`. The artifact guide (`guide`, topic `pages`, read
+2026-12-07) says *"fetch, XMLHttpRequest and WebSocket to other hosts are
+blocked"*. So the signed pack is **baked into the page when it is
+published**: the toy-loans pack, its cases and the organisation's cases and
+limit, with the version they were read from (`7c7dfa4`). After a change
+merges, the page is baked and republished; reading it live waits for the
+door (X7).
+
+- The studio page (artifact `39d65a01…`, version `1796638359-50c7`, label
+  "v3: change mode") has a third choice, **Change my signed loans pack**. Its
+  four stages: what changes, why, what it touches, review and sign.
+- The interviewer only proposes the new limit and the reason, from the
+  expert's words, and notes any other change (*"noted, not made"*). The page
+  itself finds what the new limit touches: the signed cases whose answer
+  changes, a case exactly at the new limit and one just over it if none
+  exists, and the rule that still names the old limit (with the number
+  replaced, to accept or change).
+- The expert answers every touched case **before seeing any suggested
+  answer**: the answer field starts empty and has no Accept button.
+- Readiness blocks: a limit above the organisation's (*"Your limit 40% is
+  above the organisation's 35%: you may be stricter, never looser"*), an
+  answer that contradicts the expert's own new limit, a missing reason, an
+  unanswered case, a rule still naming the old limit.
+- Signing exports the change as the files the bench needs
+  (`studio/toy-loans/settings.json`, `pack.json`, each touched or new case),
+  with *chosen* or *accepted* per file, the reason, the transcript and the
+  measures. X4 writes and signs them.
+- Measured in headless Chromium with a scripted interviewer (the same method
+  as spec 0005 §4.6): "the market is bad" then "30%" → cards *Your new
+  limit*, *Why*, *Another change you mentioned*; touched: c03, c08, plus
+  new `c11-at-new-limit` (30% → approve) and `c12-just-over-new-limit`;
+  a "c03 approve" answer is blocked with its reason; everything answered →
+  signable; the export holds six files; a 40% limit is blocked; no page
+  errors. The loans and shortlist studios pass their earlier test unchanged.
+- Not verified: a real interviewer (Claude through `sample`) in this mode,
+  and a real expert using it.
+
+### 4.14 Not verified
 
 - Whether the lab's GitHub App has the permissions to create branches,
   commit and open pull requests (it is used today only to turn on
@@ -323,7 +363,8 @@ The same pack format, with two new fields, and the same studio:
 ### 5.3 The change mode in the studio
 
 1. The studio opens the expert's **signed** pack, read from `main` (public
-   for the toy), not an empty page.
+   for the toy), not an empty page. *Corrected 2026-12-07: a page cannot
+   fetch from GitHub; the signed pack is baked in at publishing (§4.13).*
 2. The expert says what changed, in their words: *"The market is bad: I want
    30%, not 35%."* The interviewer asks why, and keeps the reason.
 3. The studio shows the consequence before signing, from the cases: *"At 30%,
@@ -370,7 +411,7 @@ or green with the conflicts marked, is F6.
 | X3 | `studio/toy-org/` signed by a role; organisation cases checked at 100%; contradiction check | studio + harness | a contradicting expert case is red with its reason. **Built and signed 2026-12-07** (§4.11) |
 | X4 | `bin/vv import` | harness | the owner's loans export from spec 0005 §4.2 becomes a branch in one command |
 | X5 | The rehearsal: the 30% change, through X4, by the owner playing the expert | studio | one pull request, green, merged; time measured |
-| X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it |
+| X6 | Change mode in the studio page (§5.3) | the page | the owner opens the signed toy-loans pack and produces the X5 export from it. **Built 2026-12-07** (§4.13; the pack is baked in, not read live); the owner's own run is X5 |
 | X7 | The door and the results read back (0004 W3, W5, W6) | private studio repository | a signed change lands as a pull request without a terminal |
 
 **Order revised 2026-12-07, after the owner's direction (§7.1): X1 → X3 →
@@ -379,7 +420,7 @@ mode and organisation brief come before the importer, so the rehearsal is done
 the way an expert would do it.
 
 X1–X5 are bench work in this public lab. X6 is the toy page. X7 waits for the
-private studio repository (§4.7) and for §4.13 to be verified.
+private studio repository (§4.7) and for §4.14 to be verified.
 
 ---
 
